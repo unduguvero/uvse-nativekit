@@ -1,9 +1,13 @@
 import React from "react";
 import {
-  Pressable, Text, View,
+  Pressable, View,
   type PressableProps, type StyleProp, type TextProps, type TextStyle, type ViewProps, type ViewStyle,
 } from "react-native";
 import { useNativeKitTheme } from "./provider";
+import { Box as GBox } from "./ui/box";
+import { Card as GCard } from "./ui/card";
+import { Text as GText } from "./ui/text";
+import { Divider as GDivider } from "./ui/divider";
 import type { SpaceKey, SurfaceLevel } from "./theme";
 import type { ComponentDensity, ComponentShape, ComponentTone } from "./variant-contract";
 import { densityScale } from "./variant-contract";
@@ -23,7 +27,7 @@ export function NKText({
     fontFamily: variant === "mono" ? t.typography.mono : variant === "numeric" ? (t.typography.numeric ?? t.typography.mono) : variant === "display" ? (t.typography.display ?? t.typography.heading) : variant === "heading" || variant === "title" || variant === "subtitle" ? t.typography.heading : t.typography.body,
     fontWeight: variant === "heading" || variant === "title" || variant === "display" ? "700" : variant === "label" || variant === "button" || variant === "subtitle" ? "600" : "400",
   };
-  return <Text {...props} style={[typography, style]}>{children}</Text>;
+  return <GText {...props} style={[typography, style]}>{children}</GText>;
 }
 
 export function elevation(level: SurfaceLevel, shadowColor = "#000000"): ViewStyle {
@@ -43,11 +47,11 @@ export function Surface({
   const color = level === "canvas" ? t.colors.canvas : level === "raised" || level === "floating" ? t.colors.raised
     : level === "inset" ? t.colors.inset : t.colors.surface;
   return (
-    <View {...props} style={[{
+    <GBox {...props} className="rounded-2xl border-border" style={[{
       backgroundColor: color, padding: padding === 0 ? 0 : t.spacing[padding],
       borderRadius: t.radius[radius], borderWidth: level === "canvas" ? 0 : 1,
       borderColor: t.colors.border,
-    }, elevation(level), style]}>{children}</View>
+    }, elevation(level), style]}>{children}</GBox>
   );
 }
 
@@ -84,18 +88,19 @@ export function Card({
     ...(variant === "flat" || variant === "outlined" ? {} : elevation(actualLevel)),
     opacity:disabled ? 0.55 : 1,
   };
-  if (!onPress) return <View style={[base,style]}>{children}</View>;
+  const content = <GCard className="bg-card border-border rounded-2xl"
+    style={[base, style]}>{children}</GCard>;
+  if (!onPress) return content;
   return <Pressable {...props} onPress={onPress} disabled={disabled}
     accessibilityRole="button" accessibilityState={{
       disabled: !!disabled, selected: variant === "selectable" ? selected : undefined,
     }}
-    style={({pressed})=>[base,style,pressed && {opacity:0.9,transform:[{scale:0.995}]}]}>
-    {children}
+    style={({pressed})=>[pressed && {opacity:0.9,transform:[{scale:0.995}]}]}>
+    {content}
   </Pressable>;
 }
 
 export function Divider({ style }: { style?: StyleProp<ViewStyle> }) {
   const t = useNativeKitTheme();
-  return <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants"
-    style={[{ height: 1, backgroundColor: t.colors.border }, style]} />;
+  return <GDivider style={[{backgroundColor: t.colors.border}, style]} />;
 }
