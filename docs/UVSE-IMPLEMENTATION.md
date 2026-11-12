@@ -16,13 +16,13 @@ Excluded from copy: generated `android/` source directory, debug signing keystor
 6. `uvse-api`: authoritative access, organization membership, fees, wallet balances and transaction state.
 
 ## 3. Showcase UX contract
-- Phone (<820 logical pixels): sticky five-item bottom navigation; overview, communities, wallets, inbox, library. Deep access to members and appearance via page actions/avater.
+- Phone (<820 logical pixels): sticky five-item bottom navigation; overview, communities, wallets, inbox, library. Deep access to members and appearance via page actions/avatar.
 - Tablet / larger: sidebar and persistent context; responsive cards and two-column operational sections.
 - Support landscape, keyboard, safe area and accessibility labels, dark/light/system mode and theme/palette selection.
 - Overview contains a quiet premium hero, KPI cards, groups directory, approval queue, quick actions, illustrative weekly engagement chart.
 - Communities displays CBO context, groups, search, management preview and membership route.
 - Members displays searchable roster with role and group, invite preview.
-- Wallets shows a fictional combined balance, group and CBO wallets, a local-only review demonstration, a draft transfer example and zero-fee internal transfer display.
+- Wallets shows a fictional combined balance, group and CBO wallets, a local-only review demonstration, a draft transfer example with no fabricated fee determination.
 - Inbox shows synthetic notifications with local unread state.
 - Library presents the 10-package capabilities using real imported gallery components rather than screenshots or dead buttons.
 - Every action which requires the API must clearly say "Preview only" and must never mark an external operation complete.
