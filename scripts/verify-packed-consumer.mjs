@@ -7,7 +7,6 @@ import { execFileSync } from "node:child_process";
 import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, join, resolve } from "node:path";
-import { createRequire } from "node:module";
 const root = resolve(import.meta.dirname, "..");
 const useNativeExample = process.argv.includes("--native");
 const samples = join(root, "examples", useNativeExample ? "native-integrations" : "expo-showcase");
@@ -36,32 +35,24 @@ try {
     pkg.dependencies["@uvse/" + component] = "file:" + source;
   }
   writeFileSync(pkgPath, JSON.stringify(pkg, null, 2) + "\n");
-  const tailwindFile = join(scratch, "tailwind.config.js");
-  if (existsSync(tailwindFile)) {
-    const tailwind = readFileSync(tailwindFile, "utf8")
-    .replace(/,\s*"\.\.\/\.\.\/packages\/nativekit\/lib\/\*\*\/\*\.\{js,jsx\}"/, "")
-    .replace(/,\s*"\.\.\/\.\.\/packages\/nativekit-workflows\/lib\/\*\*\/\*\.\{js,jsx\}"/, "");
-    writeFileSync(tailwindFile, tailwind);
-  }
   const env = { ...process.env, CI: "1", EXPO_NO_TELEMETRY: "1" };
   function run(cmd, args) {
     execFileSync(cmd, args, { cwd: scratch, env, stdio: "inherit", timeout: 600000 });
   }
   run("corepack", ["pnpm", "install", "--no-frozen-lockfile"]);
-  // NativeWind 4 Babel output imports this JSX runtime from the consumer root.
-  // pnpm isolates transitive dependencies, so the Expo app must depend on the
-  // v4 CSS engine directly rather than relying on NativeWind's internal copy.
-  if (pkg.dependencies.nativewind) {
-    const requireFromConsumer = createRequire(pkgPath);
-    try {
-      requireFromConsumer.resolve("react-native-css-interop/jsx-runtime");
-    } catch (error) {
-      throw new Error(
-        "Isolated Expo consumer cannot resolve react-native-css-interop/jsx-runtime. " +
-        "Declare react-native-css-interop in the showcase dependencies and pin a NativeWind 4-compatible version.",
-        { cause: error },
-      );
+  // NativeWind 5 uses react-native-css, not the v4 css-interop JSX runtime.
+  // Direct dependencies must be installed by the consuming Expo application.
+  for (const name of ["nativewind", "react-native-css", "@gluestack-ui/core"]) {
+    const manifest = join(scratch, "node_modules", ...name.split("/"));
+    if (!existsSync(manifest)) {
+      throw new Error("Missing runtime Gluestack/NativeWind dependency " + name);
     }
+  }
+  const cssFile = join(scratch, "node_modules", "@uvse", "nativekit", "styles.css");
+  if (!existsSync(cssFile)) throw new Error("Packed NativeKit is missing its Tailwind v4 stylesheet");
+  const css = readFileSync(cssFile, "utf8");
+  if (!css.includes("@source") || !css.includes("--primary")) {
+    throw new Error("Packed NativeKit stylesheet is missing explicit class sources or tokens");
   }
   for (const component of requiredVersions) {
     const name = "@uvse/" + component;
