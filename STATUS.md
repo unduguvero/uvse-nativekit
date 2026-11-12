@@ -98,7 +98,7 @@ At that checkpoint, no assertion of a working APK/IPA, real-device screenshots o
 - [x] Added a showcase-only wallet balance design with controlled show/hide, Deposit, Send, Withdraw buttons, inflow/outflow and KES numeric presentation. Mock callbacks do not send funds.
 - [x] Added a showcase-only colorful two-step group composer with editable group name, searched member rows, selection indicators and removable avatar chips. No organization or invitation is created.
 - [x] Added a showcase-only green welcome screen and three-step pastel onboarding with back/next/skip/progress; the wallet artwork is an original vector **placeholder**, not the requested finished 3D illustration.
-- [x] Added a showcase-only community analytics card using capsule tabs, ring, legend, KPI insight and responsive bar chart; its figures are intentionally synthetic. Tab content must still be extended per section.
+- [x] Added a showcase-only community analytics card using capsule tabs, ring, legend, KPI insight and responsive bar chart; its figures are intentionally synthetic. Tabs now switch between four distinct mock datasets; real period controls and data states still needed.
 - [x] Changed the core-charts gradient host to a measured native View/SVG overlay to address clipped text, and measured chart widths in the showcase.
 - [x] Assigned `Inter_600SemiBold` to label typography and used Fira Code for additional numerical totals. Screenshots suggest a customized **Android system font** may also be affecting fallback glyphs (status bar text is handwritten).
 
