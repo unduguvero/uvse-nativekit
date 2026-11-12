@@ -26,7 +26,7 @@ export function renderNavigationIcon(item: NavigationItem, active: boolean): Rea
 export interface NavigationProps {
   items: readonly NavigationItem[]; value: string; onChange: (value: string) => void;
 }
-export type TabsVariant = "underline" | "pill" | "segmented";
+export type TabsVariant = "underline" | "pill" | "segmented" | "capsule";
 export function Tabs({ items, value, onChange, variant = "underline", size = "md",
   density = "comfortable" }: NavigationProps & {
   variant?: TabsVariant; size?: "sm" | "md" | "lg"; density?: ComponentDensity;
@@ -35,10 +35,10 @@ export function Tabs({ items, value, onChange, variant = "underline", size = "md
   const py=size==="sm"?t.spacing.xs:size==="lg"?t.spacing.md:t.spacing.sm;
   const px=Math.round(t.spacing.md*densityScale[density]);
   return <ScrollView horizontal showsHorizontalScrollIndicator={false}
-    contentContainerStyle={{flexDirection:"row",gap:variant==="segmented"?2:t.spacing.sm,
-      backgroundColor:variant==="segmented"?t.colors.inset:"transparent",
-      padding:variant==="segmented"?t.spacing.xs:0,paddingVertical:t.spacing.xs,
-      borderRadius:t.radius.md}}>
+    contentContainerStyle={{flexDirection:"row",gap:variant==="segmented"||variant==="capsule"?2:t.spacing.sm,
+      backgroundColor:variant==="segmented"||variant==="capsule"?t.colors.inset:"transparent",
+      padding:variant==="segmented"||variant==="capsule"?t.spacing.xs:0,paddingVertical:t.spacing.xs,
+      borderRadius:variant==="capsule"?t.radius.full:t.radius.md}}>
     {items.map((item)=>{
       const selected=value===item.key;
       return <Pressable key={item.key} disabled={item.disabled}
@@ -48,8 +48,10 @@ export function Tabs({ items, value, onChange, variant = "underline", size = "md
           minHeight:44,paddingVertical:py,paddingHorizontal:px,
           borderBottomWidth:variant==="underline"?(selected?3:1):0,
           borderColor:selected?t.colors.primary:t.colors.border,
-          borderRadius:variant==="pill"?t.radius.full:variant==="segmented"?t.radius.sm:0,
-          backgroundColor:variant==="pill"&&selected?t.colors.secondary
+          borderRadius:variant==="pill"||variant==="capsule"?t.radius.full:variant==="segmented"?t.radius.sm:0,
+          paddingHorizontal:variant==="capsule"?Math.max(14,px):px,
+          backgroundColor:variant==="capsule"&&selected?t.colors.primary
+            :variant==="pill"&&selected?t.colors.secondary
             :variant==="segmented"&&selected?t.colors.surface:"transparent",
           opacity:item.disabled?0.5:1,
           justifyContent:"center",alignItems:"center",
@@ -59,7 +61,8 @@ export function Tabs({ items, value, onChange, variant = "underline", size = "md
           {item.icon !== undefined || item.activeIcon !== undefined
             ? <View>{renderNavigationIcon(item, selected)}</View> : null}
           <NKText variant="label" style={{
-            color:selected&&variant!=="underline"?t.colors.primary
+            color:variant==="capsule"&&selected?t.colors.onPrimary:
+              selected&&variant!=="underline"?t.colors.primary
               :selected?t.colors.foreground:t.colors.muted,
           }}>{item.label}</NKText>
         </View>
@@ -67,23 +70,67 @@ export function Tabs({ items, value, onChange, variant = "underline", size = "md
     })}
   </ScrollView>;
 }
-export function NavigationBar({ items, value, onChange, vertical = false }: NavigationProps & { vertical?: boolean }) {
+/** A dock variant keeps a single center action visually dominant without
+ * making navigation state or financial behavior part of NativeKit. */
+export function NavigationBar({ items, value, onChange, vertical = false,
+  variant = "standard", prominentKey, prominentColor, bottomInset = 0
+}: NavigationProps & {
+  vertical?: boolean; variant?: "standard" | "dock"; prominentKey?: string;
+  prominentColor?: string; bottomInset?: number;
+}) {
   const t = useNativeKitTheme();
+  const dock = variant === "dock" && !vertical;
   return <View accessibilityRole="tablist" style={{
     flexDirection: vertical ? "column" : "row",
-    gap: t.spacing.xs, padding: t.spacing.sm, backgroundColor: t.colors.surface,
-    borderColor: t.colors.border, borderWidth: 1, borderRadius: t.radius.lg,
+    alignItems: dock ? "flex-end" : undefined,
+    gap: dock ? 2 : t.spacing.xs,
+    paddingHorizontal: dock ? 7 : t.spacing.sm,
+    paddingTop: dock ? 13 : t.spacing.sm,
+    paddingBottom: dock ? Math.max(bottomInset, 8) + 5 : t.spacing.sm,
+    backgroundColor: t.colors.surface,
+    borderColor: t.colors.border,
+    borderTopWidth: dock ? 1 : undefined,
+    borderWidth: dock ? undefined : 1,
+    borderRadius: dock ? 0 : t.radius.lg,
   }}>
-    {items.map((item) => {
+    {items.map(item => {
       const selected = value === item.key;
+      const prominent = dock && item.key === prominentKey;
+      const glyph = renderNavigationIcon(item, selected);
       return <Pressable key={item.key} accessibilityRole="tab" disabled={item.disabled}
+        accessibilityLabel={item.label}
         accessibilityState={{ selected, disabled: item.disabled }} onPress={() => onChange(item.key)}
-        style={{ flex: vertical ? undefined : 1, alignItems: "center", justifyContent: "center",
-          minHeight: 48, borderRadius: t.radius.md, padding: t.spacing.sm, gap: 3,
-          backgroundColor: selected ? t.colors.secondary : "transparent", opacity: item.disabled ? 0.45 : 1 }}>
-        {renderNavigationIcon(item, selected)}
-        <NKText variant="caption" style={{ color: selected ? t.colors.onSecondary : t.colors.muted,
-          textAlign: "center" }}>{item.label}</NKText>
+        style={{ flex: vertical ? undefined : 1, alignItems: "center",
+          justifyContent: "center", minHeight: dock ? 58 : 48,
+          paddingVertical: dock ? 3 : t.spacing.sm,
+          borderRadius: dock ? 15 : t.radius.md,
+          gap: prominent ? 4 : 3,
+          opacity: item.disabled ? 0.45 : 1,
+          backgroundColor: dock ? "transparent" :
+            selected ? t.colors.secondary : "transparent" }}>
+        <View style={prominent ? {
+          width: 58, height: 58, borderRadius: 29,
+          transform: [{ translateY: -13 }],
+          marginBottom: -13,
+          backgroundColor: prominentColor ?? t.colors.primary,
+          borderWidth: 4, borderColor: t.colors.surface,
+          alignItems: "center", justifyContent: "center",
+          elevation: 6, shadowColor: "#091C29", shadowOpacity: 0.18,
+          shadowRadius: 9, shadowOffset: { width: 0, height: 3 },
+        } : {
+          minWidth: dock ? 46 : 28, minHeight: dock ? 33 : 28,
+          alignItems: "center", justifyContent: "center",
+          borderRadius: 12,
+          backgroundColor: dock && selected ? t.colors.secondary : "transparent",
+        }}>
+          {glyph}
+        </View>
+        <NKText variant="caption" numberOfLines={1} style={{
+          fontSize: dock ? 10 : 12,
+          color: prominent ? t.colors.foreground :
+            selected ? t.colors.primary : t.colors.muted,
+          textAlign: "center",
+        }}>{item.label}</NKText>
       </Pressable>;
     })}
   </View>;

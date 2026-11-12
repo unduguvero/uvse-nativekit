@@ -13,7 +13,7 @@ import {
 } from "lucide-react-native";
 import {
   BrandProvider, Button, Card, NativeKitUIProvider, NKText, OTPInput, PasswordField,
-  ProgressBar, StateView, SwitchField, Tabs, useNativeKitTheme,
+  ProgressBar, StateView, SwitchField, Tabs, NavigationBar, useNativeKitTheme,
   useToast, type PaletteSelection, type ThemePreference,
 } from "@uvse/nativekit";
 import { StateIcon } from "@uvse/nativekit-icons";
@@ -341,7 +341,7 @@ function ComponentLibrary({ palette, onPaletteChange, mode, onModeChange }: Prop
   const { notify } = useToast();
   return <View style={{ gap: 16 }}>
     <Heading title="NativeKit library" subtitle="Real components, meaningful states, accessible interactions" />
-    <Tabs value={tab} onChange={setTab} variant="pill" items={[
+    <Tabs value={tab} onChange={setTab} variant="capsule" items={[
       { key: "foundation", label: "Foundation" },
       { key: "essentials", label: "Essentials" }, { key: "people", label: "People & theme" },
       { key: "advanced", label: "Advanced" }, { key: "flows", label: "Workflows" },
@@ -522,26 +522,16 @@ function Workspace({ mode, onModeChange, palette, onPaletteChange }: Props) {
         </ScrollView>
       </View>
     </View>
-    {!tablet ? <View style={{ backgroundColor: t.colors.surface, borderTopWidth: 1,
-      borderColor: t.colors.border, paddingBottom: Math.max(inset.bottom, 8),
-      flexDirection: "row", paddingHorizontal: 4, paddingTop: 5 }}>
-      {mobileNav.map(item => {
-        const active = screen === item.id;
-        return <Pressable key={item.id} onPress={() => changeScreen(item.id)}
-          accessibilityRole="tab" accessibilityState={{ selected: active }}
-          style={{ flex: 1, alignItems: "center", gap: 3, paddingVertical: 7, minHeight: 54 }}>
-          <View style={{ minWidth: 49, minHeight: 29, borderRadius: 11,
-            backgroundColor: active ? t.colors.secondary : "transparent",
-            justifyContent: "center", alignItems: "center" }}>
-            <StateIcon icon={item.icon} activeIcon={item.activeIcon} active={active} size={21} />
-          </View>
-          <NKText variant="caption" style={{ fontSize: 10, fontWeight: active ? "700" : "500",
-            color: active ? t.colors.primary : t.colors.muted }}>
-            {item.id === "showcase" ? "Library" : item.label}
-          </NKText>
-        </Pressable>;
-      })}
-    </View> : null}
+    {!tablet ? <NavigationBar variant="dock" value={screen}
+      prominentKey="wallets" prominentColor={mode === "dark" ? "#267A62" : "#124B3C"}
+      bottomInset={inset.bottom}
+      onChange={key => changeScreen(key as Screen)}
+      items={mobileNav.map(item => ({
+        key: item.id, label: item.id === "showcase" ? "Library" : item.label,
+        icon: (active: boolean) => <StateIcon icon={item.icon}
+          activeIcon={item.activeIcon} active={active} size={item.id === "wallets" ? 26 : 21}
+          color={item.id === "wallets" ? "#FFFFFF" : undefined} />,
+      }))} /> : null}
   </View>;
 }
 export default function UVSEWorkspace() {
