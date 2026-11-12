@@ -25,6 +25,7 @@ import { AdvancedGallery } from "./AdvancedGallery";
 import { GraphicsGallery } from "./GraphicsGallery";
 import { WalletBalanceCard } from "./WalletBalanceCard";
 import { GroupComposerPreview } from "./GroupComposerPreview";
+import { OnboardingDesignGallery } from "./OnboardingDesignGallery";
 import { IdentityFilesGallery } from "./IdentityFilesGallery";
 import { PatternGallery } from "./PatternGallery";
 import { PeopleBrandGallery } from "./PeopleBrandGallery";
@@ -343,7 +344,7 @@ function ComponentLibrary({ palette, onPaletteChange, mode, onModeChange }: Prop
   return <View style={{ gap: 16 }}>
     <Heading title="NativeKit library" subtitle="Real components, meaningful states, accessible interactions" />
     <Tabs value={tab} onChange={setTab} variant="capsule" items={[
-      { key: "foundation", label: "Foundation" },
+      { key: "foundation", label: "Foundation" }, { key: "onboarding", label: "Welcome & onboarding" },
       { key: "essentials", label: "Essentials" }, { key: "people", label: "People & theme" },
       { key: "advanced", label: "Advanced" }, { key: "flows", label: "Workflows" },
       { key: "files", label: "Identity & files" }, { key: "patterns", label: "Patterns" },
@@ -351,6 +352,7 @@ function ComponentLibrary({ palette, onPaletteChange, mode, onModeChange }: Prop
       { key: "charts", label: "Graphics" },
     ]} />
     {tab === "foundation" ? <GluestackGallery />
+      : tab === "onboarding" ? <OnboardingDesignGallery onPreview={message => notify({ title: "Onboarding preview", message, tone: "info" })} />
       : tab === "essentials" ? <View style={{ gap: 14 }}>
       <Card variant="outlined" style={{ gap: 14, borderRadius: 20 }}>
         <NKText variant="heading">Secure form components</NKText>
