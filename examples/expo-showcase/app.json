@@ -1,23 +1,19 @@
 {
   "expo": {
-    "name": "NativeKit Showcase",
-    "slug": "nativekit-showcase",
-    "scheme": "nativekit-showcase",
+    "name": "Undugu Vero · NativeKit",
+    "slug": "uvse-nativekit-showcase",
+    "scheme": "uvse-nativekit",
     "version": "0.1.0",
     "orientation": "default",
     "userInterfaceStyle": "automatic",
+    "backgroundColor": "#F6F8F6",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.uvse.nativekit.showcase"
+      "bundleIdentifier": "com.unduguvero.nativekit.showcase"
     },
     "android": {
-      "package": "com.uvse.nativekit.showcase",
-      "adaptiveIcon": {
-        "foregroundImage": "./assets/adaptive-foreground.png",
-        "monochromeImage": "./assets/adaptive-monochrome.png",
-        "backgroundColor": "#0C2541"
-      }
-    },
-    "icon": "./assets/icon.png"
+      "package": "com.unduguvero.nativekit.showcase",
+      "edgeToEdgeEnabled": true
+    }
   }
 }
