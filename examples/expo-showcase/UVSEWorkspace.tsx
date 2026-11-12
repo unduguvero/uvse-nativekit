@@ -24,6 +24,7 @@ import { GluestackGallery } from "./GluestackGallery";
 import { AdvancedGallery } from "./AdvancedGallery";
 import { GraphicsGallery } from "./GraphicsGallery";
 import { WalletBalanceCard } from "./WalletBalanceCard";
+import { GroupComposerPreview } from "./GroupComposerPreview";
 import { IdentityFilesGallery } from "./IdentityFilesGallery";
 import { PatternGallery } from "./PatternGallery";
 import { PeopleBrandGallery } from "./PeopleBrandGallery";
@@ -178,7 +179,11 @@ function Overview({ go, preview, wide }: {
 function Communities({ go, preview }: { go: (screen: Screen) => void; preview: (s: string) => void }) {
   const t = useNativeKitTheme();
   const [query, setQuery] = useState("");
+  const [composing, setComposing] = useState(false);
   const filtered = groups.filter((g) => (g.name + g.type).toLowerCase().includes(query.toLowerCase()));
+  if (composing) return <GroupComposerPreview onBack={() => setComposing(false)}
+    onPreview={(name, members) => preview("Group draft for " + name +
+      " with " + members.length + " people — not created")} />;
   return <View style={{ gap: 18 }}>
     <Heading title="Your communities" subtitle="Organize CBOs, groups and membership" action="Members"
       onAction={() => go("people")} />
@@ -201,7 +206,7 @@ function Communities({ go, preview }: { go: (screen: Screen) => void; preview: (
           style={{ flex: 1, color: t.colors.foreground, fontSize: 15 }} />
       </View>
       <Pressable accessibilityRole="button" accessibilityLabel="Create group preview"
-        onPress={() => preview("Create group")} style={{ backgroundColor: t.colors.primary,
+        onPress={() => setComposing(true)} style={{ backgroundColor: t.colors.primary,
           borderRadius: 13, minHeight: 50, width: 50, alignItems: "center", justifyContent: "center" }}>
         <Plus color={t.colors.onPrimary} size={21} />
       </Pressable>
