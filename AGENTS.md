@@ -6,8 +6,8 @@ Build a reusable, accessible, secure enterprise-grade React Native design system
 ## Rules
 - Node 24 + pnpm 12.9.1. Expo SDK 58 must match React Native 0.88 and React 19.3. Never use latest-by-default for native packages without Expo compatibility checks.
 - Use `expo install --fix` and `expo install --check` for Expo-owned native modules. Lock dependencies and check in a fresh lockfile. CI must use frozen lockfile once migration is repaired.
-- Avoid unstable NativeWind RC releases; defaults render using built-in deterministic styles. Keep optional native integrations isolated.
-- React and React Native are peer dependencies in libraries. Do not bundle either. Preserve packed tarball consumer tests.
+- This greenfield overhaul deliberately adopts NativeWind 5.0.0-rc.0 and react-native-css 3.1.0-rc.0 as an exact, paired prerelease stack. Do not treat NativeWind RC as production-stable. Avoid mixing preview/RC dependencies, and validate against Expo SDK 58 on real devices.
+- React, React Native, NativeWind and native animation engines are peer dependencies of the core library. Gluestack runtime modules are direct dependencies. Do not bundle React/RN. Preserve packed tarball consumer tests.
 - Types are strict; avoid `any` and deprecated React Native APIs. Add tests for every new export and feature.
 - Use theme tokens, semantic surfaces, safe areas, adaptable dimensions, reduced motion, sufficient contrast, keyboard and screen-reader UX.
 - Touch targets should be at least 44x44 logical points. Respect font scaling and display rotation; never hardcode tablet detection to platform=android.
@@ -33,10 +33,14 @@ Use feature branches and draft pull requests for unverified migrations. Never me
 ## Gluestack v5 reference-showcase integration (2026-11-12)
 
 - Read `docs/DESIGN-REFERENCE-20261112.md` before changing the showcase.
-- Upstream Gluestack v5 source belongs in `examples/expo-showcase/components/ui` and is MIT-licensed; preserve `third_party/gluestack-ui.LICENSE` and attribution.
+- Upstream Gluestack v5 source now belongs in `packages/nativekit/src/ui` and is MIT-licensed; preserve `packages/nativekit/LICENSE.gluestack` and attribution. The Expo showcase must import those compiled package exports, not local copies.
 - Tailwind v4 uses CSS-first tokens in `global.css`; **do not** add a Tailwind v3 `tailwind.config.js` or NativeWind v4 Babel plugin.
 - Compile against `@gluestack-ui/core@^5`, `@gluestack-ui/utils@^5`; NativeWind v5 is preview quality and must not be called stable.
-- Preserve existing `@uvse/nativekit` public APIs until isolated consumer acceptance covers a replacement. UI kit generic packages must not depend on UVSE business policies.
+- There are no production consumers yet. Breaking API changes are allowed on the draft branch; new production consumers must use the public `@uvse/nativekit/ui/*` exports and NativeKitUIProvider. Never import private source paths.
 - Test style/className mapping in clean package installation; class scan and source copying are not proofs of packed consumer compatibility.
 - Use pale blue-gray surfaces, blue/teal contour hero, navy text, compact grouped sidebar, 5 mobile tabs, semantic error/approval colors.
 - Avoid real financial success from local-only preview callbacks; backend is authoritative.
+
+## Shared UI foundation acceptance
+
+The core package now owns 38 Gluestack source families plus its stylesheet, theme bridge and composite controls. Test a genuine `npm pack`/`.tgz` consumer, not only workspace imports. The package stylesheet must be retained in tarballs and marked side-effectful, and Tailwind v4 must scan compiled classes through its explicit `@source` directive. NativeKitUIProvider supplies both Gluestack contexts and NativeKit feedback; do not nest a second provider in example applications. Keep the PR in draft until all builds and device acceptance pass.

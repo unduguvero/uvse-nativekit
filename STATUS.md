@@ -7,13 +7,13 @@ Updated 2026-11-12. **Not production certified. No green CI/device acceptance cl
 | Source repository port | Completed on feature branch (219 text files) | Review all generic exports and sample content |
 | Package namespace and brand | `@uvse/*`; dedicated UVSE vector mark | Verify every packaged entrypoint and original icon assets |
 | Expo SDK baseline | Manifests upgraded to SDK 58 / RN 0.88 / React 19.3 | Regenerate pnpm lockfile, `expo install --check` |
-| Gluestack UI v5 | Upstream Button/Box/Card/Text/Provider copied into showcase with MIT notice | Verify dependencies, build, version compatibility and a11y |
-| NativeWind v5 + Tailwind v4 | Expo Metro, PostCSS, CSS tokens and setup committed | Resolve preview package compatibility and regenerate lockfile |
+| Gluestack UI v5 | 38 source-first families now owned by @uvse/nativekit, reused by showcase; core v0.2.0-alpha.1 | Verify dependencies, build, version compatibility and a11y |
+| NativeWind v5 RC0 + Tailwind v4 | Exact RC0/react-native-css RC0 pair, shared stylesheet, runtime token bridge, Metro and PostCSS manifests committed | Validate Expo 58 compatibility and regenerate pnpm lockfile |
 | Reference design | Blue-gray canvas, topographic hero, subtle cards, grouped sidebar, phone bottom bar | Screenshot parity on phone and tablet |
 | Reference typography | Expo Google Fonts for IBM Plex Sans, Inter, Fira Code | Render and verify native glyphs and accessibility |
 | Expo showcase shell | New phone bottom tabs, tablet sidebar, responsive dashboards | TS typecheck, Android/iOS builds, rotation and screenshots |
 | Main showcase sections | Overview, groups, people, wallets, inbox, library and appearance | Test navigation, focus, overflow, localization and font scaling |
-| Existing components | Copied from source, types and public exports retained | Strict RN 0.88 migration and interaction tests |
+| Existing components | Core Button/Card/TextField/Switch/Avatar/Progress/StatusBadge, layouts and widgets now use Gluestack; remaining custom workflows extend these | Compile, interact and test on real devices |
 | Native optional adapters | Preserved by source port | Dev-client Android and iOS acceptance |
 | Generated launcher assets | Node zlib script added; no signing material copied | Run `pnpm icons:generate`; inspect 3 PNGs on device |
 | Package distribution | Pack and checksum scripts copied | New packages built, tarballs installed in isolated consumer |
@@ -45,3 +45,14 @@ NativeWind 5 remains a preview dependency even though Gluestack UI v5 is stable.
 compile Expo showcase, validate generated icons, pass Android/iOS native builds,
 run a11y review, and resolve GitHub Actions startup_failure.
 
+
+## Breaking core overhaul — 2026-11-12
+
+- Migrated 38 Gluestack v5 source-first component families into `packages/nativekit/src/ui` and published deep subpath exports (`@uvse/nativekit/ui/button`, etc.). Duplicate components were removed from the Expo showcase.
+- Core library package is `0.2.0-alpha.1`; source CSS and license notice are included in the tarball, with Tailwind v4 class scanning for both local source and compiled output.
+- `NativeKitUIProvider` now unifies themes, Gluestack overlays, NativeKit toast feedback and NativeWind `vars()` semantic token synchronization; the showcase consumes it.
+- Migrated native composite controls and reusable layout containers to Gluestack primitives. A new Foundation gallery shows direct public-package imports and interactive states.
+- NativeWind 5.0.0-rc.0 is still prerelease and **not intended for production use** according to its official docs; the Expo SDK 58 combination remains unverified.
+- **Remaining blockers:** stale SDK 57 pnpm lockfile; package build/types/tests and native exports not executed here; startup_failure with zero CI jobs; Android/iOS native and accessibility tests pending.
+
+No assertion of a working APK/IPA, real-device screenshots or passing CI is made by this migration.
