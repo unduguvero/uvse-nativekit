@@ -1,0 +1,50 @@
+{
+  "name": "@uvse/nativekit-icons",
+  "version": "0.1.0",
+  "description": "Optional Lucide icon adapter for NativeKit",
+  "license": "UNLICENSED",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./lib/index.js",
+  "types": "./lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "default": "./lib/index.js",
+      "react-native": "./lib/index.js"
+    },
+    "./ionicons": {
+      "types": "./lib/ionicons.d.ts",
+      "react-native": "./lib/ionicons.js",
+      "default": "./lib/ionicons.js"
+    }
+  },
+  "files": [
+    "lib",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "tsx --test test/*.test.ts"
+  },
+  "peerDependencies": {
+    "@uvse/nativekit": ">=0.1.0 <1.0.0",
+    "@react-native-vector-icons/ionicons": "^14.0.0",
+    "lucide-react-native": ">=0.450.0",
+    "react": ">=19.0.0",
+    "react-native": ">=0.80.0",
+    "react-native-svg": ">=15.0.0"
+  },
+  "devDependencies": {
+    "@uvse/nativekit": "workspace:*",
+    "@react-native-vector-icons/ionicons": "^14.0.0",
+    "lucide-react-native": "1.70.0"
+  },
+  "react-native": "./lib/index.js",
+  "peerDependenciesMeta": {
+    "@react-native-vector-icons/ionicons": {
+      "optional": true
+    }
+  }
+}
