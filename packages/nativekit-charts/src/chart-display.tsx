@@ -1,5 +1,6 @@
+import { Box as View } from "@uvse/nativekit/ui/box";
 import React from "react";
-import { View } from "react-native";
+
 import { NKText, useNativeKitTheme } from "@uvse/nativekit";
 
 export type LegendItem = { id: string; label: string; value?: string; color: string };
@@ -21,7 +22,7 @@ export function ChartTooltip({ label, value, detail }: {
   label: string; value: string; detail?: string;
 }) {
   const t = useNativeKitTheme();
-  return <View accessible accessibilityLabel={label + ": " + value}
+  return <View className="rounded-xl border border-border bg-card gap-1" accessible accessibilityLabel={label + ": " + value}
     style={{ padding: t.spacing.sm, borderRadius: t.radius.sm,
       borderWidth: 1, borderColor: t.colors.border, backgroundColor: t.colors.raised,
       gap: 3 }}>

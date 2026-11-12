@@ -1,5 +1,6 @@
+import { Box as View } from "@uvse/nativekit/ui/box";
 import React from "react";
-import { View, type StyleProp, type ViewProps, type ViewStyle } from "react-native";
+import { type StyleProp, type ViewProps, type ViewStyle } from "react-native";
 import { A11y, announce } from "react-native-a11y";
 import { NKText, useNativeKitTheme } from "@uvse/nativekit";
 export * from "./labels";
@@ -56,7 +57,7 @@ export function FocusIndex({ index, children }: { index: number; children: React
 }
 export function AccessibleInfo({ title, children }: { title: string; children: React.ReactNode }) {
   const t = useNativeKitTheme();
-  return <View accessibilityRole="summary" accessibilityLabel={title}
+  return <View className="rounded-xl border border-border bg-card gap-2 p-4" accessibilityRole="summary" accessibilityLabel={title}
     style={{ padding: t.spacing.md, borderWidth: 1,
       borderColor: t.colors.border, borderRadius: t.radius.md, gap: t.spacing.sm }}>
     <NKText variant="heading">{title}</NKText>

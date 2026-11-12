@@ -1,5 +1,6 @@
+import { Box as View } from "@uvse/nativekit/ui/box";
 import React, { createContext, useContext, useId, useMemo } from "react";
-import { StyleSheet, View, useColorScheme, type StyleProp, type ViewStyle } from "react-native";
+import { StyleSheet, useColorScheme, type StyleProp, type ViewStyle } from "react-native";
 import Svg, { Defs, LinearGradient, Rect, Stop, SvgXml } from "react-native-svg";
 import {
   NKText, Surface, createTheme, useNativeKitMode, useNativeKitTheme,
@@ -75,7 +76,7 @@ export function PatternBackdrop(props: PatternAppearance & { style?: StyleProp<V
   const direction = resolved.appearance.gradientDirection ?? "diagonal";
   const coords = direction === "horizontal" ? ["100%","0%"]
     : direction === "vertical" ? ["0%","100%"] : ["100%","100%"];
-  return <View pointerEvents="none" accessibilityElementsHidden
+  return <View className="absolute inset-0 overflow-hidden" pointerEvents="none" accessibilityElementsHidden
     importantForAccessibility="no-hide-descendants"
     style={[StyleSheet.absoluteFill,{overflow:"hidden"},style]}>
     {resolved.gradientColors ? <Svg pointerEvents="none" width="100%" height="100%"
@@ -97,7 +98,7 @@ export function PatternBackdrop(props: PatternAppearance & { style?: StyleProp<V
 export function PatternCanvas({ children, style, ...pattern }: PatternAppearance & {
   children?: React.ReactNode; style?: StyleProp<ViewStyle>;
 }) {
-  return <View style={[{position:"relative",overflow:"hidden"},style]}>
+  return <View className="relative overflow-hidden" style={style}>
     <PatternBackdrop {...pattern} />
     {children}
   </View>;
@@ -116,7 +117,7 @@ export function PatternSurface({
 }: PatternSurfaceProps) {
   const t = useNativeKitTheme();
   return <Surface level={level} radius={radius} padding={0} style={style}>
-    <View style={{overflow:"hidden",borderRadius:t.radius[radius]}}>
+    <View className="overflow-hidden" style={{borderRadius:t.radius[radius]}}>
       <PatternBackdrop {...appearance} />
       <View style={[{ padding:padding === 0 ? 0 : t.spacing[padding] },contentStyle]}>
         {children}
@@ -133,9 +134,9 @@ export function PatternSection({ title, description, actions, children,
 }) {
   const t = useNativeKitTheme();
   return <PatternSurface {...props}>
-    <View style={{gap:t.spacing.md}}>
-      <View style={{flexDirection:"row",gap:t.spacing.sm,alignItems:"flex-start"}}>
-        <View style={{flex:1,gap:t.spacing.xs}}>
+    <View className="gap-4" style={{gap:t.spacing.md}}>
+      <View className="flex-row items-start gap-2" style={{gap:t.spacing.sm}}>
+        <View className="flex-1 gap-1" style={{gap:t.spacing.xs}}>
           <NKText variant="heading">{title}</NKText>
           {description ? <NKText tone="muted">{description}</NKText> : null}
         </View>

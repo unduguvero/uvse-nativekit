@@ -1,5 +1,6 @@
+import { Box as View } from "@uvse/nativekit/ui/box";
 import React from "react";
-import { View } from "react-native";
+
 import Svg, { Defs, LinearGradient, Stop, Path, Rect, Circle } from "react-native-svg";
 import { NKText, useNativeKitTheme } from "@uvse/nativekit";
 import { chartSummary, normalizedPoints, type ChartPoint } from "./geometry";
@@ -13,7 +14,7 @@ export function LineChart({ data, title, width = 320, height = 150, color }: Cha
   const tone = color ?? t.colors.primary;
   const points = normalizedPoints(data, width - 24, height - 28);
   const path = points.map((p, i) => (i === 0 ? "M" : "L") + (p.x + 12) + "," + (p.y + 12)).join(" ");
-  return <View accessible accessibilityRole="image" accessibilityLabel={chartSummary(data, title)}>
+  return <View className="gap-2" accessible accessibilityRole="image" accessibilityLabel={chartSummary(data, title)}>
     <NKText variant="label">{title}</NKText>
     {points.length === 0 ? <NKText tone="muted">No data</NKText> :
       <Svg width={width} height={height}>
@@ -28,7 +29,7 @@ export function BarChart({ data, title, width = 320, height = 150, color }: Char
   const finite = data.filter((p) => Number.isFinite(p.value));
   const max = Math.max(1, ...finite.map((p) => Math.max(0, p.value)));
   const barWidth = finite.length ? (width - 16) / finite.length : 0;
-  return <View accessible accessibilityRole="image" accessibilityLabel={chartSummary(data, title)}>
+  return <View className="gap-2" accessible accessibilityRole="image" accessibilityLabel={chartSummary(data, title)}>
     <NKText variant="label">{title}</NKText>
     {!finite.length ? <NKText tone="muted">No data</NKText> :
       <Svg width={width} height={height}>
@@ -46,7 +47,7 @@ export function GradientPanel({
   const t = useNativeKitTheme();
   const start = colors?.[0] ?? t.colors.primary;
   const end = colors?.[1] ?? t.colors.info;
-  return <View style={{ borderRadius: radius, overflow: "hidden", padding }}>
+  return <View className="relative overflow-hidden" style={{ borderRadius: radius, padding }}>
     <Svg pointerEvents="none" style={{ position: "absolute", width: "100%", height: "100%" }}>
       <Defs><LinearGradient id="nk-fill" x1="0%" y1="0%" x2="100%" y2="100%">
         <Stop offset="0%" stopColor={start} /><Stop offset="100%" stopColor={end} />

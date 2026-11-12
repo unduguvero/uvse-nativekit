@@ -1,5 +1,6 @@
+import { Box as View } from "@uvse/nativekit/ui/box";
 import React from "react";
-import { View } from "react-native";
+
 import Svg, { Circle } from "react-native-svg";
 import { NKText, useNativeKitTheme } from "@uvse/nativekit";
 

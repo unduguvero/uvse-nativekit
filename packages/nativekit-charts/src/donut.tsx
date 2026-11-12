@@ -1,5 +1,6 @@
+import { Box as View } from "@uvse/nativekit/ui/box";
 import React from "react";
-import { View } from "react-native";
+
 import Svg, { Circle, G } from "react-native-svg";
 import { NKText, useNativeKitTheme } from "@uvse/nativekit";
 import { chartSummary, type ChartPoint } from "./geometry";
@@ -41,7 +42,7 @@ export function DonutChart({ title, data, size = 180, thickness = 22,
           })}
         </G>
       </Svg>
-      {showLegend ? <View style={{ gap: 8 }}>
+      {showLegend ? <View className="gap-2">
         {values.map((point, index) => <View key={index} style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
           <View style={{ width: 9, height: 9, borderRadius: 5,
             backgroundColor: palette[index % palette.length] ?? t.colors.primary }} />

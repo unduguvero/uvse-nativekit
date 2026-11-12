@@ -1,5 +1,6 @@
+import { Box as View } from "@uvse/nativekit/ui/box";
 import React from "react";
-import { View, type ViewStyle } from "react-native";
+import { type ViewStyle } from "react-native";
 import LottieView from "lottie-react-native";
 import { NKText, useNativeKitTheme, useReducedMotion } from "@uvse/nativekit";
 import { motionPresentation, type MotionPhase } from "./state";
@@ -25,7 +26,7 @@ export function LottieIllustration({
   const theme = useNativeKitTheme();
   const reducedMotion = useReducedMotion();
   if (reducedMotion) {
-    return <View accessible accessibilityRole="image" accessibilityLabel={accessibilityLabel}
+    return <View className="items-center justify-center" accessible accessibilityRole="image" accessibilityLabel={accessibilityLabel}
       style={[{ width, height, justifyContent: "center", alignItems: "center",
         borderRadius: theme.radius.lg, backgroundColor: theme.colors.inset }, style]}>
       {fallback ?? <NKText variant="label" tone="muted">{accessibilityLabel}</NKText>}
@@ -50,7 +51,7 @@ export function MotionStatus({
   const t = useNativeKitTheme();
   const meta = motionPresentation(phase);
   const source = sources?.[phase];
-  return <View accessibilityLiveRegion="polite"
+  return <View className="items-center gap-3 p-4" accessibilityLiveRegion="polite"
     style={{ alignItems: "center", gap: t.spacing.sm, padding: t.spacing.md }}>
     {source ? <LottieIllustration source={source}
       accessibilityLabel={title ?? meta.label} width={size} height={size} loop={meta.loop}

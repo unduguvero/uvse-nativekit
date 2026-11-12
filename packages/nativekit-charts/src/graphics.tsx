@@ -1,6 +1,6 @@
+import { Box as View } from "@uvse/nativekit/ui/box";
 import React from "react";
-import { ImageBackground, Pressable, View,
-  type ImageSourcePropType, type StyleProp, type ViewStyle } from "react-native";
+import { ImageBackground, Pressable, type ImageSourcePropType, type StyleProp, type ViewStyle } from "react-native";
 import Svg, { Defs, LinearGradient, Rect, Stop } from "react-native-svg";
 import { NKText, useNativeKitTheme } from "@uvse/nativekit";
 
