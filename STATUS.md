@@ -43,3 +43,5 @@ NativeWind 5 remains a preview dependency even though Gluestack UI v5 is stable.
 **Required before merge:** regenerate SDK 58 lockfile; check native peer versions,
 compile Expo showcase, validate generated icons, pass Android/iOS native builds,
 run a11y review, and resolve GitHub Actions startup_failure.
+
+| Reference typography | Expo Google Fonts + useFonts for IBM Plex Sans, Inter, Fira Code | Install, render and verify Android/iOS glyph metrics and legibility |

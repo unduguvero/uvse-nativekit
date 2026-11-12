@@ -29,7 +29,7 @@ an independent React Native screen implementation using sample CBO/group/member 
 | Double-layer soft shadows | RN elevation + small blur shadows | Light layers, not heavy glassmorphism |
 | Hero blue-to-teal gradient | Local `react-native-svg` gradient | Blue-to-teal operational hero |
 | Decorative contour topography | Locally generated SVG contour paths | Ambient, not distracting |
-| IBM Plex Sans/Inter/Fira Code | Target font roles in token contract | Must load licensed assets before exact typography QA |
+| IBM Plex Sans/Inter/Fira Code | Target font roles in token contract | Expo Google Fonts runtime loader integrated; exact typography QA pending |
 
 ## Layout contract
 
@@ -57,8 +57,7 @@ an independent React Native screen implementation using sample CBO/group/member 
 
 ## Remaining parity and acceptance
 
-1. Review fonts; install IBM Plex Sans, Inter and Fira Code only through supported,
-   appropriately licensed Expo font sources. Do not assume HTML browser fonts exist on Android.
+1. Review runtime-loaded IBM Plex Sans, Inter and Fira Code on native devices. Confirm fonts load, render cleanly, and have adequate size/contrast.
 2. Verify responsive density at widths 360, 390, 415, 820, 950, 1366 and 1640.
 3. Check phone landscape, Android back behavior, tablet resize, focus traversal,
    dynamic text, system dark mode and contrast.

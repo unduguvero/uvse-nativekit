@@ -22,7 +22,7 @@ assert.match(metro, /withNativewind/);
 assert.match(file("examples/expo-showcase/App.tsx"), /import "\.\/global.css"/);
 assert.match(shell, /const tablet = width >= 820/);
 assert.match(shell, /GluestackUIProvider/);
-assert.match(shell, /REFERENCE_HEADER_NONMATCH|ReferencePageIntro/);
+assert.match(shell, /ReferencePageIntro/);
 assert.match(shell, /COMMUNITY OPERATIONS|COMMUNITY/);
 for (const name of ["overview", "communities", "people", "wallets", "inbox", "showcase", "settings"]) {
   assert.ok(shell.includes(`id: "${name}"`), "Missing screen " + name);
@@ -31,5 +31,8 @@ assert.match(pieces, /GluestackButton/);
 assert.match(pieces, /GluestackCard/);
 assert.match(pieces, /contourPaths|const contours/);
 assert.match(pieces, /#17416A/);
+assert.match(shell, /IBMPlexSans_700Bold/);
+assert.match(shell, /Inter_400Regular/);
+assert.match(shell, /FiraCode_400Regular/);
 assert.ok(existsSync(resolve(root,"third_party/gluestack-ui.LICENSE")));
 console.log("Static source design and dependency contracts passed. Runtime/device validation still required.");

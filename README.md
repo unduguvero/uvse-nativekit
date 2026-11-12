@@ -91,6 +91,11 @@ packages remain framework-neutral. NativeWind v5 is a **preview** package,
 and this is still an unverified migration; do not assume production readiness
 because Gluestack UI v5 itself is stable.
 
+The showcase uses licensed Expo Google Fonts for the reference's typography:
+IBM Plex Sans (headings), Inter (body) and Fira Code (monospaced numbers).
+Font files are resolved through package dependencies and are not copied into
+this repository. The `expo-font` hook provides a system-font fallback on error.
+
 Package changes require a new `pnpm-lock.yaml`, Expo compatibility checks,
 typecheck, device inspection and packed consumers. `pnpm verify:showcase-source`
 performs source-contract assertions only, not native tests.
