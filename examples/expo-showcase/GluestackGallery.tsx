@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { useWindowDimensions } from "react-native";
-import { CheckCircle2, ShieldCheck, UsersRound, Wallet } from "lucide-react-native";
+import { Bookmark, BookmarkCheck, CheckCircle2, ShieldCheck, UsersRound, Wallet } from "lucide-react-native";
+import { StateIcon, StateIconButton } from "@uvse/nativekit-icons";
 import { useToast } from "@uvse/nativekit";
 import { Box } from "@uvse/nativekit/ui/box";
 import { Card } from "@uvse/nativekit/ui/card";
@@ -27,6 +28,7 @@ export function GluestackGallery() {
   const [confirmed, setConfirmed] = useState(false);
   const [stage, setStage] = useState(38);
   const [loading, setLoading] = useState(false);
+  const [saved, setSaved] = useState(false);
   const columns = width >= 1120;
   const preview = (what: string) => notify({
     title: "Interactive component preview", tone: "info",
@@ -46,6 +48,35 @@ export function GluestackGallery() {
         <Badge variant="outline"><BadgeText>NativeWind v5</BadgeText></Badge>
         <Badge variant="outline"><BadgeText>Tailwind CSS v4</BadgeText></Badge>
         <Badge variant="outline"><BadgeText>Gluestack UI v5</BadgeText></Badge>
+      </HStack>
+    </Card>
+    <Card className="bg-card border-border rounded-2xl p-5 gap-4">
+      <VStack className="gap-1">
+        <Text className="text-foreground font-bold text-lg">Active and inactive icon designs</Text>
+        <Text className="text-muted-foreground text-xs">
+          Navigation tabs and buttons can swap the glyph itself, not only the color.
+          The active state stays controlled by the selected route or button value.
+        </Text>
+      </VStack>
+      <HStack className="items-center flex-wrap gap-4">
+        <VStack className="items-center gap-1">
+          <StateIcon icon={Bookmark} activeIcon={BookmarkCheck} active={false} size={26} />
+          <Text className="text-muted-foreground text-xs">Normal</Text>
+        </VStack>
+        <VStack className="items-center gap-1">
+          <StateIcon icon={Bookmark} activeIcon={BookmarkCheck} active size={26} />
+          <Text className="text-muted-foreground text-xs">Active</Text>
+        </VStack>
+        <Box className="flex-1" style={{ minWidth: 150 }}>
+          <HStack className="items-center gap-3">
+            <StateIconButton icon={Bookmark} activeIcon={BookmarkCheck}
+              active={saved} onPress={() => setSaved(v => !v)}
+              accessibilityLabel="Save example" activeAccessibilityLabel="Unsave example" />
+            <Text className="text-foreground text-sm">
+              {saved ? "Saved — tap to undo" : "Tap to save this example"}
+            </Text>
+          </HStack>
+        </Box>
       </HStack>
     </Card>
     <Box className="flex-row flex-wrap gap-4 items-start">

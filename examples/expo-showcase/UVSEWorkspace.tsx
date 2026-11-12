@@ -8,13 +8,15 @@ import { FiraCode_400Regular } from "@expo-google-fonts/fira-code";
 import {
   ArrowRight, ArrowUpRight, Bell, Building2, ChevronRight, CircleHelp, Clock3,
   FileText, Home, Layers3, LayoutDashboard, Plus, Search, Settings2,
-  ShieldCheck, UsersRound, Wallet, X,
+  ShieldCheck, UsersRound, Wallet, X, LayoutGrid, Building, Users,
+  WalletCards, BellRing, Layers, Settings,
 } from "lucide-react-native";
 import {
   BrandProvider, Button, Card, NativeKitUIProvider, NKText, OTPInput, PasswordField,
   ProgressBar, StateView, SwitchField, Tabs, useNativeKitTheme,
   useToast, type PaletteSelection, type ThemePreference,
 } from "@uvse/nativekit";
+import { StateIcon } from "@uvse/nativekit-icons";
 import { LineChart } from "@uvse/nativekit-charts";
 import { makeUVSEIdentity, UVSESymbol } from "@uvse/nativekit-brand-uvse";
 import { ReferenceHero as Hero, ReferenceMetric as Metric, ReferencePageIntro } from "./ReferencePieces";
@@ -29,13 +31,13 @@ import { VariantsGallery } from "./VariantsGallery";
 import { WorkflowGallery } from "./WorkflowGallery";
 
 const NAV = [
-  { id: "overview", label: "Overview", icon: LayoutDashboard },
-  { id: "communities", label: "Communities", icon: Building2 },
-  { id: "people", label: "Members", icon: UsersRound },
-  { id: "wallets", label: "Wallets", icon: Wallet },
-  { id: "inbox", label: "Inbox", icon: Bell },
-  { id: "showcase", label: "Component library", icon: Layers3 },
-  { id: "settings", label: "Appearance", icon: Settings2 },
+  { id: "overview", label: "Overview", icon: LayoutDashboard, activeIcon: LayoutGrid },
+  { id: "communities", label: "Communities", icon: Building2, activeIcon: Building },
+  { id: "people", label: "Members", icon: UsersRound, activeIcon: Users },
+  { id: "wallets", label: "Wallets", icon: Wallet, activeIcon: WalletCards },
+  { id: "inbox", label: "Inbox", icon: Bell, activeIcon: BellRing },
+  { id: "showcase", label: "Component library", icon: Layers3, activeIcon: Layers },
+  { id: "settings", label: "Appearance", icon: Settings2, activeIcon: Settings },
 ] as const;
 type Screen = (typeof NAV)[number]["id"];
 type Props = {
@@ -425,13 +427,13 @@ function Workspace({ mode, onModeChange, palette, onPaletteChange }: Props) {
             fontSize: 10, letterSpacing: 1.2,
           }}>{group.label}</NKText>
           {NAV.filter(item => group.ids.includes(item.id)).map(item => {
-            const Icon = item.icon, selected = screen === item.id;
+            const selected = screen === item.id;
             return <Pressable key={item.id} onPress={() => changeScreen(item.id)}
               accessibilityRole="button" accessibilityState={{ selected }}
               style={{ flexDirection: "row", alignItems: "center", gap: 11, minHeight: 44,
                 borderRadius: 10, paddingHorizontal: 11,
                 backgroundColor: selected ? t.colors.secondary : "transparent" }}>
-              <Icon size={18} color={selected ? t.colors.primary : t.colors.muted} />
+              <StateIcon icon={item.icon} activeIcon={item.activeIcon} active={selected} size={18} />
               <NKText variant="label" style={{ fontSize: 12.5,
                 color: selected ? t.colors.primary : t.colors.muted,
                 fontWeight: selected ? "800" : "600" }}>{item.label}</NKText>
@@ -524,14 +526,14 @@ function Workspace({ mode, onModeChange, palette, onPaletteChange }: Props) {
       borderColor: t.colors.border, paddingBottom: Math.max(inset.bottom, 8),
       flexDirection: "row", paddingHorizontal: 4, paddingTop: 5 }}>
       {mobileNav.map(item => {
-        const Icon = item.icon, active = screen === item.id;
+        const active = screen === item.id;
         return <Pressable key={item.id} onPress={() => changeScreen(item.id)}
           accessibilityRole="tab" accessibilityState={{ selected: active }}
           style={{ flex: 1, alignItems: "center", gap: 3, paddingVertical: 7, minHeight: 54 }}>
           <View style={{ minWidth: 49, minHeight: 29, borderRadius: 11,
             backgroundColor: active ? t.colors.secondary : "transparent",
             justifyContent: "center", alignItems: "center" }}>
-            <Icon size={21} color={active ? t.colors.primary : t.colors.muted} />
+            <StateIcon icon={item.icon} activeIcon={item.activeIcon} active={active} size={21} />
           </View>
           <NKText variant="caption" style={{ fontSize: 10, fontWeight: active ? "700" : "500",
             color: active ? t.colors.primary : t.colors.muted }}>
