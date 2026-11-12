@@ -1,9 +1,11 @@
 import React, { useState } from "react";
 import {
-  Pressable, Switch, TextInput, View,
+  Pressable, TextInput, View,
   type StyleProp, type TextInputProps, type ViewStyle,
 } from "react-native";
 import { useNativeKitTheme } from "./provider";
+import { Input as GInput, InputField as GInputField } from "./ui/input";
+import { Switch as GSwitch } from "./ui/switch";
 import { NKText } from "./surface";
 import { resolveFieldAppearance, type ComponentSize, type ComponentShape, type ComponentDensity,
   type FieldVariant, type FieldValidationState } from "./variant-contract";
@@ -35,7 +37,7 @@ export function TextField({
   const fontSize = size === "xs" || size === "sm" ? 14 : size === "xl" ? 18 : 15;
   return <View style={[{gap:6},containerStyle]}>
     <NKText variant="label">{label}</NKText>
-    <View style={{
+    <GInput isDisabled={!editable} isInvalid={!!error} style={{
       flexDirection:"row",alignItems:"center",gap:t.spacing.sm,
       borderWidth:v.borderWidth,borderColor:v.borderColor,
       borderBottomWidth:v.borderBottomWidth,
@@ -44,7 +46,7 @@ export function TextField({
       minHeight:v.minHeight,opacity:v.opacity,
     }}>
       {leading}
-      <TextInput {...props} editable={editable}
+      <GInputField {...props} editable={editable}
         accessibilityLabel={props.accessibilityLabel ?? label}
         accessibilityState={{disabled:!editable}}
         onFocus={(event)=>{setFocused(true);props.onFocus?.(event);}}
@@ -53,7 +55,7 @@ export function TextField({
         style={[{flex:1,minHeight:height,paddingVertical:4,fontSize,
           fontFamily:t.typography.body,color:t.colors.foreground},style]} />
       {trailing}
-    </View>
+    </GInput>
     {error ? <NKText variant="caption" tone="danger" accessibilityRole="alert">{error}</NKText>
       : hint ? <NKText variant="caption" tone="muted">{hint}</NKText> : null}
   </View>;
@@ -68,7 +70,8 @@ export function PasswordField(props: Omit<FieldProps, "secureTextEntry" | "trail
     trailing={<Pressable accessibilityRole="button"
       accessibilityLabel={visible ? "Hide password" : "Show password"}
       accessibilityState={{ expanded: visible }}
-      hitSlop={12} onPress={() => setVisible(!visible)}>
+      hitSlop={12} onPress={() => setVisible(!visible)}
+      style={{minHeight:44,minWidth:44,alignItems:"center",justifyContent:"center"}}>
       <NKText variant="label" style={{ color: t.colors.primary }}>{visible ? "Hide" : "Show"}</NKText>
     </Pressable>} />;
 }
@@ -117,7 +120,7 @@ export function SwitchField({
       <NKText variant="label">{label}</NKText>
       {description ? <NKText variant="caption" tone="muted">{description}</NKText> : null}
     </View>
-    <Switch value={value} onValueChange={onValueChange} disabled={disabled}
+    <GSwitch value={value} onValueChange={onValueChange} isDisabled={disabled}
       accessibilityLabel={label} accessibilityRole="switch"
       trackColor={{ false: t.colors.borderStrong, true: t.colors.primary }}
       thumbColor={t.colors.surface} />
