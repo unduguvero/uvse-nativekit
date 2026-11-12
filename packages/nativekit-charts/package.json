@@ -1,6 +1,6 @@
 {
   "name": "@uvse/nativekit-charts",
-  "version": "0.1.0",
+  "version": "0.2.0-alpha.1",
   "description": "Small SVG charts for React Native",
   "license": "UNLICENSED",
   "type": "module",
@@ -24,7 +24,7 @@
     "test": "tsx --test test/*.test.ts"
   },
   "peerDependencies": {
-    "@uvse/nativekit": ">=0.1.0 <1.0.0",
+    "@uvse/nativekit": ">=0.2.0-alpha.1 <1.0.0",
     "react": ">=19.0.0",
     "react-native": ">=0.80.0",
     "react-native-svg": ">=15.0.0"

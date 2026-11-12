@@ -52,8 +52,8 @@
     "react-native": ">=0.86.0",
     "react-native-svg": ">=15.0.0",
     "react-native-reanimated": ">=4.0.0",
-    "nativewind": "5.0.0-rc.0",
-    "react-native-css": "3.1.0-rc.0"
+    "nativewind": "5.0.0-rc.1",
+    "react-native-css": "3.1.0-rc.1"
   },
   "devDependencies": {
     "@types/react": "^19.3.0",
@@ -65,8 +65,8 @@
     "@expo/html-elements": "^0.12.5",
     "react-native-svg": "15.16.0",
     "react-native-reanimated": "4.7.1",
-    "nativewind": "5.0.0-rc.0",
-    "react-native-css": "3.1.0-rc.0"
+    "nativewind": "5.0.0-rc.1",
+    "react-native-css": "3.1.0-rc.1"
   },
   "react-native": "./lib/index.js",
   "dependencies": {

@@ -13,8 +13,8 @@ const metro = file("examples/expo-showcase/metro.config.js");
 for (const dependency of ["nativewind", "react-native-css", "@gluestack-ui/core", "@gluestack-ui/utils"]) {
   assert.ok(pkg.dependencies[dependency], "Missing Gluestack/NativeWind dependency " + dependency);
 }
-assert.equal(pkg.dependencies.nativewind, "5.0.0-rc.0");
-assert.equal(pkg.dependencies["react-native-css"], "3.1.0-rc.0");
+assert.equal(pkg.dependencies.nativewind, "5.0.0-rc.1");
+assert.equal(pkg.dependencies["react-native-css"], "3.1.0-rc.1");
 assert.match(pkg.devDependencies.tailwindcss, /^\^4\./);
 assert.match(css, /@import "nativewind\/theme"/);
 assert.match(css, /@uvse\/nativekit\/styles.css/);
@@ -46,8 +46,8 @@ assert.ok(corePkg.exports["./ui/*"]);
 assert.ok(corePkg.exports["./styles.css"]);
 assert.ok(corePkg.sideEffects.includes("./styles.css"));
 assert.equal(corePkg.version, "0.2.0-alpha.1");
-assert.equal(corePkg.peerDependencies.nativewind, "5.0.0-rc.0");
-assert.equal(corePkg.peerDependencies["react-native-css"], "3.1.0-rc.0");
+assert.equal(corePkg.peerDependencies.nativewind, "5.0.0-rc.1");
+assert.equal(corePkg.peerDependencies["react-native-css"], "3.1.0-rc.1");
 assert.ok(file("packages/nativekit/src/ui/index.ts").includes("export * from"));
 assert.ok(!existsSync(resolve(root,"packages/nativekit/nativewind.cjs")));
 assert.match(pieces, /GluestackCard/);
