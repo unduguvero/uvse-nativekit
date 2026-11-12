@@ -99,7 +99,7 @@ export function ReferenceMetric({ label, value, detail, icon: Icon, tone, width 
         <Icon size={17} color={t.colors.primary} />
       </View>
     </View>
-    <NKText variant="title" style={{ fontSize: 26, lineHeight: 32, letterSpacing: -.7 }}>
+    <NKText variant="numeric" style={{ fontSize: 25, lineHeight: 32, letterSpacing: -.7 }}>
       {value}
     </NKText>
     <View style={{ flexDirection: "row", gap: 5, alignItems: "center", flexWrap: "wrap" }}>

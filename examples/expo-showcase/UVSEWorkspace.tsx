@@ -265,7 +265,7 @@ function Wallets({ preview }: { preview: (s: string) => void }) {
           <View style={{ flex: 1, gap: 4 }}>
             <NKText variant="label">{name}</NKText><NKText variant="caption" tone="muted">{kind}</NKText>
           </View>
-          <NKText variant="label">{balance}</NKText>
+          <NKText variant="numeric" style={{ fontSize: 13 }}>{balance}</NKText>
         </View>)}
     </Card>
     <Card variant="outlined" style={{ gap: 13, borderRadius: 20 }}>
