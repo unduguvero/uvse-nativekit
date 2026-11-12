@@ -23,8 +23,14 @@ import {
   ViewStyle,
   VirtualizedList,
 } from 'react-native';
+import type { VirtualizedListProps } from 'react-native';
+import type { ForwardRefComponent } from '../forward-ref';
+import type { CreatorComponent, CreatorPart } from '../creator-types';
 
-const ItemWrapper = React.forwardRef<
+const ItemWrapper: ForwardRefComponent<
+  React.ComponentRef<typeof Pressable>,
+  PressableProps
+> = React.forwardRef<
   React.ComponentRef<typeof Pressable>,
   PressableProps
 >(function ItemWrapper({ ...props }, ref) {
@@ -44,6 +50,84 @@ const AnimatedPressable = createMotionAnimatedComponent(
 ) as React.ComponentType<IAnimatedPressableProps>;
 
 const StyledUIIcon = styled(UIIcon, { className: "style" });
+type VirtualizedListAdapterProps = VirtualizedListProps;
+const VirtualizedListAdapter = VirtualizedList as unknown as React.ComponentType<VirtualizedListAdapterProps>;
+const styleVirtualizedList = styled as unknown as (
+  component: React.ComponentType<VirtualizedListAdapterProps>,
+  mapping: { className: 'style' }
+) => React.ComponentType<VirtualizedListAdapterProps & { className?: string }>;
+const StyledVirtualizedList: React.ComponentType<
+  VirtualizedListAdapterProps & { className?: string }
+> = styleVirtualizedList(VirtualizedListAdapter, { className: 'style' });
+
+type ActionsheetRootProps = React.ComponentProps<typeof View> & {
+  isOpen?: boolean;
+  defaultIsOpen?: boolean;
+  onOpen?: () => void;
+  onClose?: () => void;
+  useRNModal?: boolean;
+  trapFocus?: boolean;
+  closeOnOverlayClick?: boolean;
+  isKeyboardDismissable?: boolean;
+  animationPreset?: 'fade' | 'slide' | 'none';
+  snapPoints?: number[];
+  preventScroll?: boolean;
+};
+
+type ActionsheetComponent = CreatorComponent<
+  React.ComponentRef<typeof View>,
+  ActionsheetRootProps,
+  {
+    Content: CreatorPart<
+      React.ComponentRef<typeof MotionView>,
+      React.ComponentProps<typeof MotionView> & { focusScope?: boolean }
+    >;
+    Item: CreatorPart<
+      React.ComponentRef<typeof ItemWrapper>,
+      React.ComponentProps<typeof ItemWrapper> & {
+        isDisabled?: boolean;
+        isHovered?: boolean;
+        isPressed?: boolean;
+        isFocused?: boolean;
+        isFocusVisible?: boolean;
+      }
+    >;
+    ItemText: CreatorPart<React.ComponentRef<typeof Text>, React.ComponentProps<typeof Text>>;
+    DragIndicator: CreatorPart<React.ComponentRef<typeof View>, React.ComponentProps<typeof View>>;
+    Backdrop: CreatorPart<
+      React.ComponentRef<typeof AnimatedPressable>,
+      React.ComponentProps<typeof AnimatedPressable>
+    >;
+    DragIndicatorWrapper: CreatorPart<
+      React.ComponentRef<typeof View>,
+      React.ComponentProps<typeof View>
+    >;
+    ScrollView: CreatorPart<
+      React.ComponentRef<typeof ScrollView>,
+      React.ComponentProps<typeof ScrollView>
+    >;
+    VirtualizedList: CreatorPart<
+      VirtualizedList,
+      React.ComponentProps<typeof StyledVirtualizedList>
+    >;
+    FlatList: CreatorPart<
+      React.ComponentRef<typeof FlatList>,
+      React.ComponentProps<typeof FlatList>
+    >;
+    SectionList: CreatorPart<
+      React.ComponentRef<typeof SectionList>,
+      React.ComponentProps<typeof SectionList>
+    >;
+    SectionHeaderText: CreatorPart<
+      React.ComponentRef<typeof H4>,
+      React.ComponentProps<typeof H4>
+    >;
+    Icon: CreatorPart<
+      React.ComponentRef<typeof StyledUIIcon>,
+      React.ComponentProps<typeof StyledUIIcon>
+    >;
+  }
+>;
 
 export const UIActionsheet = createActionsheet({
   Root: View,
@@ -54,13 +138,13 @@ export const UIActionsheet = createActionsheet({
   IndicatorWrapper: View,
   Backdrop: AnimatedPressable,
   ScrollView: ScrollView,
-  VirtualizedList: VirtualizedList,
+  VirtualizedList: StyledVirtualizedList,
   FlatList: FlatList,
   SectionList: SectionList,
   SectionHeaderText: H4,
   Icon: StyledUIIcon,
   AnimatePresence: AnimatePresence,
-});
+}) as ActionsheetComponent;
 
 const actionsheetStyle = tva({ base: 'w-full h-full web:pointer-events-none' });
 
@@ -209,7 +293,10 @@ type IActionsheetIconProps = VariantProps<typeof actionsheetIconStyle> &
     width?: number;
   };
 
-const Actionsheet = React.forwardRef<
+const Actionsheet: ForwardRefComponent<
+  React.ComponentRef<typeof UIActionsheet>,
+  IActionsheetProps
+> = React.forwardRef<
   React.ComponentRef<typeof UIActionsheet>,
   IActionsheetProps
 >(function Actionsheet({ className, ...props }, ref) {
@@ -224,7 +311,10 @@ const Actionsheet = React.forwardRef<
   );
 });
 
-const ActionsheetContent = React.forwardRef<
+const ActionsheetContent: ForwardRefComponent<
+  React.ComponentRef<typeof UIActionsheet.Content>,
+  IActionsheetContentProps
+> = React.forwardRef<
   React.ComponentRef<typeof UIActionsheet.Content>,
   IActionsheetContentProps
 >(function ActionsheetContent({ className, ...props }, ref) {
@@ -239,7 +329,10 @@ const ActionsheetContent = React.forwardRef<
   );
 });
 
-const ActionsheetItem = React.forwardRef<
+const ActionsheetItem: ForwardRefComponent<
+  React.ComponentRef<typeof UIActionsheet.Item>,
+  IActionsheetItemProps
+> = React.forwardRef<
   React.ComponentRef<typeof UIActionsheet.Item>,
   IActionsheetItemProps
 >(function ActionsheetItem({ className, ...props }, ref) {
@@ -254,7 +347,10 @@ const ActionsheetItem = React.forwardRef<
   );
 });
 
-const ActionsheetItemText = React.forwardRef<
+const ActionsheetItemText: ForwardRefComponent<
+  React.ComponentRef<typeof UIActionsheet.ItemText>,
+  IActionsheetItemTextProps
+> = React.forwardRef<
   React.ComponentRef<typeof UIActionsheet.ItemText>,
   IActionsheetItemTextProps
 >(function ActionsheetItemText(
@@ -276,7 +372,10 @@ const ActionsheetItemText = React.forwardRef<
   );
 });
 
-const ActionsheetDragIndicator = React.forwardRef<
+const ActionsheetDragIndicator: ForwardRefComponent<
+  React.ComponentRef<typeof UIActionsheet.DragIndicator>,
+  IActionsheetDragIndicatorProps
+> = React.forwardRef<
   React.ComponentRef<typeof UIActionsheet.DragIndicator>,
   IActionsheetDragIndicatorProps
 >(function ActionsheetDragIndicator({ className, ...props }, ref) {
@@ -291,7 +390,10 @@ const ActionsheetDragIndicator = React.forwardRef<
   );
 });
 
-const ActionsheetDragIndicatorWrapper = React.forwardRef<
+const ActionsheetDragIndicatorWrapper: ForwardRefComponent<
+  React.ComponentRef<typeof UIActionsheet.DragIndicatorWrapper>,
+  IActionsheetDragIndicatorWrapperProps
+> = React.forwardRef<
   React.ComponentRef<typeof UIActionsheet.DragIndicatorWrapper>,
   IActionsheetDragIndicatorWrapperProps
 >(function ActionsheetDragIndicatorWrapper({ className, ...props }, ref) {
@@ -306,7 +408,10 @@ const ActionsheetDragIndicatorWrapper = React.forwardRef<
   );
 });
 
-const ActionsheetBackdrop = React.forwardRef<
+const ActionsheetBackdrop: ForwardRefComponent<
+  React.ComponentRef<typeof UIActionsheet.Backdrop>,
+  IActionsheetBackdropProps
+> = React.forwardRef<
   React.ComponentRef<typeof UIActionsheet.Backdrop>,
   IActionsheetBackdropProps
 >(function ActionsheetBackdrop({ className, ...props }, ref) {
@@ -349,7 +454,10 @@ const ActionsheetScrollView = React.forwardRef<
   );
 });
 
-const ActionsheetVirtualizedList = React.forwardRef<
+const ActionsheetVirtualizedList: ForwardRefComponent<
+  React.ComponentRef<typeof UIActionsheet.VirtualizedList>,
+  IActionsheetVirtualizedListProps
+> = React.forwardRef<
   React.ComponentRef<typeof UIActionsheet.VirtualizedList>,
   IActionsheetVirtualizedListProps
 >(function ActionsheetVirtualizedList({ className, ...props }, ref) {
@@ -394,7 +502,10 @@ const ActionsheetSectionList = React.forwardRef<
   );
 });
 
-const ActionsheetSectionHeaderText = React.forwardRef<
+const ActionsheetSectionHeaderText: ForwardRefComponent<
+  React.ComponentRef<typeof UIActionsheet.SectionHeaderText>,
+  IActionsheetSectionHeaderTextProps
+> = React.forwardRef<
   React.ComponentRef<typeof UIActionsheet.SectionHeaderText>,
   IActionsheetSectionHeaderTextProps
 >(function ActionsheetSectionHeaderText(

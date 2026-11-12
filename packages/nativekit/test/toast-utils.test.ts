@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { upsertToast, patchToast, toastLifetime } from "../src/toast-utils";
+import { upsertToast, patchToast, toastLifetime } from "../src/utils/toast-utils";
 
 const a = { id: 1, key: "upload", message: "Uploading", tone: "loading" as const, createdAt: 1 };
 const b = { id: 1, key: "upload", message: "Completed", tone: "success" as const, createdAt: 2 };

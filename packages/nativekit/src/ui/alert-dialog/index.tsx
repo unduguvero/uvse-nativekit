@@ -15,6 +15,9 @@ import Animated, {
   FadeOut,
   ZoomIn
 } from 'react-native-reanimated';
+import type { ForwardRefComponent } from '../forward-ref';
+import type { RefComponent } from '../creator-types';
+import type { CreatorComponent, CreatorPart } from '../creator-types';
 
 const SCOPE = 'ALERT_DIALOG';
 
@@ -28,10 +31,53 @@ const AnimatedView = Animated.createAnimatedComponent(View);
 // the runtime component and its native animations stay unchanged.
 type AlertBackdropAdapterProps = React.ComponentPropsWithoutRef<typeof Pressable> &
   Pick<React.ComponentProps<typeof AnimatedPressable>, 'entering' | 'exiting'>;
-const StyledAnimatedPressable = styled(
+const StyledAnimatedPressable: RefComponent<
+  React.ComponentRef<typeof Pressable>,
+  AlertBackdropAdapterProps & { className?: string }
+> = styled(
   AnimatedPressable as unknown as React.ComponentType<AlertBackdropAdapterProps>,
   { className: 'style' }
-);
+) as unknown as RefComponent<
+  React.ComponentRef<typeof Pressable>,
+  AlertBackdropAdapterProps & { className?: string }
+>;
+
+type AlertDialogRootProps = React.ComponentProps<typeof RootComponent> & {
+  isOpen?: boolean;
+  defaultIsOpen?: boolean;
+  onClose?: () => void;
+  avoidKeyboard?: boolean;
+  closeOnOverlayClick?: boolean;
+  isKeyboardDismissable?: boolean;
+  animationPreset?: 'slide' | 'fade';
+  useRNModal?: boolean;
+  children?: React.ReactNode;
+};
+
+type AccessibleAlertDialogComponent = CreatorComponent<
+  React.ComponentRef<typeof RootComponent>,
+  AlertDialogRootProps,
+  {
+    Content: CreatorPart<
+      React.ComponentRef<typeof AnimatedView>,
+      React.ComponentProps<typeof AnimatedView> & { focusScope?: boolean }
+    >;
+    CloseButton: CreatorPart<
+      React.ComponentRef<typeof Pressable>,
+      React.ComponentProps<typeof Pressable>
+    >;
+    Header: CreatorPart<React.ComponentRef<typeof View>, React.ComponentProps<typeof View>>;
+    Footer: CreatorPart<React.ComponentRef<typeof View>, React.ComponentProps<typeof View>>;
+    Body: CreatorPart<
+      React.ComponentRef<typeof ScrollView>,
+      React.ComponentProps<typeof ScrollView>
+    >;
+    Backdrop: CreatorPart<
+      React.ComponentRef<typeof StyledAnimatedPressable>,
+      AlertBackdropAdapterProps
+    >;
+  }
+>;
 
 const UIAccessibleAlertDialog = createAlertDialog({
   Root: RootComponent,
@@ -41,7 +87,7 @@ const UIAccessibleAlertDialog = createAlertDialog({
   Header: View,
   Footer: View,
   Backdrop: StyledAnimatedPressable,
-});
+}) as AccessibleAlertDialogComponent;
 
 const alertDialogStyle = tva({
   base: 'group/modal w-full h-full justify-center items-center web:pointer-events-none',
@@ -137,7 +183,10 @@ const AlertDialog = React.forwardRef<
   );
 });
 
-const AlertDialogContent = React.forwardRef<
+const AlertDialogContent: ForwardRefComponent<
+  React.ComponentRef<typeof UIAccessibleAlertDialog.Content>,
+  IAlertDialogContentProps
+> = React.forwardRef<
   React.ComponentRef<typeof UIAccessibleAlertDialog.Content>,
   IAlertDialogContentProps
 >(function AlertDialogContent({ className, size, ...props }, ref) {
@@ -161,7 +210,10 @@ const AlertDialogContent = React.forwardRef<
   );
 });
 
-const AlertDialogCloseButton = React.forwardRef<
+const AlertDialogCloseButton: ForwardRefComponent<
+  React.ComponentRef<typeof UIAccessibleAlertDialog.CloseButton>,
+  IAlertDialogCloseButtonProps
+> = React.forwardRef<
   React.ComponentRef<typeof UIAccessibleAlertDialog.CloseButton>,
   IAlertDialogCloseButtonProps
 >(function AlertDialogCloseButton({ className, ...props }, ref) {
@@ -176,7 +228,10 @@ const AlertDialogCloseButton = React.forwardRef<
   );
 });
 
-const AlertDialogHeader = React.forwardRef<
+const AlertDialogHeader: ForwardRefComponent<
+  React.ComponentRef<typeof UIAccessibleAlertDialog.Header>,
+  IAlertDialogHeaderProps
+> = React.forwardRef<
   React.ComponentRef<typeof UIAccessibleAlertDialog.Header>,
   IAlertDialogHeaderProps
 >(function AlertDialogHeader({ className, ...props }, ref) {
@@ -191,7 +246,10 @@ const AlertDialogHeader = React.forwardRef<
   );
 });
 
-const AlertDialogFooter = React.forwardRef<
+const AlertDialogFooter: ForwardRefComponent<
+  React.ComponentRef<typeof UIAccessibleAlertDialog.Footer>,
+  IAlertDialogFooterProps
+> = React.forwardRef<
   React.ComponentRef<typeof UIAccessibleAlertDialog.Footer>,
   IAlertDialogFooterProps
 >(function AlertDialogFooter({ className, ...props }, ref) {
@@ -221,7 +279,10 @@ const AlertDialogBody = React.forwardRef<
   );
 });
 
-const AlertDialogBackdrop = React.forwardRef<
+const AlertDialogBackdrop: ForwardRefComponent<
+  React.ComponentRef<typeof UIAccessibleAlertDialog.Backdrop>,
+  IAlertDialogBackdropProps
+> = React.forwardRef<
   React.ComponentRef<typeof UIAccessibleAlertDialog.Backdrop>,
   IAlertDialogBackdropProps
 >(function AlertDialogBackdrop({ className, ...props }, ref) {

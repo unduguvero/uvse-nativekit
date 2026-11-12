@@ -2,6 +2,7 @@ import React, { forwardRef } from 'react';
 import type { VariantProps } from '@gluestack-ui/utils/nativewind-utils';
 import { View } from 'react-native';
 import { skeletonStyle, skeletonTextStyle } from './styles';
+import type { ForwardRefComponent } from '../forward-ref';
 
 type ISkeletonProps = React.ComponentProps<typeof View> &
   VariantProps<typeof skeletonStyle> & {
@@ -17,7 +18,8 @@ type ISkeletonTextProps = React.ComponentProps<typeof View> &
     startColor?: string;
   };
 
-const Skeleton = forwardRef<React.ComponentRef<typeof View>, ISkeletonProps>(
+const Skeleton: ForwardRefComponent<React.ComponentRef<typeof View>, ISkeletonProps> =
+  forwardRef<React.ComponentRef<typeof View>, ISkeletonProps>(
   function Skeleton(
     {
       className,
@@ -48,7 +50,10 @@ const Skeleton = forwardRef<React.ComponentRef<typeof View>, ISkeletonProps>(
   }
 );
 
-const SkeletonText = forwardRef<
+const SkeletonText: ForwardRefComponent<
+  React.ComponentRef<typeof View>,
+  ISkeletonTextProps
+> = forwardRef<
   React.ComponentRef<typeof View>,
   ISkeletonTextProps
 >(function SkeletonText(

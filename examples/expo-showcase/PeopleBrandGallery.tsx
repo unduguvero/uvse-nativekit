@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { View } from "react-native";
 import {
-  ActionButtonGroup, Avatar, AvatarGroup, BrandHeader, ButtonGroup,
+  ActionGroup, Avatar, AvatarGroup, BrandHeader, ToggleGroup,
   InvitationCard, InvitePersonPanel, MemberRoleEditor,
   Card, NKText, PaletteSelector, PeopleDirectory, QuickActionsWidget, MetricWidget,
   PeopleWidget, ThemeModeSelector, WelcomeScreen, WidgetGrid,
@@ -51,15 +51,15 @@ export function PeopleBrandGallery({palette,onPaletteChange,mode,onModeChange}:{
     <Card level="raised">
       <View style={{gap:t.spacing.md}}>
         <NKText variant="heading">Button groups</NKText>
-        <ButtonGroup label="Dashboard view" items={[
+        <ToggleGroup label="Dashboard view" items={[
           {id:"overview",label:"Overview"},{id:"activity",label:"Activity"},
           {id:"insights",label:"Insights"},
         ]} value={choice} onChange={setChoice} fullWidth/>
-        <ButtonGroup label="Notification preferences" multiple
+        <ToggleGroup label="Notification preferences" multiple
           items={[{id:"alerts",label:"Alerts"},{id:"reports",label:"Reports"},
             {id:"updates",label:"Updates"}]}
           values={features} onValuesChange={setFeatures} fullWidth variant="outline"/>
-        <ActionButtonGroup actions={[
+        <ActionGroup actions={[
           {id:"invite",label:"Invite",onPress:()=>setMessage("Invite action selected")},
           {id:"view",label:"View members",variant:"secondary",
             onPress:()=>setMessage("Open member directory")},
@@ -112,7 +112,7 @@ export function PeopleBrandGallery({palette,onPaletteChange,mode,onModeChange}:{
     <Card level="raised">
       <View style={{gap:t.spacing.md}}>
         <NKText variant="heading">Welcome screen</NKText>
-        <ActionButtonGroup actions={[
+        <ActionGroup actions={[
           {id:"toggle",label:welcome?"Hide welcome preview":"Show welcome preview",
             onPress:()=>setWelcome(v=>!v)},
         ]}/>

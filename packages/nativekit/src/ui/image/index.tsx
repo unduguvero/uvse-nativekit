@@ -3,6 +3,7 @@ import { createImage } from '@gluestack-ui/core/image/creator';
 import { Platform, Image as RNImage } from 'react-native';
 import { tva } from '@gluestack-ui/utils/nativewind-utils';
 import type { VariantProps } from '@gluestack-ui/utils/nativewind-utils';
+import type { ForwardRefComponent } from '../forward-ref';
 
 const imageStyle = tva({
   base: 'max-w-full',
@@ -25,7 +26,10 @@ const UIImage = createImage({ Root: RNImage });
 
 type ImageProps = VariantProps<typeof imageStyle> &
   React.ComponentProps<typeof UIImage>;
-const Image = React.forwardRef<
+const Image: ForwardRefComponent<
+  React.ComponentRef<typeof UIImage>,
+  ImageProps & { className?: string }
+> = React.forwardRef<
   React.ComponentRef<typeof UIImage>,
   ImageProps & { className?: string }
 >(function Image({ size = 'md', className, ...props }, ref) {

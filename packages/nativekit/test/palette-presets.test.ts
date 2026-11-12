@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { paletteCatalog,paletteIds,resolvePaletteOverrides,contrastRatio,mixHex,readableTextColor } from "../src/palette-presets";
+import { paletteCatalog,paletteIds,resolvePaletteOverrides,contrastRatio,mixHex,readableTextColor } from "../src/theme/palette-presets";
 import { createTheme } from "../src/theme";
 test("all eight uploaded palettes and every original shade stop survive",()=>{
   assert.equal(paletteIds.length,8);

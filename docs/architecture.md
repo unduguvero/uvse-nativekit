@@ -33,7 +33,7 @@ Each package compiles TS/TSX to JavaScript and d.ts using tsc; npm pack creates 
 NativeWind v5 is now the core styling engine. The old v4 Tailwind preset export was removed; package consumers import `@uvse/nativekit/styles.css` through Tailwind v4 and use `NativeKitUIProvider` for runtime semantic palettes.
 
 ## Advanced package design
-The advanced fields, tables, overlays, error-boundaries, metrics and feedback live in core. SVG charts and image/gradient graphics live in the optional charts package (react-native-svg peer). Workflow draft schemas and conditional journey definitions live in workflows. See docs/advanced-components.md for exact scope, adapters and unresolved production gaps. The showcase is on Expo 57.0.23+ / RN 0.86.3; check Expo's current SDK 58 migration separately rather than upgrading both apps untested.
+The advanced fields, tables, overlays, error-boundaries, metrics and feedback live in core. SVG charts and image/gradient graphics live in the optional charts package (react-native-svg peer). Workflow draft schemas and conditional journey definitions live in workflows. See docs/advanced-components.md for exact scope, adapters and unresolved production gaps. The workspace targets Expo SDK 58 / RN 0.88 / React 19.3; its exact compatibility and native acceptance remain release gates.
 
 ## Optional native and large-tree modules
 - Core NativeKit imports no Lottie, native a11y plugin, font-icon family or third-party tree implementation.
@@ -41,7 +41,7 @@ The advanced fields, tables, overlays, error-boundaries, metrics and feedback li
 - `@uvse/nativekit-motion` wraps Lottie 7.5.x with static reduced-motion fallback.
 - `@uvse/nativekit-a11y` wraps react-native-a11y 0.9.x. Expo native prebuild/dev build required; not Expo Go.
 - `@uvse/nativekit-icons/ionicons` is a separate optional modern font-icon subpath; base Lucide remains unchanged.
-- Expo SDK 57 / RN 0.86.3 is current baseline. SDK 58 / RN 0.88 is a separate tested migration.
+- Expo SDK 58 / RN 0.88.1 / React 19.3.0 is the workspace baseline; NativeWind v5 RC1 compatibility remains a separate acceptance gate.
 - Baseline Expo Showcase and native-integrations example are separate. See docs/native-integrations.md.
 
 ## Nine-package pattern/variant direction
@@ -52,3 +52,110 @@ Core `variant-contract.ts` centralizes typed sizes, density, shape, tone and for
 ## Extension UI migration
 
 The source-first Gluestack layer belongs exclusively to `@uvse/nativekit`; supporting modules consume it through `@uvse/nativekit/ui/*` and add their specialized data logic. Every package now declares `>=0.2.0-alpha.1 <1.0.0` for the core. Tailwind v4 utilities from extensions are safelisted in the core stylesheet so optional pnpm isolated package locations cannot silently strip them. One Metro/PostCSS/NativeWind pipeline exists per consuming Expo app, not per library package. See `EXTENSION-MIGRATION.md`.
+
+## Core source layers and public entrypoints
+
+```text
+packages/nativekit/src/
+├── ui/                         # Gluestack-owned primitive families
+├── components/<responsibility>/ # NativeKit compositions
+├── theme/                      # Semantic tokens, breakpoints, variant recipes
+├── providers/                  # NativeKit and unified Gluestack providers
+├── utils/                      # Pure input, table, toast, state and link helpers
+├── theme.ts                    # Compatibility barrel for the theme subpath
+├── ui-provider.tsx             # Compatibility barrel for the provider subpath
+└── index.ts                    # Public root convenience exports
+```
+
+`components/` currently uses `buttons`, `inputs`, `navigation`, `layouts`,
+`data-display`, `feedback`, `overlays`, `people`, `identity`, `motion` and
+`widgets`. There is intentionally no empty `forms/`, `hooks/` or `types/` folder:
+field components and their public types stay with their owning component, and
+the current generic hooks remain with the component subsystem that owns them.
+This keeps ownership discoverable without fragmenting the source.
+
+The dependency direction is one-way:
+
+```text
+Expo / React Native host
+   ├── imports @uvse/nativekit/components/<category>
+   ├── imports @uvse/nativekit/ui/<family>
+   ├── initializes NativeKitUIProvider and styles.css
+   └── may import an optional @uvse/nativekit-* package
+                    |
+Compositions ──────> UI primitives
+       ^                    ^
+       └──── theme tokens ──┘
+                    |
+               React Native
+```
+
+The theme layer does not depend on either UI layer. Providers can compose
+theme, Gluestack context and feedback, but component folders must not import
+their own category barrel internally. A component uses a relative import to a
+specific dependency; a primitive must never import a composition. This avoids
+cycles and broad inferred declaration types.
+
+### Public imports
+
+- `@uvse/nativekit/ui/<family>` and `@uvse/nativekit/ui`: foundational primitives.
+- `@uvse/nativekit/components/<category>` and `/components`: compositions.
+- `@uvse/nativekit/providers`, `/theme`, `/utils`: supporting APIs.
+- `@uvse/nativekit` is a convenience barrel and preserves the
+  `PrimitiveButtonGroup` alias for the Gluestack primitive.
+- `@uvse/nativekit/styles.css` is the package Tailwind v4 stylesheet.
+
+The component registry in the root [README](../README.md) is generated from
+source exports and optional package manifests. Run
+`pnpm verify:component-inventory` in verification; use
+`pnpm verify:component-inventory:write` only when intentionally regenerating
+the registry after source changes.
+
+### Button and group ownership
+
+| API | Responsibility | Import |
+| --- | --- | --- |
+| `Button` (UI primitive) | Gluestack composition structure and primitive state | `@uvse/nativekit/ui/button` |
+| `Button` / `IconButton` (NativeKit) | Token-aware app-standardized actions and accessible icon actions | `@uvse/nativekit/components/buttons` |
+| `ToggleGroup` | Controlled single or multiple selection | `@uvse/nativekit/components/buttons` |
+| `ActionGroup` | Independent action commands; no selected state | `@uvse/nativekit/components/buttons` |
+| `ButtonGroup` (Gluestack) | Primitive grouping/layout | `@uvse/nativekit/ui/button`; root alias `PrimitiveButtonGroup` |
+
+### Source migration record
+
+No modules were removed because filename similarity alone did not establish
+duplicate behavior. The old root-level component modules were relocated and
+their dependencies/imports rebased as follows:
+
+| Previous source module(s) | Responsibility directory |
+| --- | --- |
+| `controls.tsx`, `button-groups.tsx` | `components/buttons/` |
+| `inputs.tsx`, `advanced-inputs.tsx`, `choices.tsx` | `components/inputs/` |
+| `navigation.tsx`, `advanced-navigation.tsx`, `animated-tabs.tsx`, `more-navigation.tsx` | `components/navigation/` |
+| `layout.tsx`, `sections.tsx`, `surface.tsx`, `welcome.tsx` | `components/layouts/` |
+| `data.tsx`, `display.tsx`, `advanced-data.tsx` | `components/data-display/` |
+| `feedback.tsx`, `notifications.tsx`, `extra-skeletons.tsx`, `error-boundary.tsx`, `screens.tsx`, `templates.tsx` | `components/feedback/` |
+| `overlays.tsx`, `advanced-overlays.tsx` | `components/overlays/` |
+| `branding.tsx`, `people.tsx`, `people-management.tsx`, `polish.tsx` | `components/people/` |
+| `recovery.tsx`, `consent.tsx`, `consent-model.ts`, `links.tsx` | `components/identity/` |
+| `motion.tsx`, `advanced-motion.tsx`, `entrances.tsx` | `components/motion/` |
+| `widgets.tsx` | `components/widgets/` |
+| `theme.ts`, `breakpoints.ts`, `variant-contract.ts`, `palette-presets.ts` | `theme/` (`src/theme.ts` remains a compatibility barrel) |
+| `palette-selectors.tsx` | `components/theme/` (renderable appearance selectors) |
+| `provider.tsx`, `ui-provider.tsx` | `providers/` (`src/ui-provider.tsx` remains a compatibility barrel) |
+| `form-utils.ts`, `table-model.ts`, `toast-utils.ts`, `states.ts`, `widget-layout.ts`, `link-policy.ts` | `utils/` |
+
+Public group names were made explicit: the former composed `ButtonGroup` is now
+`ToggleGroup`, the former `ActionButtonGroup` is now `ActionGroup`, and the
+former `GroupItem` type is now `ToggleItem`. The Gluestack primitive `ButtonGroup`
+remains available from `@uvse/nativekit/ui/button` and is additionally exposed
+from the root barrel as `PrimitiveButtonGroup`. These names distinguish
+selection state, independent commands and primitive layout; no behavior was
+removed. Showcase imports and documentation use the new names.
+
+The source audit identified different composition responsibilities in
+searchable selection, responsive tabs, paginated/virtualized data, feedback,
+overlays, people presentation and generic identity UI. Those implementations
+remain separate rather than being merged by name. The generated README
+inventory is the canonical export-level registry; private helpers are grouped
+by their owning source module there.

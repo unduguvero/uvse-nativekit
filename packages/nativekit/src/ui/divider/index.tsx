@@ -3,6 +3,7 @@ import React from 'react';
 import { tva } from '@gluestack-ui/utils/nativewind-utils';
 import { Platform, View } from 'react-native';
 import type { VariantProps } from '@gluestack-ui/utils/nativewind-utils';
+import type { ForwardRefComponent } from '../forward-ref';
 
 const dividerStyle = tva({
   base: 'bg-border',
@@ -17,10 +18,11 @@ const dividerStyle = tva({
 type IUIDividerProps = React.ComponentPropsWithoutRef<typeof View> &
   VariantProps<typeof dividerStyle>;
 
-const Divider = React.forwardRef<
-  React.ComponentRef<typeof View>,
-  IUIDividerProps
->(function Divider({ className, orientation = 'horizontal', ...props }, ref) {
+const Divider: ForwardRefComponent<React.ComponentRef<typeof View>, IUIDividerProps> =
+  React.forwardRef<
+    React.ComponentRef<typeof View>,
+    IUIDividerProps
+  >(function Divider({ className, orientation = 'horizontal', ...props }, ref) {
   return (
     <View
       ref={ref}

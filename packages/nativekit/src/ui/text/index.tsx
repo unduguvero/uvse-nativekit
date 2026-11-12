@@ -3,11 +3,13 @@ import React from 'react';
 import type { VariantProps } from '@gluestack-ui/utils/nativewind-utils';
 import { Text as RNText } from 'react-native';
 import { textStyle } from './styles';
+import type { ForwardRefComponent } from '../forward-ref';
 
 type ITextProps = React.ComponentProps<typeof RNText> &
   VariantProps<typeof textStyle>;
 
-const Text = React.forwardRef<React.ComponentRef<typeof RNText>, ITextProps>(
+const Text: ForwardRefComponent<React.ComponentRef<typeof RNText>, ITextProps> =
+  React.forwardRef<React.ComponentRef<typeof RNText>, ITextProps>(
   function Text(
     {
       className,

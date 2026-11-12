@@ -11,3 +11,6 @@ overrides:
 allowBuilds:
   esbuild: true
   '@tailwindcss/oxide@4.1.12': true
+
+minimumReleaseAgeExclude:
+  - expo@58.0.25

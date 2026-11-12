@@ -6,7 +6,7 @@ undefined
 | Theme | NativeKitProvider palette/system mode, PaletteSelector, ThemeModeSelector, useNativeKitPalette/useThemePreference | S |
 | Brand | BrandIdentity.logoRenderer callback (tenant SVG slot) | S |
 | Optional brand | UVSESymbol, UVSELogoLockup, makeUVSEIdentity in @uvse/nativekit-brand-uvse | S |
-| Actions | ButtonGroup (exclusive and multi) and ActionButtonGroup | S |
+| Actions | ToggleGroup (exclusive and multi) and ActionGroup | S |
 | Identity | Avatar shape, status and tone, AvatarGroup | S |
 | People | PersonCard, PeopleDirectory, PersonDisplay | S |
 | Entry screens | WelcomeScreen (minimal/hero/split), IntroHeader | S |

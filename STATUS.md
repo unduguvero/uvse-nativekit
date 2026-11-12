@@ -1,22 +1,22 @@
 # UVSE NativeKit — verification and release status
 
-Updated 2026-11-12. **Not production certified. No green CI/device acceptance claims are made here.**
+Updated 2026-11-12. **Not production certified. CI, iOS/tablet, accessibility and release acceptance remain unverified.**
 
 | Area | Current status | Release gate |
-|---|---|---|
+| --- | --- | --- |
 | Source repository port | Completed on feature branch (219 text files) | Review all generic exports and sample content |
 | Package namespace and brand | `@uvse/*`; dedicated UVSE vector mark | Verify every packaged entrypoint and original icon assets |
-| Expo SDK baseline | Manifests upgraded to SDK 58 / RN 0.88 / React 19.3 | Regenerate pnpm lockfile, `expo install --check` |
+| Expo SDK baseline | Manifests and lockfile target SDK 58 / RN 0.88 / React 19.3; `expo install --check` passes | Confirm clean frozen install in CI |
 | Gluestack UI v5 | 38 source-first families now owned by @uvse/nativekit, reused by showcase; core v0.2.0-alpha.1 | Verify dependencies, build, version compatibility and a11y |
-| NativeWind v5 RC1 + Tailwind v4 | Exact RC1/react-native-css RC1 pair, shared stylesheet, runtime token bridge, Metro and PostCSS manifests committed | Validate Expo 58 compatibility and regenerate pnpm lockfile |
+| NativeWind v5 RC1 + Tailwind v4 | Exact RC1/react-native-css RC1 pair, shared stylesheet, runtime token bridge, Metro and PostCSS manifests committed | Complete iOS/tablet validation; NativeWind v5 remains prerelease |
 | Reference design | Blue-gray canvas, topographic hero, subtle cards, grouped sidebar, phone bottom bar | Screenshot parity on phone and tablet |
 | Reference typography | Expo Google Fonts for IBM Plex Sans, Inter, Fira Code | Render and verify native glyphs and accessibility |
-| Expo showcase shell | New phone bottom tabs, tablet sidebar, responsive dashboards | TS typecheck, Android/iOS builds, rotation and screenshots |
+| Expo showcase shell | New phone bottom tabs, tablet sidebar, responsive dashboards; release APK launched on Samsung SM-A165F | Landscape/tablet, iOS, rotation and accessibility acceptance |
 | Main showcase sections | Overview, groups, people, wallets, inbox, library and appearance | Test navigation, focus, overflow, localization and font scaling |
 | Existing components | Core Button/Card/TextField/Switch/Avatar/Progress/StatusBadge, layouts and widgets now use Gluestack; remaining custom workflows extend these | Compile, interact and test on real devices |
 | Native optional adapters | Preserved by source port | Dev-client Android and iOS acceptance |
 | Generated launcher assets | Node zlib script added; no signing material copied | Run `pnpm icons:generate`; inspect 3 PNGs on device |
-| Package distribution | Pack and checksum scripts copied | New packages built, tarballs installed in isolated consumer |
+| Package distribution | Fresh local tarballs and SHA256 checks pass; isolated packed Android and iOS Expo exports pass | Native development builds, device interaction and release review |
 | Financial operations | Mock presentation only | UVSE API integration belongs to separate application, not this kit |
 | CI | Workflow updated, not yet verified | Jobs actually start and all required checks pass |
 | Security and accessibility | Guidelines supplied; implementation partially inherited | Manual WCAG review, no secret logging, dependency audit |
@@ -24,14 +24,14 @@ Updated 2026-11-12. **Not production certified. No green CI/device acceptance cl
 
 ## Known blockers
 
-1. **Stale `pnpm-lock.yaml`:** source contained SDK 57 resolutions; regenerate on Node 24/pnpm 12.9.1 after upgrading manifests, commit the new lock, then use `--frozen-lockfile`.
-2. **Expo 58 strict React Native TypeScript migration:** original library was authored for RN 0.86; handle removed/deprecated APIs and strict host instance ref types. Run all source and showcase type checks.
-3. **SDK-aligned third-party native dependencies:** confirm optional Lottie, accessibility, Ionicons and NativeKit packed consumer compatibility using clean development builds, not only Expo Go.
+1. **Frozen installation/CI:** the SDK 58 pnpm lockfile was regenerated and `expo install --check` passed; verify a clean frozen install and scheduled CI jobs.
+2. **Post-refactor consumer verification:** all ten package builds, typechecks and tests pass; packed Android/iOS exports and a fresh Samsung phone APK smoke pass. Optional native integrations still need development-build acceptance.
+3. **SDK-aligned third-party native dependencies:** validate optional Lottie, accessibility and Ionicons in clean native development builds, not only Expo Go or JS exports.
 4. **CI startup:** GitHub Actions on the original repo had a startup failure. Confirm this repo can actually schedule jobs; zero jobs is not a passing test.
-5. **Device QA:** phone, landscape/tablet, keyboard, reduced motion, dynamic text, VoiceOver/TalkBack, Android back handling, nav accessibility.
+5. **Device QA:** current-refactor APK and phone screenshots are verified on Samsung SM-A165F; landscape/tablet, keyboard, reduced motion, dynamic text, VoiceOver/TalkBack, Android back handling and navigation accessibility remain.
 6. **Package security:** dependency and license review, SBOM, signed release artifacts, private registry setup or verified tarballs.
 
-This status is intentionally conservative. Passing `expo export` does not prove an Android APK/iOS IPA builds or works on real hardware.
+This status is intentionally conservative. The Samsung phone smoke does not establish tablet/iOS, accessibility or production acceptance.
 
 ## 2026-11-12 reference HTML and Gluestack update
 
@@ -45,7 +45,6 @@ NativeWind 5 remains a preview dependency even though Gluestack UI v5 is stable.
 compile Expo showcase, validate generated icons, pass Android/iOS native builds,
 run a11y review, and resolve GitHub Actions startup_failure.
 
-
 ## Breaking core overhaul — 2026-11-12
 
 - Migrated 38 Gluestack v5 source-first component families into `packages/nativekit/src/ui` and published deep subpath exports (`@uvse/nativekit/ui/button`, etc.). Duplicate components were removed from the Expo showcase.
@@ -53,9 +52,9 @@ run a11y review, and resolve GitHub Actions startup_failure.
 - `NativeKitUIProvider` now unifies themes, Gluestack overlays, NativeKit toast feedback and NativeWind `vars()` semantic token synchronization; the showcase consumes it.
 - Migrated native composite controls and reusable layout containers to Gluestack primitives. A new Foundation gallery shows direct public-package imports and interactive states.
 - NativeWind 5.0.0-rc.1 is still prerelease and **not intended for production use** according to its official docs; the Expo SDK 58 combination remains unverified.
-- **Remaining blockers:** stale SDK 57 pnpm lockfile; package build/types/tests and native exports not executed here; startup_failure with zero CI jobs; Android/iOS native and accessibility tests pending.
+- **At the original overhaul checkpoint:** the SDK 57 lockfile, package verification, native exports and device acceptance were still outstanding. Later verification is recorded below; CI, iOS/tablet and accessibility acceptance remain open.
 
-No assertion of a working APK/IPA, real-device screenshots or passing CI is made by this migration.
+At that checkpoint, no assertion of a working APK/IPA, real-device screenshots or passing CI was made.
 
 ## Extension migration (2026-11-12)
 
@@ -67,7 +66,7 @@ No assertion of a working APK/IPA, real-device screenshots or passing CI is made
 - [x] All ten package manifests aligned to 0.2.0-alpha.1; core theme has extension utility safelist and guard.
 - [x] NativeWind updated to the released 5.0.0-rc.1 / react-native-css 3.1.0-rc.1 exact pair.
 
-**Not verified:** package installs, a fresh pnpm lockfile, all TypeScript builds/tests, tarball styling in an isolated consumer, Expo SDK 58 native compatibility, Android/iOS builds or device acceptance. Keep PR draft.
+**At this migration checkpoint:** package installs, a fresh pnpm lockfile, TypeScript builds/tests, packed-consumer styling, native builds and device acceptance were still unverified. Later validation is recorded below; keep PR draft pending CI and broader device acceptance.
 
 ## State-aware icon navigation (2026-11-12)
 
@@ -78,4 +77,17 @@ No assertion of a working APK/IPA, real-device screenshots or passing CI is made
 - [x] Showcase phone bottom tabs and tablet sidebar use different glyphs per route; component gallery includes an interactive save toggle.
 - [x] Pure resolver and source-contract tests added.
 
-**Not yet run:** TypeScript/native builds, Expo rendering and accessibility tests. The draft PR remains unmerged.
+**At this feature checkpoint:** TypeScript/native builds and Expo rendering were still outstanding. Builds and Samsung phone rendering were subsequently verified; accessibility and broader platform acceptance remain pending. The draft PR remains unmerged.
+
+## Responsibility-based core architecture refactor
+
+- [x] Moved NativeKit modules into `components/`, `theme/`, `providers/` and `utils/`; Gluestack primitives remain exclusively in `ui/`.
+- [x] Added category barrels and package subpaths for compositions, providers and utilities; the root `theme.ts` compatibility entry remains token-focused.
+- [x] Clarified `ToggleGroup` (controlled selection), `ActionGroup` (independent commands) and the Gluestack primitive `ButtonGroup` (`PrimitiveButtonGroup` from the root barrel).
+- [x] Added a source-derived README registry for 38 primitive families, 121 composed exports, supporting symbols/modules and optional package references.
+- [x] Added `pnpm verify:component-inventory` and a regression test; documented the migration map and import rules.
+- [x] Current core typecheck, declaration build and 31 core tests passed; showcase source contract, showcase typecheck and deprecation guard passed during this refactor.
+
+**Android phone verification:** `expo run:android --variant release --no-bundler --no-install` built and installed the current APK (94,829,660 bytes; SHA256 `a58b479452ea734f2373c7ba43e603b3f55fa276c278a67a0d0013792b35c4db`). The app launched and remained foreground on Samsung SM-A165F (Android 16); home and component-library screenshots are in `docs/evidence/`. The APK is locally signed for device testing, not distribution. No tablet/iOS/accessibility acceptance is claimed. NativeWind v5 remains prerelease.
+
+**TypeScript timing (warm incremental run; no comparable pre-refactor timing was recorded):** typecheck wall 1.24 s, TypeScript total 0.92 s, 169,560 KB; declaration build wall 1.08 s, TypeScript total 0.80 s, 131,563 KB. This is a post-refactor observation, not evidence of a performance improvement.

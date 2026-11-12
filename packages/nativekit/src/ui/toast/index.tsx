@@ -6,10 +6,20 @@ import { styled } from 'nativewind';
 import React from 'react';
 import { AccessibilityInfo, Text, View } from 'react-native';
 import Animated, { SlideInUp } from 'react-native-reanimated';
+import type { ForwardRefComponent } from '../forward-ref';
 const useToast = createToastHook(View);
 const SCOPE = 'TOAST';
 const AnimatedView = Animated.createAnimatedComponent(View);
-const StyledAnimatedView = styled(AnimatedView, { className: 'style' });
+type ToastAnimatedViewProps = React.ComponentProps<typeof View> &
+  Pick<React.ComponentProps<typeof AnimatedView>, 'entering' | 'exiting'>;
+const ToastAnimatedView = AnimatedView as unknown as React.ComponentType<ToastAnimatedViewProps>;
+const styleToastView = styled as unknown as (
+  component: React.ComponentType<ToastAnimatedViewProps>,
+  mapping: { className: 'style' }
+) => React.ComponentType<ToastAnimatedViewProps & { className?: string }>;
+const StyledAnimatedView = styleToastView(ToastAnimatedView, {
+  className: 'style',
+});
 const toastStyle = tva({
   base: 'p-4 m-1 rounded-md gap-1 web:pointer-events-auto border-border',
   variants: {
@@ -161,12 +171,24 @@ const toastDescriptionStyle = tva({
   },
 });
 
-const Root = withStyleContext(StyledAnimatedView, SCOPE);
+type ToastContext = {
+  variant?: 'solid' | 'outline';
+  action?: 'error' | 'warning' | 'success' | 'info' | 'muted';
+};
+type ToastRootProps = ToastAnimatedViewProps & {
+  className?: string;
+  context?: ToastContext;
+};
+const Root = withStyleContext(
+  StyledAnimatedView,
+  SCOPE
+) as unknown as ForwardRefComponent<React.ComponentRef<typeof View>, ToastRootProps>;
 type IToastProps = React.ComponentProps<typeof Root> & {
   className?: string;
 } & VariantProps<typeof toastStyle>;
 
-const Toast = React.forwardRef<React.ComponentRef<typeof Root>, IToastProps>(
+const Toast: ForwardRefComponent<React.ComponentRef<typeof Root>, IToastProps> =
+  React.forwardRef<React.ComponentRef<typeof Root>, IToastProps>(
   function Toast(
     { className, variant = 'solid', action = 'muted', ...props },
     ref
@@ -187,10 +209,11 @@ type IToastTitleProps = React.ComponentProps<typeof Text> & {
   className?: string;
 } & VariantProps<typeof toastTitleStyle>;
 
-const ToastTitle = React.forwardRef<
-  React.ComponentRef<typeof Text>,
-  IToastTitleProps
->(function ToastTitle({ className, size = 'md', children, ...props }, ref) {
+const ToastTitle: ForwardRefComponent<React.ComponentRef<typeof Text>, IToastTitleProps> =
+  React.forwardRef<
+    React.ComponentRef<typeof Text>,
+    IToastTitleProps
+  >(function ToastTitle({ className, size = 'md', children, ...props }, ref) {
   const { variant: parentVariant, action: parentAction } =
     useStyleContext(SCOPE);
   React.useEffect(() => {
@@ -224,7 +247,10 @@ type IToastDescriptionProps = React.ComponentProps<typeof Text> & {
   className?: string;
 } & VariantProps<typeof toastDescriptionStyle>;
 
-const ToastDescription = React.forwardRef<
+const ToastDescription: ForwardRefComponent<
+  React.ComponentRef<typeof Text>,
+  IToastDescriptionProps
+> = React.forwardRef<
   React.ComponentRef<typeof Text>,
   IToastDescriptionProps
 >(function ToastDescription({ className, size = 'md', ...props }, ref) {

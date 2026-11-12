@@ -126,7 +126,11 @@ type IButtonProps = Omit<
   React.ComponentPropsWithoutRef<typeof UIButton>,
   'context'
 > &
-  VariantProps<typeof buttonStyle> & { className?: string };
+  VariantProps<typeof buttonStyle> & {
+    className?: string;
+    variant?: 'default' | 'destructive' | 'outline' | 'secondary' | 'ghost' | 'link';
+    size?: 'default' | 'sm' | 'lg' | 'icon';
+  };
 const Button = React.forwardRef<
   React.ComponentRef<typeof UIButton>,
   IButtonProps
@@ -226,6 +230,7 @@ const ButtonGroup = React.forwardRef<
   (
     {
       className,
+      children,
       space = 'md',
       isAttached = false,
       flexDirection = 'column',
@@ -243,7 +248,9 @@ const ButtonGroup = React.forwardRef<
         })}
         {...props}
         ref={ref}
-      />
+      >
+        {children}
+      </UIButton.Group>
     );
   }
 );

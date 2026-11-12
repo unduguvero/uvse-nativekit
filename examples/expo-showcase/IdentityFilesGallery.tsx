@@ -68,7 +68,7 @@ export function IdentityFilesGallery() {
       <SectionHeader title="Account recovery" description="Host-authorized reveal, no stored secrets" />
       <RecoveryCodeInput value={recovery} onChangeText={setRecovery} />
       <CodeVerificationCard title="Verification example" value={verification} onChange={setVerification}
-        onVerify={() => notify({ tone: "info", message: "Demo only; no verification API" })} />
+        onVerify={() => { notify({ tone: "info", message: "Demo only; no verification API" }); }} />
       <RecoveryCodeBackup codes={sampleCodes} revealed={revealed}
         onRevealRequest={() => setRevealed(true)} onHide={() => setRevealed(false)}
         acknowledged={acknowledged} onAcknowledgedChange={setAcknowledged} />
@@ -86,9 +86,9 @@ export function IdentityFilesGallery() {
         description="Pick, upload and download actions are consumer-supplied" />
       <DocumentUploader files={queue.items} onPick={pick} onRemove={queue.remove}
         error={uploadError ?? undefined} />
-      <ImageUploader image={null} onPick={() => notify({
+      <ImageUploader image={null} onPick={() => { notify({
         message: "Image selection requires an app picker adapter", tone: "info",
-      })} />
+      }); }} />
       <BulkUploadManager items={queue.items} onPick={pick}
         onStart={queue.start} onRetry={queue.retry} onCancel={queue.cancel}
         onRemove={queue.remove} busy={queue.busy} />

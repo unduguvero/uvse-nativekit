@@ -9,6 +9,7 @@ import type { VariantProps } from '@gluestack-ui/utils/nativewind-utils';
 import { View, Platform, ViewProps } from 'react-native';
 import { gridStyle, gridItemStyle } from './styles';
 import { useBreakpointValue } from '@gluestack-ui/utils/hooks';
+import type { ForwardRefComponent } from '../forward-ref';
 
 const GridContext = createContext<any>({});
 
@@ -87,7 +88,8 @@ type IGridProps = ViewProps &
     };
   };
 
-const Grid = forwardRef<React.ComponentRef<typeof View>, IGridProps>(
+const Grid: ForwardRefComponent<React.ComponentRef<typeof View>, IGridProps> =
+  forwardRef<React.ComponentRef<typeof View>, IGridProps>(
   function Grid({ className, _extra, children, ...props }, ref) {
     const [calculatedWidth, setCalculatedWidth] = useState<number | null>(null);
     const gridClass = _extra?.className;
@@ -157,7 +159,8 @@ type IGridItemProps = ViewProps &
     };
   };
 
-const GridItem = forwardRef<React.ComponentRef<typeof View>, IGridItemProps>(
+const GridItem: ForwardRefComponent<React.ComponentRef<typeof View>, IGridItemProps> =
+  forwardRef<React.ComponentRef<typeof View>, IGridItemProps>(
   function GridItem({ className, _extra, ...props }, ref) {
     const { calculatedWidth, numColumns, flexDirection, gap } =
       useContext(GridContext);

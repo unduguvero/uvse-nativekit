@@ -13,17 +13,108 @@ import Animated, {
   FadeIn,
   FadeOut
 } from 'react-native-reanimated';
+import type { ForwardRefComponent } from '../forward-ref';
+import type { CreatorComponent, CreatorPart, RefComponent } from '../creator-types';
 
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 const AnimatedView = Animated.createAnimatedComponent(View);
 
 const SCOPE = 'POPOVER';
 
-const StyledAnimatedView = styled(AnimatedView, { className: 'style' });
-const StyledAnimatedPressable = styled(AnimatedPressable, { className: 'style' });
-
+type PopoverAnimatedViewProps = React.ComponentPropsWithoutRef<typeof View> &
+  Pick<React.ComponentProps<typeof AnimatedView>, 'entering' | 'exiting'>;
+type PopoverAnimatedPressableProps =
+  React.ComponentPropsWithoutRef<typeof Pressable> &
+    Pick<React.ComponentProps<typeof AnimatedPressable>, 'entering' | 'exiting'>;
+const PopoverAnimatedView = AnimatedView as unknown as React.ComponentType<PopoverAnimatedViewProps>;
+const PopoverAnimatedPressable = AnimatedPressable as unknown as React.ComponentType<PopoverAnimatedPressableProps>;
+const StyledAnimatedView: RefComponent<
+  React.ComponentRef<typeof View>,
+  PopoverAnimatedViewProps & { className?: string }
+> = styled(PopoverAnimatedView, {
+  className: 'style',
+}) as unknown as RefComponent<
+  React.ComponentRef<typeof View>,
+  PopoverAnimatedViewProps & { className?: string }
+>;
+const StyledAnimatedPressable: RefComponent<
+  React.ComponentRef<typeof Pressable>,
+  PopoverAnimatedPressableProps & { className?: string }
+> = styled(PopoverAnimatedPressable, {
+  className: 'style',
+}) as unknown as RefComponent<
+  React.ComponentRef<typeof Pressable>,
+  PopoverAnimatedPressableProps & { className?: string }
+>;
+type PopoverRootProps = React.ComponentProps<typeof StyledAnimatedView> & {
+  context?: { placement?: string };
+  trigger: (
+    props: Record<string, unknown>,
+    state: { open: boolean }
+  ) => React.ReactElement;
+  isOpen?: boolean;
+  defaultIsOpen?: boolean;
+  trapFocus?: boolean;
+  shouldFlip?: boolean;
+  initialFocusRef?: React.RefObject<React.ComponentRef<typeof View>>;
+  finalFocusRef?: React.RefObject<React.ComponentRef<typeof View>>;
+  crossOffset?: number;
+  offset?: number;
+  shouldOverlapWithTrigger?: boolean;
+  children: React.ReactNode;
+  isKeyboardDismissable?: boolean;
+  placement?: string;
+  onClose?: () => void;
+  onOpen?: () => void;
+  useRNModal?: boolean;
+  focusScope?: boolean;
+};
+const PopoverRoot = withStyleContext(
+  StyledAnimatedView,
+  SCOPE
+) as unknown as ForwardRefComponent<
+  React.ComponentRef<typeof StyledAnimatedView>,
+  PopoverRootProps
+>;
+type PopoverComponent = CreatorComponent<
+  React.ComponentRef<typeof PopoverRoot>,
+  PopoverRootProps,
+  {
+    Arrow: CreatorPart<
+      React.ComponentRef<typeof View>,
+      React.ComponentProps<typeof View> & {
+        offset?: number;
+        crossOffset?: number;
+      }
+    >;
+    Content: CreatorPart<
+      React.ComponentRef<typeof View>,
+      React.ComponentProps<typeof View>
+    >;
+    Header: CreatorPart<
+      React.ComponentRef<typeof View>,
+      React.ComponentProps<typeof View>
+    >;
+    Footer: CreatorPart<
+      React.ComponentRef<typeof View>,
+      React.ComponentProps<typeof View>
+    >;
+    Body: CreatorPart<
+      React.ComponentRef<typeof ScrollView>,
+      React.ComponentProps<typeof ScrollView>
+    >;
+    Backdrop: CreatorPart<
+      React.ComponentRef<typeof StyledAnimatedPressable>,
+      PopoverAnimatedPressableProps & { className?: string }
+    >;
+    CloseButton: CreatorPart<
+      React.ComponentRef<typeof Pressable>,
+      React.ComponentProps<typeof Pressable>
+    >;
+  }
+>;
 const UIPopover = createPopover({
-  Root: withStyleContext(StyledAnimatedView, SCOPE),
+  Root: PopoverRoot,
   Arrow: View,
   Backdrop: StyledAnimatedPressable,
   Body: ScrollView,
@@ -31,7 +122,7 @@ const UIPopover = createPopover({
   Content: View,
   Footer: View,
   Header: View
-});
+}) as PopoverComponent;
 
 
 const popoverStyle = tva({
@@ -120,10 +211,13 @@ type IPopoverCloseButtonProps = React.ComponentProps<
 > &
   VariantProps<typeof popoverCloseButtonStyle> & { className?: string };
 
-const Popover = React.forwardRef<
+const Popover: ForwardRefComponent<
   React.ComponentRef<typeof UIPopover>,
   IPopoverProps
->(function Popover({ className, placement = 'bottom', ...props }, ref) {
+> = React.forwardRef<
+  React.ComponentRef<typeof UIPopover>,
+  IPopoverProps
+>(function Popover({ className, placement = 'bottom', trigger, children, ...props }, ref) {
   return (
     <UIPopover
       ref={ref}
@@ -136,11 +230,16 @@ const Popover = React.forwardRef<
       className={popoverStyle({ class: className })}
       context={{ placement }}
       pointerEvents="box-none"
+      trigger={trigger}
+      children={children}
     />
   );
 });
 
-const PopoverContent = React.forwardRef<
+const PopoverContent: ForwardRefComponent<
+  React.ComponentRef<typeof UIPopover.Content>,
+  IPopoverContentProps
+> = React.forwardRef<
   React.ComponentRef<typeof UIPopover.Content>,
   IPopoverContentProps
 >(function PopoverContent({ className, ...props }, ref) {
@@ -156,7 +255,10 @@ const PopoverContent = React.forwardRef<
   );
 });
 
-const PopoverArrow = React.forwardRef<
+const PopoverArrow: ForwardRefComponent<
+  React.ComponentRef<typeof UIPopover.Arrow>,
+  IPopoverArrowProps
+> = React.forwardRef<
   React.ComponentRef<typeof UIPopover.Arrow>,
   IPopoverArrowProps
 >(function PopoverArrow({ className, ...props }, ref) {
@@ -173,7 +275,10 @@ const PopoverArrow = React.forwardRef<
   );
 });
 
-const PopoverBackdrop = React.forwardRef<
+const PopoverBackdrop: ForwardRefComponent<
+  React.ComponentRef<typeof UIPopover.Backdrop>,
+  IPopoverBackdropProps
+> = React.forwardRef<
   React.ComponentRef<typeof UIPopover.Backdrop>,
   IPopoverBackdropProps
 >(function PopoverBackdrop({ className, ...props }, ref) {
@@ -205,7 +310,10 @@ const PopoverBody = React.forwardRef<
   );
 });
 
-const PopoverCloseButton = React.forwardRef<
+const PopoverCloseButton: ForwardRefComponent<
+  React.ComponentRef<typeof UIPopover.CloseButton>,
+  IPopoverCloseButtonProps
+> = React.forwardRef<
   React.ComponentRef<typeof UIPopover.CloseButton>,
   IPopoverCloseButtonProps
 >(function PopoverCloseButton({ className, ...props }, ref) {
@@ -220,7 +328,10 @@ const PopoverCloseButton = React.forwardRef<
   );
 });
 
-const PopoverFooter = React.forwardRef<
+const PopoverFooter: ForwardRefComponent<
+  React.ComponentRef<typeof UIPopover.Footer>,
+  IPopoverFooterProps
+> = React.forwardRef<
   React.ComponentRef<typeof UIPopover.Footer>,
   IPopoverFooterProps
 >(function PopoverFooter({ className, ...props }, ref) {
@@ -235,7 +346,10 @@ const PopoverFooter = React.forwardRef<
   );
 });
 
-const PopoverHeader = React.forwardRef<
+const PopoverHeader: ForwardRefComponent<
+  React.ComponentRef<typeof UIPopover.Header>,
+  IPopoverHeaderProps
+> = React.forwardRef<
   React.ComponentRef<typeof UIPopover.Header>,
   IPopoverHeaderProps
 >(function PopoverHeader({ className, ...props }, ref) {

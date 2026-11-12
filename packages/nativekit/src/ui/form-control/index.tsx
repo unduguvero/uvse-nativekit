@@ -7,6 +7,8 @@ import { withStyleContext } from '@gluestack-ui/utils/nativewind-utils';
 import { styled } from 'nativewind';
 import type { VariantProps } from '@gluestack-ui/utils/nativewind-utils';
 import { UIIcon } from '@gluestack-ui/core/icon/creator';
+import type { ForwardRefComponent } from '../forward-ref';
+import type { CreatorComponent, CreatorPart } from '../creator-types';
 
 const SCOPE = 'FORM_CONTROL';
 
@@ -143,7 +145,10 @@ type IFormControlLabelAstrickProps = React.ComponentPropsWithoutRef<
 > &
   VariantProps<typeof formControlLabelAstrickStyle>;
 
-const FormControlLabelAstrick = React.forwardRef<
+const FormControlLabelAstrick: ForwardRefComponent<
+  React.ComponentRef<typeof Text>,
+  IFormControlLabelAstrickProps
+> = React.forwardRef<
   React.ComponentRef<typeof Text>,
   IFormControlLabelAstrickProps
 >(function FormControlLabelAstrick({ className, ...props }, ref) {
@@ -160,8 +165,45 @@ const FormControlLabelAstrick = React.forwardRef<
 
 const StyledUIIcon = styled(UIIcon, { className: "style" });
 
+const FormControlRoot = withStyleContext(View, SCOPE);
+type FormControlRootProps = React.ComponentProps<typeof FormControlRoot> & {
+  id?: string;
+  isInvalid?: boolean;
+  isRequired?: boolean;
+  isDisabled?: boolean;
+  isReadOnly?: boolean;
+};
+type FormControlComponent = CreatorComponent<
+  React.ComponentRef<typeof FormControlRoot>,
+  FormControlRootProps,
+  {
+    Error: CreatorPart<
+      React.ComponentRef<typeof View>,
+      React.ComponentProps<typeof View>
+    > & {
+      Text: CreatorPart<React.ComponentRef<typeof Text>, React.ComponentProps<typeof Text>>;
+      Icon: CreatorPart<
+        React.ComponentRef<typeof StyledUIIcon>,
+        React.ComponentProps<typeof StyledUIIcon>
+      >;
+    };
+    Label: CreatorPart<
+      React.ComponentRef<typeof View>,
+      React.ComponentProps<typeof View>
+    > & {
+      Text: CreatorPart<React.ComponentRef<typeof Text>, React.ComponentProps<typeof Text>>;
+    };
+    Helper: CreatorPart<
+      React.ComponentRef<typeof View>,
+      React.ComponentProps<typeof View>
+    > & {
+      Text: CreatorPart<React.ComponentRef<typeof Text>, React.ComponentProps<typeof Text>>;
+    };
+  }
+>;
+
 export const UIFormControl = createFormControl({
-  Root: withStyleContext(View, SCOPE),
+  Root: FormControlRoot,
   Error: View,
   ErrorText: Text,
   ErrorIcon: StyledUIIcon,
@@ -170,7 +212,7 @@ export const UIFormControl = createFormControl({
   LabelAstrick: FormControlLabelAstrick,
   Helper: View,
   HelperText: Text,
-});
+}) as FormControlComponent;
 
 
 type IFormControlProps = React.ComponentProps<typeof UIFormControl> &
@@ -192,7 +234,10 @@ const FormControl = React.forwardRef<
 type IFormControlErrorProps = React.ComponentProps<typeof UIFormControl.Error> &
   VariantProps<typeof formControlErrorStyle>;
 
-const FormControlError = React.forwardRef<
+const FormControlError: ForwardRefComponent<
+  React.ComponentRef<typeof UIFormControl.Error>,
+  IFormControlErrorProps
+> = React.forwardRef<
   React.ComponentRef<typeof UIFormControl.Error>,
   IFormControlErrorProps
 >(function FormControlError({ className, ...props }, ref) {
@@ -210,7 +255,10 @@ type IFormControlErrorTextProps = React.ComponentProps<
 > &
   VariantProps<typeof formControlErrorTextStyle>;
 
-const FormControlErrorText = React.forwardRef<
+const FormControlErrorText: ForwardRefComponent<
+  React.ComponentRef<typeof UIFormControl.Error.Text>,
+  IFormControlErrorTextProps
+> = React.forwardRef<
   React.ComponentRef<typeof UIFormControl.Error.Text>,
   IFormControlErrorTextProps
 >(function FormControlErrorText({ className, ...props }, ref) {
@@ -249,7 +297,10 @@ type IFormControlLabelProps = React.ComponentProps<typeof UIFormControl.Label> &
     role?: string;
   };
 
-const FormControlLabel = React.forwardRef<
+const FormControlLabel: ForwardRefComponent<
+  React.ComponentRef<typeof UIFormControl.Label>,
+  IFormControlLabelProps
+> = React.forwardRef<
   React.ComponentRef<typeof UIFormControl.Label>,
   IFormControlLabelProps
 >(function FormControlLabel({ className, ...props }, ref) {
@@ -267,7 +318,10 @@ type IFormControlLabelTextProps = React.ComponentProps<
 > &
   VariantProps<typeof formControlLabelTextStyle>;
 
-const FormControlLabelText = React.forwardRef<
+const FormControlLabelText: ForwardRefComponent<
+  React.ComponentRef<typeof UIFormControl.Label.Text>,
+  IFormControlLabelTextProps
+> = React.forwardRef<
   React.ComponentRef<typeof UIFormControl.Label.Text>,
   IFormControlLabelTextProps
 >(function FormControlLabelText({ className, ...props }, ref) {
@@ -287,7 +341,10 @@ type IFormControlHelperProps = React.ComponentProps<
 > &
   VariantProps<typeof formControlHelperStyle>;
 
-const FormControlHelper = React.forwardRef<
+const FormControlHelper: ForwardRefComponent<
+  React.ComponentRef<typeof UIFormControl.Helper>,
+  IFormControlHelperProps
+> = React.forwardRef<
   React.ComponentRef<typeof UIFormControl.Helper>,
   IFormControlHelperProps
 >(function FormControlHelper({ className, ...props }, ref) {
@@ -307,7 +364,10 @@ type IFormControlHelperTextProps = React.ComponentProps<
 > &
   VariantProps<typeof formControlHelperTextStyle>;
 
-const FormControlHelperText = React.forwardRef<
+const FormControlHelperText: ForwardRefComponent<
+  React.ComponentRef<typeof UIFormControl.Helper.Text>,
+  IFormControlHelperTextProps
+> = React.forwardRef<
   React.ComponentRef<typeof UIFormControl.Helper.Text>,
   IFormControlHelperTextProps
 >(function FormControlHelperText({ className, ...props }, ref) {

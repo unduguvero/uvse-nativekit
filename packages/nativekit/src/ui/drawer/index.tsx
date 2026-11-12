@@ -21,21 +21,49 @@ import Animated, {
   SlideOutRight,
   SlideOutUp,
 } from 'react-native-reanimated';
+import type { ForwardRefComponent } from '../forward-ref';
+import type { ModalCreatorComponent } from '../creator-types';
 
 const SCOPE = 'MODAL';
 
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 const AnimatedView = Animated.createAnimatedComponent(View);
 
+const DrawerRoot = withStyleContext(View, SCOPE);
+type DrawerRootProps = React.ComponentProps<typeof DrawerRoot> & {
+  isOpen?: boolean;
+  defaultIsOpen?: boolean;
+  onClose?: () => void;
+  avoidKeyboard?: boolean;
+  closeOnOverlayClick?: boolean;
+  isKeyboardDismissable?: boolean;
+  useRNModal?: boolean;
+  animationPreset?: 'fade' | 'slide' | 'none';
+};
 const UIDrawer = createDrawer({
-  Root: withStyleContext(View as any, SCOPE),
+  Root: DrawerRoot,
   Backdrop: AnimatedPressable,
   Content: AnimatedView,
   Body: ScrollView,
   CloseButton: Pressable,
   Footer: View,
   Header: View,
-});
+}) as ModalCreatorComponent<
+  React.ComponentRef<typeof DrawerRoot>,
+  DrawerRootProps,
+  React.ComponentRef<typeof AnimatedView>,
+  React.ComponentProps<typeof AnimatedView>,
+  React.ComponentRef<typeof Pressable>,
+  React.ComponentProps<typeof Pressable>,
+  React.ComponentRef<typeof View>,
+  React.ComponentProps<typeof View>,
+  React.ComponentRef<typeof View>,
+  React.ComponentProps<typeof View>,
+  React.ComponentRef<typeof ScrollView>,
+  React.ComponentProps<typeof ScrollView>,
+  React.ComponentRef<typeof AnimatedPressable>,
+  React.ComponentProps<typeof AnimatedPressable>
+>;
 
 const drawerStyle = tva({
   base: 'w-full h-full web:pointer-events-none relative',
@@ -213,7 +241,10 @@ const Drawer = React.forwardRef<
   );
 });
 
-const DrawerBackdrop = React.forwardRef<
+const DrawerBackdrop: ForwardRefComponent<
+  React.ComponentRef<typeof UIDrawer.Backdrop>,
+  IDrawerBackdropProps
+> = React.forwardRef<
   React.ComponentRef<typeof UIDrawer.Backdrop>,
   IDrawerBackdropProps
 >(function DrawerBackdrop({ className, ...props }, ref) {
@@ -230,7 +261,10 @@ const DrawerBackdrop = React.forwardRef<
   );
 });
 
-const DrawerContent = React.forwardRef<
+const DrawerContent: ForwardRefComponent<
+  React.ComponentRef<typeof UIDrawer.Content>,
+  IDrawerContentProps
+> = React.forwardRef<
   React.ComponentRef<typeof UIDrawer.Content>,
   IDrawerContentProps
 >(function DrawerContent({ className, ...props }, ref) {
@@ -279,7 +313,10 @@ const DrawerContent = React.forwardRef<
   );
 });
 
-const DrawerHeader = React.forwardRef<
+const DrawerHeader: ForwardRefComponent<
+  React.ComponentRef<typeof UIDrawer.Header>,
+  IDrawerHeaderProps
+> = React.forwardRef<
   React.ComponentRef<typeof UIDrawer.Header>,
   IDrawerHeaderProps
 >(function DrawerHeader({ className, ...props }, ref) {
@@ -309,7 +346,10 @@ const DrawerBody = React.forwardRef<
   );
 });
 
-const DrawerFooter = React.forwardRef<
+const DrawerFooter: ForwardRefComponent<
+  React.ComponentRef<typeof UIDrawer.Footer>,
+  IDrawerFooterProps
+> = React.forwardRef<
   React.ComponentRef<typeof UIDrawer.Footer>,
   IDrawerFooterProps
 >(function DrawerFooter({ className, ...props }, ref) {
@@ -324,7 +364,10 @@ const DrawerFooter = React.forwardRef<
   );
 });
 
-const DrawerCloseButton = React.forwardRef<
+const DrawerCloseButton: ForwardRefComponent<
+  React.ComponentRef<typeof UIDrawer.CloseButton>,
+  IDrawerCloseButtonProps
+> = React.forwardRef<
   React.ComponentRef<typeof UIDrawer.CloseButton>,
   IDrawerCloseButtonProps
 >(function DrawerCloseButton({ className, ...props }, ref) {

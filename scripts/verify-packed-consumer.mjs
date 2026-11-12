@@ -36,6 +36,16 @@ try {
     pkg.dependencies["@uvse/" + component] = "file:" + source;
   }
   writeFileSync(pkgPath, JSON.stringify(pkg, null, 2) + "\n");
+  writeFileSync(join(scratch, "pnpm-workspace.yaml"), [
+    "packages:",
+    "  - .",
+    "allowBuilds:",
+    "  esbuild: true",
+    "  '@tailwindcss/oxide@4.1.12': true",
+    "minimumReleaseAgeExclude:",
+    "  - expo@58.0.25",
+    "",
+  ].join("\n"));
   const env = { ...process.env, CI: "1", EXPO_NO_TELEMETRY: "1" };
   function run(cmd, args) {
     execFileSync(cmd, args, { cwd: scratch, env, stdio: "inherit", timeout: 600000 });

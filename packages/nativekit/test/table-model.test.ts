@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { filterTableRows, paginateRows, sortTableRows } from "../src/table-model";
+import { filterTableRows, paginateRows, sortTableRows } from "../src/utils/table-model";
 
 const data = [{ id: "a", qty: 9, name: "Item 10" }, { id: "b", qty: 2, name: "Item 2" },
   { id: "c", qty: 2, name: "item 3" }];

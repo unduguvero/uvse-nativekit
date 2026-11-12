@@ -25,8 +25,13 @@ import {
   ActionsheetSectionHeaderText,
 } from './select-actionsheet';
 import { Pressable, View, TextInput } from 'react-native';
+import type { ForwardRefComponent } from '../forward-ref';
+import type { CreatorComponent, CreatorPart } from '../creator-types';
 
-const SelectTriggerWrapper = React.forwardRef<
+const SelectTriggerWrapper: ForwardRefComponent<
+  React.ComponentRef<typeof Pressable>,
+  React.ComponentProps<typeof Pressable>
+> = React.forwardRef<
   React.ComponentRef<typeof Pressable>,
   React.ComponentProps<typeof Pressable>
 >(function SelectTriggerWrapper({ ...props }, ref) {
@@ -94,6 +99,97 @@ const StyledIcon = styled(UIIcon, {
   },
 });
 
+type SelectRootProps = React.ComponentProps<typeof View> & {
+  isDisabled?: boolean;
+  isInvalid?: boolean;
+  isRequired?: boolean;
+  isHovered?: boolean;
+  isFocused?: boolean;
+  isFocusVisible?: boolean;
+  closeOnOverlayClick?: boolean;
+  selectedValue?: string | null;
+  defaultValue?: string;
+  initialLabel?: string;
+  onValueChange?: (value: string) => void;
+  onClose?: () => void;
+  onOpen?: () => void;
+  placeholder?: string;
+};
+type SelectComponent = CreatorComponent<
+  React.ComponentRef<typeof View>,
+  SelectRootProps,
+  {
+    Trigger: CreatorPart<
+      React.ComponentRef<typeof SelectTriggerWrapper>,
+      React.ComponentProps<typeof SelectTriggerWrapper> & {
+        context?: { size?: string; variant?: string };
+      }
+    >;
+    Input: CreatorPart<
+      React.ComponentRef<typeof TextInput>,
+      React.ComponentProps<typeof TextInput>
+    >;
+    Icon: CreatorPart<
+      React.ComponentRef<typeof StyledIcon>,
+      React.ComponentProps<typeof StyledIcon> & {
+        height?: number;
+        width?: number;
+      }
+    >;
+    Portal: CreatorPart<
+      React.ComponentRef<typeof Actionsheet>,
+      React.ComponentProps<typeof Actionsheet>
+    >;
+    Backdrop: CreatorPart<
+      React.ComponentRef<typeof ActionsheetBackdrop>,
+      React.ComponentProps<typeof ActionsheetBackdrop>
+    >;
+    Content: CreatorPart<
+      React.ComponentRef<typeof ActionsheetContent>,
+      React.ComponentProps<typeof ActionsheetContent>
+    >;
+    DragIndicator: CreatorPart<
+      React.ComponentRef<typeof ActionsheetDragIndicator>,
+      React.ComponentProps<typeof ActionsheetDragIndicator>
+    >;
+    DragIndicatorWrapper: CreatorPart<
+      React.ComponentRef<typeof ActionsheetDragIndicatorWrapper>,
+      React.ComponentProps<typeof ActionsheetDragIndicatorWrapper>
+    >;
+    Item: CreatorPart<
+      React.ComponentRef<typeof ActionsheetItem>,
+      React.ComponentProps<typeof ActionsheetItem> & {
+        label: string;
+        value: string;
+        isDisabled?: boolean;
+      }
+    >;
+    ItemText: CreatorPart<
+      React.ComponentRef<typeof ActionsheetItemText>,
+      React.ComponentProps<typeof ActionsheetItemText>
+    >;
+    ScrollView: CreatorPart<
+      React.ComponentRef<typeof ActionsheetScrollView>,
+      React.ComponentProps<typeof ActionsheetScrollView>
+    >;
+    VirtualizedList: CreatorPart<
+      React.ComponentRef<typeof ActionsheetVirtualizedList>,
+      React.ComponentProps<typeof ActionsheetVirtualizedList>
+    >;
+    FlatList: CreatorPart<
+      React.ComponentRef<typeof ActionsheetFlatList>,
+      React.ComponentProps<typeof ActionsheetFlatList>
+    >;
+    SectionList: CreatorPart<
+      React.ComponentRef<typeof ActionsheetSectionList>,
+      React.ComponentProps<typeof ActionsheetSectionList>
+    >;
+    SectionHeaderText: CreatorPart<
+      React.ComponentRef<typeof ActionsheetSectionHeaderText>,
+      React.ComponentProps<typeof ActionsheetSectionHeaderText>
+    >;
+  }
+>;
 const UISelect = createSelect(
   {
     Root: View,
@@ -115,12 +211,15 @@ const UISelect = createSelect(
     SectionList: ActionsheetSectionList,
     SectionHeaderText: ActionsheetSectionHeaderText,
   }
-);
+) as SelectComponent;
 
 type ISelectProps = VariantProps<typeof selectStyle> &
   React.ComponentProps<typeof UISelect> & { className?: string };
 
-const Select = React.forwardRef<
+const Select: ForwardRefComponent<
+  React.ComponentRef<typeof UISelect>,
+  ISelectProps
+> = React.forwardRef<
   React.ComponentRef<typeof UISelect>,
   ISelectProps
 >(function Select({ className, ...props }, ref) {
@@ -138,7 +237,10 @@ const Select = React.forwardRef<
 type ISelectTriggerProps = VariantProps<typeof selectTriggerStyle> &
   React.ComponentProps<typeof UISelect.Trigger> & { className?: string };
 
-const SelectTrigger = React.forwardRef<
+const SelectTrigger: ForwardRefComponent<
+  React.ComponentRef<typeof UISelect.Trigger>,
+  ISelectTriggerProps
+> = React.forwardRef<
   React.ComponentRef<typeof UISelect.Trigger>,
   ISelectTriggerProps
 >(function SelectTrigger(
@@ -162,7 +264,10 @@ const SelectTrigger = React.forwardRef<
 type ISelectInputProps = VariantProps<typeof selectInputStyle> &
   React.ComponentProps<typeof UISelect.Input> & { className?: string };
 
-const SelectInput = React.forwardRef<
+const SelectInput: ForwardRefComponent<
+  React.ComponentRef<typeof UISelect.Input>,
+  ISelectInputProps
+> = React.forwardRef<
   React.ComponentRef<typeof UISelect.Input>,
   ISelectInputProps
 >(function SelectInput({ className, ...props }, ref) {
@@ -200,7 +305,6 @@ const SelectIcon = React.forwardRef<
       />
     );
   } else if (
-    //@ts-expect-error : web only
     (props?.height !== undefined || props?.width !== undefined) &&
     size === undefined
   ) {
@@ -233,17 +337,41 @@ SelectInput.displayName = 'SelectInput';
 SelectIcon.displayName = 'SelectIcon';
 
 // Actionsheet Components
-const SelectPortal = UISelect.Portal;
-const SelectBackdrop = UISelect.Backdrop;
-const SelectContent = UISelect.Content;
-const SelectDragIndicator = UISelect.DragIndicator;
-const SelectDragIndicatorWrapper = UISelect.DragIndicatorWrapper;
-const SelectItem = UISelect.Item;
+const SelectPortal: ForwardRefComponent<
+  React.ComponentRef<typeof Actionsheet>,
+  React.ComponentProps<typeof Actionsheet>
+> = UISelect.Portal;
+const SelectBackdrop: ForwardRefComponent<
+  React.ComponentRef<typeof ActionsheetBackdrop>,
+  React.ComponentProps<typeof ActionsheetBackdrop>
+> = UISelect.Backdrop;
+const SelectContent: ForwardRefComponent<
+  React.ComponentRef<typeof ActionsheetContent>,
+  React.ComponentProps<typeof ActionsheetContent>
+> = UISelect.Content;
+const SelectDragIndicator: ForwardRefComponent<
+  React.ComponentRef<typeof ActionsheetDragIndicator>,
+  React.ComponentProps<typeof ActionsheetDragIndicator>
+> = UISelect.DragIndicator;
+const SelectDragIndicatorWrapper: ForwardRefComponent<
+  React.ComponentRef<typeof ActionsheetDragIndicatorWrapper>,
+  React.ComponentProps<typeof ActionsheetDragIndicatorWrapper>
+> = UISelect.DragIndicatorWrapper;
+const SelectItem: ForwardRefComponent<
+  React.ComponentRef<typeof ActionsheetItem>,
+  React.ComponentProps<typeof UISelect.Item>
+> = UISelect.Item;
 const SelectScrollView = UISelect.ScrollView;
-const SelectVirtualizedList = UISelect.VirtualizedList;
+const SelectVirtualizedList: ForwardRefComponent<
+  React.ComponentRef<typeof ActionsheetVirtualizedList>,
+  React.ComponentProps<typeof ActionsheetVirtualizedList>
+> = UISelect.VirtualizedList;
 const SelectFlatList = UISelect.FlatList;
 const SelectSectionList = UISelect.SectionList;
-const SelectSectionHeaderText = UISelect.SectionHeaderText;
+const SelectSectionHeaderText: ForwardRefComponent<
+  React.ComponentRef<typeof ActionsheetSectionHeaderText>,
+  React.ComponentProps<typeof ActionsheetSectionHeaderText>
+> = UISelect.SectionHeaderText;
 
 export {
   Select,

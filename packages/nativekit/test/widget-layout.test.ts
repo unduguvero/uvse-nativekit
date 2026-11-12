@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import {widgetColumnCount} from "../src/widget-layout";
+import {widgetColumnCount} from "../src/utils/widget-layout";
 test("widget grid reduces to phone, tablet and wide sizes",()=>{
   assert.equal(widgetColumnCount(330),1);
   assert.equal(widgetColumnCount(640),2);

@@ -17,9 +17,40 @@ React Native component implementations.
 - `@uvse/nativekit/styles.css`: Tailwind v4 CSS-first tokens, class scanning
   for compiled tarball source, light/dark color roles.
 - Existing composed controls rebuilt on Gluestack: Button, Card, NKText,
-  Surface, TextField, SwitchField, Avatar, StatusBadge, ProgressBar, responsive
-  layout, people/navigation widgets.
+  Surface, TextField, PasswordField, OTPInput, SwitchField, Avatar,
+  StatusBadge, ProgressBar, responsive layout, people/navigation widgets,
+  `ToggleGroup` and `ActionGroup`.
 - Domain-neutral accessibility and workflow state helpers.
+
+## Architecture and imports
+
+- `src/ui/` contains the Gluestack primitive families.
+- `src/components/<category>/` contains NativeKit compositions that may depend
+  on primitives, but not the reverse.
+- `src/theme/`, `src/providers/` and `src/utils/` own semantic theme contracts,
+  runtime provider context and pure helpers.
+- Component-specific hooks and prop types stay alongside their owner; no empty
+  catch-all `hooks/`, `types/` or `forms/` directories are maintained.
+
+Use public entrypoints only:
+
+```tsx
+import { NativeKitUIProvider } from "@uvse/nativekit/providers";
+import { Button, ToggleGroup } from "@uvse/nativekit/components/buttons";
+import { Button as PrimitiveButton, ButtonText } from "@uvse/nativekit/ui/button";
+```
+
+`ToggleGroup` is controlled selection. `ActionGroup` is a group of independent
+commands. The Gluestack primitive `ButtonGroup` remains at
+`@uvse/nativekit/ui/button`; the root convenience export calls it
+`PrimitiveButtonGroup` to avoid confusing it with the renamed composition.
+
+The complete source-derived primitive, composition and supporting-module
+registry, including category subpaths and usage guidance, is maintained in the
+[root component inventory](../../README.md#complete-source-component-inventory).
+Do not maintain a second registry here. `pnpm verify:component-inventory`
+checks that the canonical table matches source barrels, package export paths
+and optional package manifests.
 
 ## Minimal consumer
 
@@ -53,7 +84,9 @@ Libraries are not yet published to a registry. Release only after full TypeScrip
 Android/iOS builds, isolated packed consumer acceptance and dependency security
 review. NativeWind v5 is currently a prerelease, not generally production-stable.
 
-See `../../docs/GLUESTACK-NATIVEWIND-V5.md`,
+See `../../docs/architecture.md` for dependency direction and migration
+history, and `../../docs/GLUESTACK-NATIVEWIND-V5.md` for styling integration.
+Also see
 `../../docs/consumer-integration.md`, and `../../STATUS.md`.
 
 MIT-licensed Gluestack source attribution: `LICENSE.gluestack`.

@@ -1,12 +1,13 @@
 # gluestack-ui v5 copied UI primitives
 
-Source: https://github.com/gluestack/gluestack-ui (branch main, 2026-11-12)
+Source: <https://github.com/gluestack/gluestack-ui> (branch main, 2026-11-12)
 
 The files under `examples/expo-showcase/components/ui/` originate in
 `src/components/ui/` of gluestack-ui and are supplied under the MIT License.
 The license text is preserved in [gluestack-ui.LICENSE](gluestack-ui.LICENSE).
 
 The copied primitives are:
+
 - gluestack-ui-provider
 - button
 - box

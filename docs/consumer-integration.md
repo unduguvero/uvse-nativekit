@@ -30,7 +30,7 @@ Install `@uvse/nativekit-patterns` as an optional ninth `.tgz` alongside `react-
 ## People, widgets, palettes and optional UVSE logo
 - NativeKitProvider accepts `mode="system"` and `palette="palette-1"` to `palette-8`; use controlled PaletteSelector/ThemeModeSelector and persist settings in each consuming app.
 - BrandProvider supports `logoRenderer` for a fully theme-aware SVG. `@uvse/nativekit-brand-uvse` supplies the user's UVSESymbol but is OPTIONAL and is not a tenant logo default.
-- Use ButtonGroup, AvatarGroup, PeopleDirectory and WidgetGrid to build dashboards and organization views. App/API owns identity, memberships, permissions, invitations, paging and confirmed metrics.
+- Use ToggleGroup for controlled selection, ActionGroup for independent commands, and AvatarGroup, PeopleDirectory and WidgetGrid for generic people/dashboard presentation. App/API owns identity, memberships, permissions, invitations, paging and confirmed metrics.
 - For product/operations screens continue to use server-authorized entity data; widget and avatar status values are UI-only representations.
 
 ## Critical: new Gluestack package contracts

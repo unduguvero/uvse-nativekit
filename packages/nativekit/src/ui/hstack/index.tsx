@@ -3,10 +3,12 @@ import type { VariantProps } from '@gluestack-ui/utils/nativewind-utils';
 import { View } from 'react-native';
 import type { ViewProps } from 'react-native';
 import { hstackStyle } from './styles';
+import type { ForwardRefComponent } from '../forward-ref';
 
 type IHStackProps = ViewProps & VariantProps<typeof hstackStyle>;
 
-const HStack = React.forwardRef<React.ComponentRef<typeof View>, IHStackProps>(
+const HStack: ForwardRefComponent<React.ComponentRef<typeof View>, IHStackProps> =
+  React.forwardRef<React.ComponentRef<typeof View>, IHStackProps>(
   function HStack({ className, space, reversed, ...props }, ref) {
     return (
       <View

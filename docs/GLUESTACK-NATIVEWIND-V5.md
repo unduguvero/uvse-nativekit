@@ -104,18 +104,24 @@ overrides. Do **not** use `nativewind/babel`, `jsxImportSource: nativewind`,
 
 ## Component-family inventory
 
-Upstream source copies with MIT attribution:
-accordion, actionsheet, alert-dialog, alert, avatar, badge, box, button, card,
-center, checkbox, divider, drawer, fab, flat-list, form-control, provider,
-grid, hstack, image, input, link, menu, modal, popover, portal, progress,
-radio, select, skeleton, slider, spinner, switch, tabs, text, textarea,
-toast, vstack.
+The canonical, source-derived table of all 38 UI primitive families, their
+compound exports, variant axes, state contracts, compositions and package
+subpaths lives in the root [component inventory](../README.md#complete-source-component-inventory).
+That README also lists every composed export and supporting module. Run
+`pnpm verify:component-inventory` after changing public exports.
 
-NativeKit's existing `Button`, `NKText`, `Surface`, `Card`, `TextField`,
-`SwitchField`, `StatusBadge`, `ProgressBar`, `Avatar`, `AdaptiveShell`,
-people widgets and layout/navigation containers now use core Gluestack
-primitives. New applications should prefer the composable Gluestack source
-directly, and use NativeKit composites for richer use cases.
+The source organization separates Gluestack primitives in `src/ui/` from
+NativeKit compositions in `src/components/<category>/`; see
+[architecture and migration record](architecture.md#core-source-layers-and-public-entrypoints).
+Compositions may depend on primitives, not vice versa. `ToggleGroup` models
+controlled selection, `ActionGroup` models independent commands, and the
+Gluestack primitive `ButtonGroup` remains at `@uvse/nativekit/ui/button` (root
+alias `PrimitiveButtonGroup`).
+
+New applications can use the composed `Button`, `TextField`, `Surface`,
+`Card`, `NavigationBar`, responsive layouts, feedback and people components,
+or use the lower-level Gluestack family when they need custom composition.
+Prefer the composition when it already expresses the needed interaction.
 
 The core CSS theme follows the uploaded HTML reference: navy typography,
 blue accent, a cool pale background, subtle white raised cards and a separate

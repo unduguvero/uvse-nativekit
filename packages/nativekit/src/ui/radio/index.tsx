@@ -85,13 +85,14 @@ const radioLabelStyle = tva({
 });
 
 type IRadioProps = Omit<React.ComponentProps<typeof UIRadio>, 'context'> &
-  VariantProps<typeof radioStyle>;
+  VariantProps<typeof radioStyle> & { value: string };
 const Radio = React.forwardRef<React.ComponentRef<typeof UIRadio>, IRadioProps>(
-  function Radio({ className, size = 'md', ...props }, ref) {
+  function Radio({ className, size = 'md', value, ...props }, ref) {
     return (
       <UIRadio
         className={radioStyle({ class: className, size })}
         {...props}
+        value={value}
         ref={ref}
         context={{ size }}
       />

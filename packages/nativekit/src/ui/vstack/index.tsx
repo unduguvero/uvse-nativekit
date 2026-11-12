@@ -3,11 +3,13 @@ import type { VariantProps } from '@gluestack-ui/utils/nativewind-utils';
 import { View } from 'react-native';
 
 import { vstackStyle } from './styles';
+import type { ForwardRefComponent } from '../forward-ref';
 
 type IVStackProps = React.ComponentProps<typeof View> &
   VariantProps<typeof vstackStyle>;
 
-const VStack = React.forwardRef<React.ComponentRef<typeof View>, IVStackProps>(
+const VStack: ForwardRefComponent<React.ComponentRef<typeof View>, IVStackProps> =
+  React.forwardRef<React.ComponentRef<typeof View>, IVStackProps>(
   function VStack({ className, space, reversed, ...props }, ref) {
     return (
       <View

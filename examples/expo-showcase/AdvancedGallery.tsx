@@ -107,8 +107,8 @@ export function AdvancedGallery() {
       <Button onPress={() => setSheet(false)}>Close</Button>
     </BottomSheet>
     <CommandPalette visible={palette} onClose={() => setPalette(false)} commands={[
-      { id: "go-sales", label: "Open Sales", onRun: () => notify({ message: "Sales example", tone: "info" }) },
-      { id: "go-stock", label: "Open Inventory", onRun: () => notify({ message: "Inventory example", tone: "info" }) },
+      { id: "go-sales", label: "Open Sales", onRun: () => { notify({ message: "Sales example", tone: "info" }); } },
+      { id: "go-stock", label: "Open Inventory", onRun: () => { notify({ message: "Inventory example", tone: "info" }); } },
     ]} />
     <NKText variant="heading">Data and responsive layouts</NKText>
     <AnimatedTabs value={advancedTab} onChange={setAdvancedTab} items={[

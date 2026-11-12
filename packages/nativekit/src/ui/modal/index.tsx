@@ -11,22 +11,72 @@ import Animated, {
   FadeOut,
   ZoomIn
 } from 'react-native-reanimated';
+import type { ForwardRefComponent } from '../forward-ref';
+import type { ModalCreatorComponent, RefComponent } from '../creator-types';
 
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 const AnimatedView = Animated.createAnimatedComponent(View);
 const SCOPE = 'MODAL';
 
-const StyledAnimatedPressable = styled(AnimatedPressable, { className: 'style' });
-const StyledAnimatedView = styled(AnimatedView, { className: 'style' });
+type ModalBackdropAdapterProps = React.ComponentPropsWithoutRef<typeof Pressable> &
+  Pick<React.ComponentProps<typeof AnimatedPressable>, 'entering' | 'exiting'>;
+type ModalContentAdapterProps = React.ComponentPropsWithoutRef<typeof View> &
+  Pick<React.ComponentProps<typeof AnimatedView>, 'entering' | 'exiting'>;
+const ModalAnimatedPressable = AnimatedPressable as unknown as React.ComponentType<ModalBackdropAdapterProps>;
+const ModalAnimatedView = AnimatedView as unknown as React.ComponentType<ModalContentAdapterProps>;
+const StyledAnimatedPressable: RefComponent<
+  React.ComponentRef<typeof Pressable>,
+  ModalBackdropAdapterProps & { className?: string }
+> = styled(ModalAnimatedPressable, {
+  className: 'style',
+}) as unknown as RefComponent<
+  React.ComponentRef<typeof Pressable>,
+  ModalBackdropAdapterProps & { className?: string }
+>;
+const StyledAnimatedView: RefComponent<
+  React.ComponentRef<typeof View>,
+  ModalContentAdapterProps & { className?: string }
+> = styled(ModalAnimatedView, {
+  className: 'style',
+}) as unknown as RefComponent<
+  React.ComponentRef<typeof View>,
+  ModalContentAdapterProps & { className?: string }
+>;
+const ModalRoot = withStyleContext(View, SCOPE);
+type ModalRootProps = React.ComponentProps<typeof ModalRoot> & {
+  isOpen?: boolean;
+  defaultIsOpen?: boolean;
+  onClose?: () => void;
+  avoidKeyboard?: boolean;
+  closeOnOverlayClick?: boolean;
+  isKeyboardDismissable?: boolean;
+  useRNModal?: boolean;
+  animationPreset?: 'fade' | 'slide' | 'none';
+};
 const UIModal = createModal({
-  Root: withStyleContext(View as any, SCOPE),
+  Root: ModalRoot,
   Backdrop: StyledAnimatedPressable,
   Content: StyledAnimatedView,
   Body: ScrollView,
   CloseButton: Pressable,
   Footer: View,
   Header: View,
-});
+}) as ModalCreatorComponent<
+  React.ComponentRef<typeof ModalRoot>,
+  ModalRootProps,
+  React.ComponentRef<typeof StyledAnimatedView>,
+  ModalContentAdapterProps & { className?: string },
+  React.ComponentRef<typeof Pressable>,
+  React.ComponentProps<typeof Pressable>,
+  React.ComponentRef<typeof View>,
+  React.ComponentProps<typeof View>,
+  React.ComponentRef<typeof View>,
+  React.ComponentProps<typeof View>,
+  React.ComponentRef<typeof ScrollView>,
+  React.ComponentProps<typeof ScrollView>,
+  React.ComponentRef<typeof StyledAnimatedPressable>,
+  ModalBackdropAdapterProps & { className?: string }
+>;
 
 
 const modalStyle = tva({
@@ -108,7 +158,10 @@ const Modal = React.forwardRef<React.ComponentRef<typeof UIModal>, IModalProps>(
   )
 );
 
-const ModalBackdrop = React.forwardRef<
+const ModalBackdrop: ForwardRefComponent<
+  React.ComponentRef<typeof UIModal.Backdrop>,
+  IModalBackdropProps
+> = React.forwardRef<
   React.ComponentRef<typeof UIModal.Backdrop>,
   IModalBackdropProps
 >(function ModalBackdrop({ className, ...props }, ref) {
@@ -125,7 +178,10 @@ const ModalBackdrop = React.forwardRef<
   );
 });
 
-const ModalContent = React.forwardRef<
+const ModalContent: ForwardRefComponent<
+  React.ComponentRef<typeof UIModal.Content>,
+  IModalContentProps
+> = React.forwardRef<
   React.ComponentRef<typeof UIModal.Content>,
   IModalContentProps
 >(function ModalContent({ className, size, ...props }, ref) {
@@ -149,7 +205,10 @@ const ModalContent = React.forwardRef<
   );
 });
 
-const ModalHeader = React.forwardRef<
+const ModalHeader: ForwardRefComponent<
+  React.ComponentRef<typeof UIModal.Header>,
+  IModalHeaderProps
+> = React.forwardRef<
   React.ComponentRef<typeof UIModal.Header>,
   IModalHeaderProps
 >(function ModalHeader({ className, ...props }, ref) {
@@ -179,7 +238,10 @@ const ModalBody = React.forwardRef<
   );
 });
 
-const ModalFooter = React.forwardRef<
+const ModalFooter: ForwardRefComponent<
+  React.ComponentRef<typeof UIModal.Footer>,
+  IModalFooterProps
+> = React.forwardRef<
   React.ComponentRef<typeof UIModal.Footer>,
   IModalFooterProps
 >(function ModalFooter({ className, ...props }, ref) {
@@ -194,7 +256,10 @@ const ModalFooter = React.forwardRef<
   );
 });
 
-const ModalCloseButton = React.forwardRef<
+const ModalCloseButton: ForwardRefComponent<
+  React.ComponentRef<typeof UIModal.CloseButton>,
+  IModalCloseButtonProps
+> = React.forwardRef<
   React.ComponentRef<typeof UIModal.CloseButton>,
   IModalCloseButtonProps
 >(function ModalCloseButton({ className, ...props }, ref) {

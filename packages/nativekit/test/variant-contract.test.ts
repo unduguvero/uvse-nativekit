@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { lightTheme, darkTheme } from "../src/theme";
-import { componentSizes, resolveFieldAppearance, resolveVariantAppearance } from "../src/variant-contract";
+import { componentSizes, resolveFieldAppearance, resolveVariantAppearance } from "../src/theme/variant-contract";
 
 test("all five button sizes follow accessible increasing visual hierarchy", () => {
   assert.ok(componentSizes.xs < componentSizes.sm);

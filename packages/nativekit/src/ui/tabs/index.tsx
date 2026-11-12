@@ -10,6 +10,7 @@ import {
 } from '@gluestack-ui/utils/nativewind-utils';
 import { styled } from 'nativewind';
 import { Pressable, Text, View, FlatList, Platform } from 'react-native';
+import type { FlatListProps } from 'react-native';
 import Animated, {
   useAnimatedStyle,
   useSharedValue,
@@ -21,7 +22,15 @@ import { TabsAnimatedIndicator } from './TabsAnimatedIndicator';
 
 const SCOPE = 'TABS';
 const AnimatedView = Animated.createAnimatedComponent(View);
-const AnimatedFlatList = Animated.createAnimatedComponent(FlatList);
+const FlatListAdapter = FlatList as React.ComponentType<
+  FlatListProps<React.ReactNode>
+>;
+const AnimatedFlatList = Animated.createAnimatedComponent(
+  FlatListAdapter
+) as unknown as React.ForwardRefExoticComponent<
+  FlatListProps<React.ReactNode> &
+    React.RefAttributes<React.ComponentRef<typeof FlatList>>
+>;
 /** Styles */
 
 const tabsStyle = tva({
@@ -254,9 +263,11 @@ const TabsList = React.forwardRef<
           ref={flatListRef}
           horizontal
           data={triggers}
-          renderItem={({ item }) => item as any}
-          keyExtractor={(item: any, index) =>
-            item?.props?.value ?? `tab-${index}`
+          renderItem={({ item }: { item: React.ReactNode }) => item}
+          keyExtractor={(item: React.ReactNode, index: number) =>
+            React.isValidElement<{ value?: string }>(item) && item.props.value
+              ? item.props.value
+              : `tab-${index}`
           }
           showsHorizontalScrollIndicator={false}
           scrollEventThrottle={16}
@@ -264,7 +275,7 @@ const TabsList = React.forwardRef<
           onScroll={
             Platform.OS === 'web' ? handleWebScroll : nativeScrollHandler
           }
-          onScrollToIndexFailed={(info) => {
+          onScrollToIndexFailed={(info: { index: number }) => {
             setTimeout(() => {
               try {
                 flatListRef.current?.scrollToIndex({

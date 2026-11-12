@@ -7,15 +7,23 @@ import { styled } from 'nativewind';
 import React from 'react';
 import type { TextProps, ViewProps } from 'react-native';
 import { Platform, Pressable, Text, View } from 'react-native';
+import type { ForwardRefComponent } from '../forward-ref';
+import type { CreatorComponent, CreatorPart } from '../creator-types';
 
-const IndicatorWrapper = React.forwardRef<
+const IndicatorWrapper: ForwardRefComponent<
+  React.ComponentRef<typeof View>,
+  ViewProps
+> = React.forwardRef<
   React.ComponentRef<typeof View>,
   ViewProps
 >(function IndicatorWrapper({ ...props }, ref) {
   return <View {...props} ref={ref} />;
 });
 
-const LabelWrapper = React.forwardRef<
+const LabelWrapper: ForwardRefComponent<
+  React.ComponentRef<typeof Text>,
+  TextProps
+> = React.forwardRef<
   React.ComponentRef<typeof Text>,
   TextProps
 >(function LabelWrapper({ ...props }, ref) {
@@ -30,6 +38,51 @@ const StyledUIIcon = styled(UIIcon, {
 const SCOPE = 'CHECKBOX';
 
 
+type CheckboxRootProps = React.ComponentProps<typeof Pressable> & {
+  context?: Record<string, unknown>;
+  value: string;
+  onChange?: (isSelected: boolean) => void;
+  defaultIsChecked?: boolean;
+  isChecked?: boolean;
+  isDisabled?: boolean;
+  isInvalid?: boolean;
+  isReadOnly?: boolean;
+  isHovered?: boolean;
+  isRequired?: boolean;
+  isIndeterminate?: boolean;
+  isFocusVisible?: boolean;
+};
+
+type CheckboxComponent = CreatorComponent<
+  React.ComponentRef<typeof Pressable>,
+  CheckboxRootProps,
+  {
+    Indicator: CreatorPart<
+      React.ComponentRef<typeof IndicatorWrapper>,
+      React.ComponentProps<typeof IndicatorWrapper>
+    >;
+    Icon: CreatorPart<
+      React.ComponentRef<typeof StyledUIIcon>,
+      React.ComponentProps<typeof StyledUIIcon> & { forceMount?: boolean }
+    >;
+    Label: CreatorPart<
+      React.ComponentRef<typeof LabelWrapper>,
+      React.ComponentProps<typeof LabelWrapper>
+    >;
+    Group: CreatorPart<
+      React.ComponentRef<typeof View>,
+      React.ComponentProps<typeof View> & {
+        value: string[];
+        onChange?: (isSelected: string[]) => void;
+        isDisabled?: boolean;
+        isInvalid?: boolean;
+        isReadOnly?: boolean;
+        isRequired?: boolean;
+      }
+    >;
+  }
+>;
+
 const UICheckbox = createCheckbox({
   // @ts-expect-error : internal implementation for r-19/react-native-web
   Root:
@@ -40,7 +93,7 @@ const UICheckbox = createCheckbox({
   Icon: StyledUIIcon,
   Label: LabelWrapper,
   Indicator: IndicatorWrapper,
-});
+}) as CheckboxComponent;
 
 
 const checkboxStyle = tva({
@@ -59,18 +112,33 @@ const checkboxIconStyle = tva({
   base: 'text-primary-foreground fill-none h-3.5 w-3.5',
 });
 
-const CheckboxGroup = UICheckbox.Group;
+type ICheckboxGroupProps = React.ComponentProps<typeof View> & {
+  value: string[];
+  onChange?: (isSelected: string[]) => void;
+  isDisabled?: boolean;
+  isInvalid?: boolean;
+  isReadOnly?: boolean;
+  isRequired?: boolean;
+};
+const CheckboxGroup: ForwardRefComponent<
+  React.ComponentRef<typeof View>,
+  ICheckboxGroupProps
+> = UICheckbox.Group;
 
 type ICheckboxProps = React.ComponentPropsWithoutRef<typeof UICheckbox> &
-  VariantProps<typeof checkboxStyle>;
+  VariantProps<typeof checkboxStyle> & { value: string };
 
-const Checkbox = React.forwardRef<
+const Checkbox: ForwardRefComponent<
   React.ComponentRef<typeof UICheckbox>,
   ICheckboxProps
->(function Checkbox({ className, ...props }, ref) {
+> = React.forwardRef<
+  React.ComponentRef<typeof UICheckbox>,
+  ICheckboxProps
+>(function Checkbox({ className, value, ...props }, ref) {
   return (
     <UICheckbox
       className={checkboxStyle({ class: className })}
+      value={value}
       {...props}
       context={{}}
       ref={ref}
@@ -83,7 +151,10 @@ type ICheckboxIndicatorProps = React.ComponentPropsWithoutRef<
 > &
   VariantProps<typeof checkboxIndicatorStyle>;
 
-const CheckboxIndicator = React.forwardRef<
+const CheckboxIndicator: ForwardRefComponent<
+  React.ComponentRef<typeof UICheckbox.Indicator>,
+  ICheckboxIndicatorProps
+> = React.forwardRef<
   React.ComponentRef<typeof UICheckbox.Indicator>,
   ICheckboxIndicatorProps
 >(function CheckboxIndicator({ className, ...props }, ref) {
@@ -100,7 +171,10 @@ type ICheckboxLabelProps = React.ComponentPropsWithoutRef<
   typeof UICheckbox.Label
 > &
   VariantProps<typeof checkboxLabelStyle>;
-const CheckboxLabel = React.forwardRef<
+const CheckboxLabel: ForwardRefComponent<
+  React.ComponentRef<typeof UICheckbox.Label>,
+  ICheckboxLabelProps
+> = React.forwardRef<
   React.ComponentRef<typeof UICheckbox.Label>,
   ICheckboxLabelProps
 >(function CheckboxLabel({ className, ...props }, ref) {

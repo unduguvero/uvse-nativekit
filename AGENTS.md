@@ -63,3 +63,25 @@ Use the public `@uvse/nativekit/ui/*` Gluestack exports for visual components. K
 - During local iteration prefer `pnpm --filter @uvse/nativekit typecheck`. Run `pnpm --filter @uvse/nativekit build` when exports/types are ready; declaration generation can reveal additional TS2742 errors.
 - Use `pnpm --filter @uvse/nativekit typecheck:timed` and `pnpm --filter @uvse/nativekit build:timed` for `--extendedDiagnostics` when performance regressions are reported. Record wall-clock, memory and TypeScript check/emit time before introducing workarounds.
 - Never disable `strict`, `declaration`, or required validation solely to improve benchmark numbers. A cold run still must process the project once, and cache gains depend on which files changed.
+
+## Core component source architecture
+
+- Keep Gluestack primitives in `packages/nativekit/src/ui/` and NativeKit
+  compositions in `src/components/<category>/`. A composition can import a
+  primitive; a primitive must not import a composition.
+- Shared theme contracts live in `src/theme/`, providers in `src/providers/`,
+  and pure helpers in `src/utils/`. Keep component-specific types and hooks
+  beside their owner instead of creating empty catch-all folders.
+- Use direct module-relative dependencies internally; do not import a category
+  barrel from a module within that same category. This avoids circular
+  dependencies and declaration-type expansion.
+- Preserve `ToggleGroup` for controlled selection and `ActionGroup` for
+  independent commands. The Gluestack `ButtonGroup` remains a primitive and
+  the root convenience alias is `PrimitiveButtonGroup`.
+- Consumer imports must use `@uvse/nativekit/ui/*`,
+  `@uvse/nativekit/components/*`, `@uvse/nativekit/providers`, `/theme` or
+  `/utils`; never import private `src/` paths.
+- Update the canonical source-derived registry in the root README with
+  `pnpm verify:component-inventory:write`, then run
+  `pnpm verify:component-inventory`. Do not hand-maintain a competing registry
+  in the package README.

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { normalizeDecimalInput, normalizeDateInput, normalizeTimeInput, filterChoices, validateForm } from "../src/form-utils";
+import { normalizeDecimalInput, normalizeDateInput, normalizeTimeInput, filterChoices, validateForm } from "../src/utils/form-utils";
 
 test("numeric helper retains exact decimal-string semantics", () => {
   assert.equal(normalizeDecimalInput("KES 1,234.567", 2), "1234.56");

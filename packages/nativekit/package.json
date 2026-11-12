@@ -29,6 +29,26 @@
       "react-native": "./lib/ui/*/index.js",
       "default": "./lib/ui/*/index.js"
     },
+    "./components": {
+      "types": "./lib/components/index.d.ts",
+      "react-native": "./lib/components/index.js",
+      "default": "./lib/components/index.js"
+    },
+    "./components/*": {
+      "types": "./lib/components/*/index.d.ts",
+      "react-native": "./lib/components/*/index.js",
+      "default": "./lib/components/*/index.js"
+    },
+    "./providers": {
+      "types": "./lib/providers/index.d.ts",
+      "react-native": "./lib/providers/index.js",
+      "default": "./lib/providers/index.js"
+    },
+    "./utils": {
+      "types": "./lib/utils/index.d.ts",
+      "react-native": "./lib/utils/index.js",
+      "default": "./lib/utils/index.js"
+    },
     "./styles.css": "./styles.css",
     "./ui-provider": {
       "types": "./lib/ui-provider.d.ts",
@@ -43,6 +63,7 @@
     "LICENSE.gluestack"
   ],
   "scripts": {
+    "prebuild": "node scripts/clean-lib.mjs",
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "tsx --test test/*.test.ts",
@@ -50,31 +71,32 @@
     "build:timed": "tsc -p tsconfig.build.json --extendedDiagnostics"
   },
   "peerDependencies": {
+    "nativewind": "5.0.0-rc.1",
     "react": ">=19.0.0",
     "react-native": ">=0.86.0",
-    "react-native-svg": ">=15.0.0",
+    "react-native-css": "3.1.0-rc.1",
     "react-native-reanimated": ">=4.0.0",
-    "nativewind": "5.0.0-rc.1",
-    "react-native-css": "3.1.0-rc.1"
+    "react-native-svg": ">=15.0.0"
   },
   "devDependencies": {
-    "@types/react": "^19.3.0",
-    "react": "19.3.0",
-    "react-native": "0.88.1",
+    "@expo/html-elements": "^0.12.5",
     "@gluestack-ui/core": "^5.0.15",
     "@gluestack-ui/utils": "^5.0.6",
     "@legendapp/motion": "^2.4.0",
-    "@expo/html-elements": "^0.12.5",
-    "react-native-svg": "15.16.0",
-    "react-native-reanimated": "4.7.1",
+    "@types/react": "^19.3.0",
     "nativewind": "5.0.0-rc.1",
-    "react-native-css": "3.1.0-rc.1"
+    "react": "19.3.0",
+    "react-native": "0.88.1",
+    "react-native-css": "3.1.0-rc.1",
+    "react-native-reanimated": "4.7.1",
+    "react-native-svg": "15.16.0"
   },
   "react-native": "./lib/index.js",
   "dependencies": {
+    "@expo/html-elements": "^0.12.5",
     "@gluestack-ui/core": "^5.0.15",
     "@gluestack-ui/utils": "^5.0.6",
     "@legendapp/motion": "^2.4.0",
-    "@expo/html-elements": "^0.12.5"
+    "tailwind-merge": "1.14.0"
   }
 }

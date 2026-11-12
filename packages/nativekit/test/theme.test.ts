@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { createTheme } from "../src/theme";
-import { sizeFromWidth } from "../src/breakpoints";
-import { defaultStateCopy } from "../src/states";
+import { sizeFromWidth } from "../src/theme/breakpoints";
+import { defaultStateCopy } from "../src/utils/states";
 
 test("theme overrides preserve other semantic values", () => {
   const theme = createTheme("dark", { colors: { primary: "#123456" } });

@@ -7,6 +7,8 @@ import { styled } from 'nativewind';
 import React from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import Animated, { FadeOut, ZoomIn } from 'react-native-reanimated';
+import type { ForwardRefComponent } from '../forward-ref';
+import type { CreatorComponent, CreatorPart } from '../creator-types';
 
 const AnimatedView = Animated.createAnimatedComponent(ScrollView);
 
@@ -74,7 +76,10 @@ type IMenuItemProps = VariantProps<typeof menuItemStyle> & {
   className?: string;
 } & React.ComponentPropsWithoutRef<typeof Pressable>;
 
-const Item = React.forwardRef<
+const Item: ForwardRefComponent<
+  React.ComponentRef<typeof Pressable>,
+  IMenuItemProps
+> = React.forwardRef<
   React.ComponentRef<typeof Pressable>,
   IMenuItemProps
 >(function Item({ className, ...props }, ref) {
@@ -89,7 +94,11 @@ const Item = React.forwardRef<
   );
 });
 
-const Separator = React.forwardRef<
+const Separator: ForwardRefComponent<
+  React.ComponentRef<typeof View>,
+  React.ComponentPropsWithoutRef<typeof View> &
+    VariantProps<typeof menuSeparatorStyle>
+> = React.forwardRef<
   React.ComponentRef<typeof View>,
   React.ComponentPropsWithoutRef<typeof View> &
   VariantProps<typeof menuSeparatorStyle>
@@ -107,12 +116,71 @@ const Separator = React.forwardRef<
 // its recursive animation and list generics inside Gluestack createMenu.
 type MenuScrollAdapterProps = React.ComponentPropsWithoutRef<typeof ScrollView> &
   Pick<React.ComponentProps<typeof AnimatedView>, 'entering' | 'exiting'>;
-const StyledAnimatedView = styled(
-  AnimatedView as unknown as React.ComponentType<MenuScrollAdapterProps>,
-  { className: 'style' }
-);
-export const UIMenu = createMenu({
-  Root: StyledAnimatedView,
+const MenuAnimatedScroll = AnimatedView as unknown as React.ComponentType<MenuScrollAdapterProps>;
+const styleMenuRoot = styled as unknown as (
+  component: React.ComponentType<MenuScrollAdapterProps>,
+  mapping: { className: 'style' }
+) => React.ComponentType<MenuScrollAdapterProps & { className?: string }>;
+const StyledAnimatedView = styleMenuRoot(MenuAnimatedScroll, {
+  className: 'style',
+});
+const MenuRootComponent: React.ComponentType<
+  MenuScrollAdapterProps & { className?: string }
+> = StyledAnimatedView;
+type MenuRootProps = MenuScrollAdapterProps & {
+  className?: string;
+  trigger: (
+    props: Record<string, unknown>,
+    state: { open: boolean }
+  ) => React.ReactElement;
+  children?: React.ReactNode;
+  onOpen?: () => void;
+  onClose?: () => void;
+  defaultIsOpen?: boolean;
+  isOpen?: boolean;
+  crossOffset?: number;
+  offset?: number;
+  placement?: string;
+  shouldFlip?: boolean;
+  selectionMode?: 'single' | 'multiple' | 'none';
+  onSelectionChange?: (keys: string | Set<string> | 'all') => void;
+  closeOnSelect?: boolean;
+  selectedKeys?: string | Set<string> | 'all';
+  disabledKeys?: string[];
+  useRNModal?: boolean;
+};
+type MenuComponent = CreatorComponent<
+  React.ComponentRef<typeof ScrollView>,
+  MenuRootProps,
+  {
+    Item: CreatorPart<
+      React.ComponentRef<typeof Item>,
+      IMenuItemProps & { closeOnSelect?: boolean; textValue?: string }
+    >;
+    ItemLabel: CreatorPart<
+      React.ComponentRef<typeof Text>,
+      React.ComponentProps<typeof Text>
+    >;
+    Separator: CreatorPart<
+      React.ComponentRef<typeof Separator>,
+      React.ComponentProps<typeof Separator>
+    >;
+  }
+>;
+type MenuFactoryComponents = {
+  Root: React.ComponentType<MenuScrollAdapterProps & { className?: string }>;
+  Item: React.ComponentType<
+    IMenuItemProps & { closeOnSelect?: boolean; textValue?: string }
+  >;
+  Label: React.ComponentType<React.ComponentProps<typeof Text>>;
+  Backdrop: React.ComponentType<React.ComponentProps<typeof BackdropPressable>>;
+  Separator: React.ComponentType<React.ComponentProps<typeof Separator>>;
+};
+const createNativeMenu = createMenu as unknown as (
+  components: MenuFactoryComponents
+) => MenuComponent;
+export const UIMenu = createNativeMenu({
+  Root: MenuRootComponent,
   Item: Item,
   Label: Text,
   Backdrop: BackdropPressable,
@@ -125,8 +193,9 @@ type IMenuProps = React.ComponentProps<typeof UIMenu> &
 type IMenuItemLabelProps = React.ComponentProps<typeof UIMenu.ItemLabel> &
   VariantProps<typeof menuItemLabelStyle> & { className?: string };
 
-const Menu = React.forwardRef<React.ComponentRef<typeof UIMenu>, IMenuProps>(
-  function Menu({ className, ...props }, ref) {
+const Menu: ForwardRefComponent<React.ComponentRef<typeof UIMenu>, IMenuProps> =
+  React.forwardRef<React.ComponentRef<typeof UIMenu>, IMenuProps>(
+  function Menu({ className, trigger, children, ...props }, ref) {
     return (
       <UIMenu
         entering={ZoomIn.duration(150)}
@@ -136,14 +205,22 @@ const Menu = React.forwardRef<React.ComponentRef<typeof UIMenu>, IMenuProps>(
           class: className,
         })}
         {...props}
+        trigger={trigger}
+        children={children}
       />
     );
   }
 );
 
-const MenuItem = UIMenu.Item;
+const MenuItem: ForwardRefComponent<
+  React.ComponentRef<typeof UIMenu.Item>,
+  React.ComponentProps<typeof UIMenu.Item>
+> = UIMenu.Item;
 
-const MenuItemLabel = React.forwardRef<
+const MenuItemLabel: ForwardRefComponent<
+  React.ComponentRef<typeof UIMenu.ItemLabel>,
+  IMenuItemLabelProps
+> = React.forwardRef<
   React.ComponentRef<typeof UIMenu.ItemLabel>,
   IMenuItemLabelProps
 >(function MenuItemLabel(
@@ -178,7 +255,11 @@ const MenuItemLabel = React.forwardRef<
   );
 });
 
-const MenuSeparator = UIMenu.Separator;
+const MenuSeparator: ForwardRefComponent<
+  React.ComponentRef<typeof View>,
+  React.ComponentPropsWithoutRef<typeof View> &
+    VariantProps<typeof menuSeparatorStyle>
+> = UIMenu.Separator;
 
 Menu.displayName = 'Menu';
 MenuItem.displayName = 'MenuItem';

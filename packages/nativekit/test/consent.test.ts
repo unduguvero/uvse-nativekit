@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { consentSummary, missingRequiredConsents } from "../src/consent-model";
+import { consentSummary, missingRequiredConsents } from "../src/components/identity/consent-model";
 
 const choices = [
   { id: "privacy", title: "Privacy", version: "2026-01", required: true },

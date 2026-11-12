@@ -5,6 +5,7 @@ import { tva, useStyleContext, withStyleContext } from '@gluestack-ui/utils/nati
 import { styled } from 'nativewind';
 import React from 'react';
 import { Pressable, View } from 'react-native';
+import type { ForwardRefComponent } from '../forward-ref';
 
 const SCOPE = 'SLIDER';
 const Root = withStyleContext(View, SCOPE);
@@ -15,7 +16,18 @@ export const UISlider = createSlider({
   FilledTrack: View,
   ThumbInteraction: View,
 });
-const StyledTrack = styled(UISlider.Track, {
+type SliderTrackAdapterProps = React.ComponentProps<typeof Pressable> & {
+  className?: string;
+};
+type SliderTrackAdapter = ForwardRefComponent<
+  React.ComponentRef<typeof UISlider.Track>,
+  SliderTrackAdapterProps
+>;
+const styleSliderTrack = styled as unknown as (
+  component: SliderTrackAdapter,
+  mapping: { className: 'style' }
+) => SliderTrackAdapter;
+const StyledTrack = styleSliderTrack(UISlider.Track as unknown as SliderTrackAdapter, {
   className: 'style',
 });
 const sliderStyle = tva({

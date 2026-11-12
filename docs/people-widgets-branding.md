@@ -38,8 +38,8 @@ const [palette,setPalette]=React.useState<PaletteSelection>("palette-3");
 
 | Component | Role | Notes |
 | --- | --- | --- |
-| ButtonGroup | Segmented exclusive / checkbox-style multi-selection | Controlled value(s), horizontal/vertical, semantic theme, size/density, disabled |
-| ActionButtonGroup | Related commands | Loading, disabled and independently handled callbacks |
+| ToggleGroup | Segmented exclusive / checkbox-style multi-selection | Controlled value(s), horizontal/vertical, semantic theme, size/density, disabled |
+| ActionGroup | Related commands | Loading, disabled and independently handled callbacks |
 | Avatar | Image/initials with shape/status/tone/size | Additional online/away/busy/offline indicators; never derive actual presence |
 | AvatarGroup | Overlapping stack and +N overflow | Optional person and overflow actions |
 | PersonCard | Individual member row/card | Role label informational; no permissions granted |

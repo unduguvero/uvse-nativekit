@@ -6,6 +6,7 @@ import { styled } from 'nativewind';
 import React from 'react';
 import { Text, View } from 'react-native';
 import { Svg } from 'react-native-svg';
+import type { ForwardRefComponent } from '../forward-ref';
 
 const SCOPE = 'BADGE';
 
@@ -49,7 +50,9 @@ const badgeIconStyle = tva({
 const ContextView = withStyleContext(View, SCOPE);
 
 type IBadgeProps = React.ComponentPropsWithoutRef<typeof ContextView> &
-  VariantProps<typeof badgeStyle>;
+  VariantProps<typeof badgeStyle> & {
+    variant?: 'default' | 'secondary' | 'destructive' | 'outline';
+  };
 function Badge({
   children,
   variant = 'default',
@@ -70,10 +73,11 @@ function Badge({
 type IBadgeTextProps = React.ComponentPropsWithoutRef<typeof Text> &
   VariantProps<typeof badgeTextStyle>;
 
-const BadgeText = React.forwardRef<
-  React.ComponentRef<typeof Text>,
-  IBadgeTextProps
->(function BadgeText({ children, className, ...props }, ref) {
+const BadgeText: ForwardRefComponent<React.ComponentRef<typeof Text>, IBadgeTextProps> =
+  React.forwardRef<
+    React.ComponentRef<typeof Text>,
+    IBadgeTextProps
+  >(function BadgeText({ children, className, ...props }, ref) {
   const { variant: parentVariant } = useStyleContext(SCOPE);
   return (
     <Text
