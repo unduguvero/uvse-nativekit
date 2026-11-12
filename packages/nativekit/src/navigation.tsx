@@ -6,7 +6,23 @@ import { NKText } from "./surface";
 import type { ComponentDensity } from "./variant-contract";
 import { densityScale } from "./variant-contract";
 
-export type NavigationItem = { key: string; label: string; icon?: React.ReactNode; disabled?: boolean };
+/** An icon node, or a renderer that receives the authoritative selected state.
+ * activeIcon takes precedence when selected; this avoids duplicating tabs/routes. */
+export type NavigationIcon = React.ReactNode | ((active: boolean) => React.ReactNode);
+export type NavigationItem = {
+  key: string;
+  label: string;
+  /** Normal/unselected icon, or a theme-aware state renderer. */
+  icon?: NavigationIcon;
+  /** Optional alternative icon when this tab is selected. */
+  activeIcon?: NavigationIcon;
+  disabled?: boolean;
+};
+/** Resolves the glyph without storing a second navigation state. */
+export function renderNavigationIcon(item: NavigationItem, active: boolean): React.ReactNode {
+  const chosen = active && item.activeIcon !== undefined ? item.activeIcon : item.icon;
+  return typeof chosen === "function" ? chosen(active) : chosen;
+}
 export interface NavigationProps {
   items: readonly NavigationItem[]; value: string; onChange: (value: string) => void;
 }
@@ -38,10 +54,15 @@ export function Tabs({ items, value, onChange, variant = "underline", size = "md
           opacity:item.disabled?0.5:1,
           justifyContent:"center",alignItems:"center",
         }}>
-        <NKText variant="label" style={{
-          color:selected&&variant!=="underline"?t.colors.primary
-            :selected?t.colors.foreground:t.colors.muted,
-        }}>{item.label}</NKText>
+        <View style={{ flexDirection: "row", gap: t.spacing.xs, alignItems: "center",
+          justifyContent: "center" }}>
+          {item.icon !== undefined || item.activeIcon !== undefined
+            ? <View>{renderNavigationIcon(item, selected)}</View> : null}
+          <NKText variant="label" style={{
+            color:selected&&variant!=="underline"?t.colors.primary
+              :selected?t.colors.foreground:t.colors.muted,
+          }}>{item.label}</NKText>
+        </View>
       </Pressable>;
     })}
   </ScrollView>;
@@ -60,7 +81,7 @@ export function NavigationBar({ items, value, onChange, vertical = false }: Navi
         style={{ flex: vertical ? undefined : 1, alignItems: "center", justifyContent: "center",
           minHeight: 48, borderRadius: t.radius.md, padding: t.spacing.sm, gap: 3,
           backgroundColor: selected ? t.colors.secondary : "transparent", opacity: item.disabled ? 0.45 : 1 }}>
-        {item.icon}
+        {renderNavigationIcon(item, selected)}
         <NKText variant="caption" style={{ color: selected ? t.colors.onSecondary : t.colors.muted,
           textAlign: "center" }}>{item.label}</NKText>
       </Pressable>;
