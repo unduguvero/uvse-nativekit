@@ -1,0 +1,60 @@
+name: verify-nativekit
+on:
+  push:
+    branches: [main, feat/**]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  library:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Enable package manager
+        run: corepack enable
+      - name: Install workspace dependencies
+        run: corepack pnpm install --no-frozen-lockfile
+      - name: Verify types, builds and unit tests
+        run: corepack pnpm verify
+      - name: Pack local tarballs
+        run: corepack pnpm pack:local
+      - name: Verify tarball contents
+        run: |
+          cd artifacts
+          sha256sum -c SHA256SUMS
+          for file in *.tgz; do
+            tar tzf "$file" | grep -q '^package/lib/index.js$'
+            tar tzf "$file" | grep -q '^package/lib/index.d.ts$'
+          done
+      - name: Verify isolated packed Android consumer
+        run: corepack pnpm smoke:packed:android
+      - name: Verify isolated packed iOS JS consumer
+        run: corepack pnpm smoke:packed:ios
+      - name: Verify isolated packed native-adapter Android JS consumer
+        run: corepack pnpm smoke:packed:native:android
+      - name: Verify isolated packed native-adapter iOS JS consumer
+        run: corepack pnpm smoke:packed:native:ios
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nativekit-local-tarballs
+          path: artifacts/
+          if-no-files-found: error
+  showcase:
+    runs-on: ubuntu-latest
+    needs: library
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: corepack enable
+      - run: corepack pnpm install --no-frozen-lockfile
+      - run: corepack pnpm build
+      - name: Validate Native Integrations Android JS export
+        run: corepack pnpm --filter @uvse/nativekit-native-integrations exec expo export --platform android --output-dir ../../artifacts/native-integrations-android
+      - name: Validate Android Expo bundle
+        run: corepack pnpm --filter @uvse/nativekit-showcase exec expo export --platform android --output-dir ../../artifacts/showcase-android
