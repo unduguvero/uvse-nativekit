@@ -45,7 +45,7 @@ export function Tabs({ items, value, onChange, variant = "underline", size = "md
         accessibilityRole="tab" accessibilityState={{selected,disabled:item.disabled}}
         onPress={()=>onChange(item.key)}
         style={{
-          minHeight:44,paddingVertical:py,paddingHorizontal:px,
+          minHeight:44,paddingVertical:py,
           borderBottomWidth:variant==="underline"?(selected?3:1):0,
           borderColor:selected?t.colors.primary:t.colors.border,
           borderRadius:variant==="pill"||variant==="capsule"?t.radius.full:variant==="segmented"?t.radius.sm:0,
