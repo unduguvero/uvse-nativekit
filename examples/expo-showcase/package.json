@@ -1,0 +1,38 @@
+{
+  "name": "@uvse/nativekit-showcase",
+  "version": "0.1.0",
+  "private": true,
+  "main": "expo/AppEntry",
+  "scripts": {
+    "start": "expo start",
+    "android": "expo run:android",
+    "ios": "expo run:ios",
+    "web": "expo start --web"
+  },
+  "dependencies": {
+    "@uvse/nativekit": "workspace:*",
+    "@uvse/nativekit-brand-uvse": "workspace:*",
+    "@uvse/nativekit-charts": "workspace:*",
+    "@uvse/nativekit-files": "workspace:*",
+    "@uvse/nativekit-icons": "workspace:*",
+    "@uvse/nativekit-patterns": "workspace:*",
+    "@uvse/nativekit-tree": "workspace:*",
+    "@uvse/nativekit-workflows": "workspace:*",
+    "expo": "~57.0.23",
+    "expo-system-ui": "57.0.4",
+    "lucide-react-native": "1.70.0",
+    "nativewind": "4.2.7",
+    "react": "19.2.3",
+    "react-native": "0.86.3",
+    "react-native-css-interop": "0.2.7",
+    "react-native-reanimated": "~4.5.0",
+    "react-native-safe-area-context": "~5.7.0",
+    "react-native-svg": "^15.15.0",
+    "react-native-worklets": "~0.10.0"
+  },
+  "devDependencies": {
+    "@react-native/metro-config": "0.86.3",
+    "babel-preset-expo": "~57.0.0",
+    "tailwindcss": "^3.4.17"
+  }
+}

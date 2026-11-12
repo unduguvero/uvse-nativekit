@@ -1,0 +1,32 @@
+{
+  "name": "uvse-nativekit-workspace",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@12.9.1",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "build": "pnpm --filter @uvse/nativekit build && pnpm --filter @uvse/nativekit-workflows build && pnpm --filter @uvse/nativekit-charts build && pnpm --filter @uvse/nativekit-icons build && pnpm --filter @uvse/nativekit-files build && pnpm --filter @uvse/nativekit-tree build && pnpm --filter @uvse/nativekit-motion build && pnpm --filter @uvse/nativekit-a11y build && pnpm --filter @uvse/nativekit-patterns build && pnpm --filter @uvse/nativekit-brand-uvse build",
+    "typecheck": "pnpm -r --filter './packages/*' typecheck",
+    "test": "pnpm -r --filter './packages/*' test",
+    "verify": "pnpm build && pnpm typecheck && pnpm test && node scripts/verify-exports.mjs",
+    "pack:local": "pnpm build && node scripts/pack-local.mjs",
+    "showcase": "pnpm --filter @uvse/nativekit-showcase start",
+    "smoke:packed:android": "node scripts/verify-packed-consumer.mjs --android",
+    "smoke:packed:ios": "node scripts/verify-packed-consumer.mjs --ios",
+    "native-showcase": "pnpm --filter @uvse/nativekit-native-integrations start",
+    "smoke:packed:native:android": "node scripts/verify-packed-consumer.mjs --native --android",
+    "smoke:packed:native:ios": "node scripts/verify-packed-consumer.mjs --native --ios"
+  },
+  "devDependencies": {
+    "@react-native/metro-config": "0.86.3",
+    "@types/react": "^19.2.2",
+    "@types/react-test-renderer": "^19.1.0",
+    "react": "19.2.3",
+    "react-native": "0.86.3",
+    "react-native-svg": "^15.15.0",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3"
+  }
+}

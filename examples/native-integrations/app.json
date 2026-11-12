@@ -1,0 +1,22 @@
+{
+  "expo": {
+    "name": "NativeKit Integrations",
+    "slug": "nativekit-native-integrations",
+    "version": "0.1.0",
+    "orientation": "default",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.uvse.nativekit.integrations"
+    },
+    "android": {
+      "package": "com.uvse.nativekit.integrations",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-foreground.png",
+        "monochromeImage": "./assets/adaptive-monochrome.png",
+        "backgroundColor": "#0C2541"
+      }
+    },
+    "icon": "./assets/icon.png"
+  }
+}

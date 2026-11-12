@@ -1,0 +1,32 @@
+{
+  "name": "@uvse/nativekit-native-integrations",
+  "version": "0.1.0",
+  "private": true,
+  "main": "expo/AppEntry",
+  "scripts": {
+    "start": "expo start --dev-client",
+    "android": "expo run:android",
+    "ios": "expo run:ios",
+    "export": "expo export --platform all"
+  },
+  "dependencies": {
+    "@uvse/nativekit": "workspace:*",
+    "@uvse/nativekit-a11y": "workspace:*",
+    "@uvse/nativekit-icons": "workspace:*",
+    "@uvse/nativekit-motion": "workspace:*",
+    "@uvse/nativekit-tree": "workspace:*",
+    "@react-native-vector-icons/ionicons": "^14.0.0",
+    "expo": "~57.0.23",
+    "expo-system-ui": "57.0.4",
+    "lottie-react-native": "^7.5.0",
+    "lucide-react-native": "1.70.0",
+    "react": "19.2.3",
+    "react-native": "0.86.3",
+    "react-native-a11y": "^0.9.1",
+    "react-native-svg": "^15.15.0"
+  },
+  "devDependencies": {
+    "@react-native/metro-config": "0.86.3",
+    "babel-preset-expo": "~57.0.0"
+  }
+}
