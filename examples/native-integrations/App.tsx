@@ -1,6 +1,9 @@
+import "./global.css";
 import React, { useState } from "react";
-import { ScrollView, View, useColorScheme } from "react-native";
-import { Button, NativeKitProvider, NKText, useNativeKitTheme } from "@uvse/nativekit";
+import { ScrollView, useColorScheme } from "react-native";
+import { Button, NativeKitUIProvider, NKText, useNativeKitTheme } from "@uvse/nativekit";
+import { Box } from "@uvse/nativekit/ui/box";
+import { SafeAreaProvider } from "react-native-safe-area-context";
 import { MotionStatus, type MotionPhase } from "@uvse/nativekit-motion";
 import {
   AccessibleAction, AccessibleFocusFrame, AccessibleFocusTrap,
@@ -23,18 +26,18 @@ function Content() {
         This example requires an Android/iOS development build. Expo Go cannot run it,
         because the accessibility integration uses native code.
       </NKText>
-      <View style={{ flexDirection: "row", gap: 12, alignItems: "center" }}>
+      <Box style={{ flexDirection: "row", gap: 12, alignItems: "center" }}>
         <Ionicon name="accessibility-outline" size={32} />
         <NKText variant="label">Modular Ionicons</NKText>
-      </View>
+      </Box>
       <NKText variant="heading">Lottie with a static reduced-motion fallback</NKText>
       <MotionStatus phase={phase} sources={nativeSources}
         detail="Animations do not determine whether a backend operation succeeded." />
-      <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
+      <Box style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
         <Button onPress={() => setPhase("loading")}>Loading</Button>
         <Button variant="secondary" onPress={() => setPhase("success")}>Success</Button>
         <Button variant="outline" onPress={() => setPhase("error")}>Error</Button>
-      </View>
+      </Box>
       <NKText variant="heading">Native focus handling</NKText>
       <AccessibleAction label="Open keyboard and screen-reader focus trap"
         onPress={() => setTrap(true)}>
@@ -42,7 +45,7 @@ function Content() {
       </AccessibleAction>
       <NKText tone="muted">{describeProgress(3, 5, "Setup")}</NKText>
     </ScrollView>
-    {trap ? <View style={{ position: "absolute", top: 0, left: 0, right: 0,
+    {trap ? <Box style={{ position: "absolute", top: 0, left: 0, right: 0,
       bottom: 0, backgroundColor: t.colors.overlay, justifyContent: "center",
       padding: t.spacing.lg }}>
       <AccessibleFocusTrap forceLock style={{ borderRadius: t.radius.lg,
@@ -51,10 +54,12 @@ function Content() {
         <NKText>Focus should be contained inside this region.</NKText>
         <Button onPress={() => setTrap(false)}>Close dialog</Button>
       </AccessibleFocusTrap>
-    </View> : null}
+    </Box> : null}
   </AccessibleFocusFrame>;
 }
 export default function App() {
   const mode = useColorScheme() === "dark" ? "dark" : "light";
-  return <NativeKitProvider mode={mode}><Content /></NativeKitProvider>;
+  return <SafeAreaProvider>
+    <NativeKitUIProvider mode={mode}><Content /></NativeKitUIProvider>
+  </SafeAreaProvider>;
 }
