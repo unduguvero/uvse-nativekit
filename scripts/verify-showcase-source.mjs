@@ -13,21 +13,33 @@ const metro = file("examples/expo-showcase/metro.config.js");
 for (const dependency of ["nativewind", "react-native-css", "@gluestack-ui/core", "@gluestack-ui/utils"]) {
   assert.ok(pkg.dependencies[dependency], "Missing Gluestack/NativeWind dependency " + dependency);
 }
-assert.match(pkg.dependencies.nativewind, /^\^5\./);
+assert.equal(pkg.dependencies.nativewind, "5.0.0-rc.0");
+assert.equal(pkg.dependencies["react-native-css"], "3.1.0-rc.0");
 assert.match(pkg.devDependencies.tailwindcss, /^\^4\./);
 assert.match(css, /@import "nativewind\/theme"/);
-assert.match(css, /--primary:\s*36 100 154/);
-assert.match(css, /--background:\s*246 248 252/);
+assert.match(css, /@uvse\/nativekit\/styles.css/);
+const libraryCss = file("packages/nativekit/styles.css");
+assert.match(libraryCss, /--primary:\s*36 100 154/);
+assert.match(libraryCss, /--background:\s*246 248 252/);
+assert.match(libraryCss, /@source "\.\/lib/);
 assert.match(metro, /withNativewind/);
 assert.match(file("examples/expo-showcase/App.tsx"), /import "\.\/global.css"/);
 assert.match(shell, /const tablet = width >= 820/);
-assert.match(shell, /GluestackUIProvider/);
+assert.match(shell, /NativeKitUIProvider/);
+assert.match(file("packages/nativekit/src/ui-provider.tsx"), /vars\(/);
 assert.match(shell, /ReferencePageIntro/);
 assert.match(shell, /COMMUNITY OPERATIONS|COMMUNITY/);
 for (const name of ["overview", "communities", "people", "wallets", "inbox", "showcase", "settings"]) {
   assert.ok(shell.includes(`id: "${name}"`), "Missing screen " + name);
 }
 assert.match(pieces, /GluestackButton/);
+assert.match(pieces, /@uvse\/nativekit\/ui\/button/);
+assert.match(file("packages/nativekit/src/controls.tsx"), /from "\.\/ui\/button"/);
+assert.match(file("packages/nativekit/src/surface.tsx"), /from "\.\/ui\/card"/);
+assert.match(file("packages/nativekit/src/inputs.tsx"), /from "\.\/ui\/input"/);
+const corePkg = JSON.parse(file("packages/nativekit/package.json"));
+assert.ok(corePkg.exports["./ui/*"]);
+assert.ok(corePkg.exports["./styles.css"]);
 assert.match(pieces, /GluestackCard/);
 assert.match(pieces, /contourPaths|const contours/);
 assert.match(pieces, /#17416A/);
