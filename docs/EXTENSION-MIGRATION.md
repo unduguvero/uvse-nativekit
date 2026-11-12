@@ -36,3 +36,7 @@ NativeWind RC1 is not production stable and targets Expo 57 in its release audit
 5. Resolve GitHub Actions startup failures and require jobs to pass.
 
 All wallet/approval screens are previews. The API owns authorization, audit and money movement.
+
+## Selected vs unselected navigation glyphs
+
+`@uvse/nativekit-icons` now includes `StateIcon`, `StateIconButton`, a pure icon-state resolver, and `Ionicon` with separate `name` and `activeName`. `@uvse/nativekit` Tabs and NavigationBar accept `activeIcon`; the same selected route state drives the glyph and the accessible selected state. The Expo showcase now uses distinct icons on its tablet sidebar and mobile tab bar, plus an interactive save/unsave example in the component gallery. No extra NativeWind compiler or global glyph registry is required.

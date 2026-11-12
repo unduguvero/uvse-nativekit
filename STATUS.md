@@ -68,3 +68,14 @@ No assertion of a working APK/IPA, real-device screenshots or passing CI is made
 - [x] NativeWind updated to the released 5.0.0-rc.1 / react-native-css 3.1.0-rc.1 exact pair.
 
 **Not verified:** package installs, a fresh pnpm lockfile, all TypeScript builds/tests, tarball styling in an isolated consumer, Expo SDK 58 native compatibility, Android/iOS builds or device acceptance. Keep PR draft.
+
+## State-aware icon navigation (2026-11-12)
+
+- [x] `StateIcon` selects different Lucide glyphs, colors, strokes and optional fill for active vs inactive states.
+- [x] `StateIconButton` is a controlled accessible Gluestack-backed 44-point toggle with state-dependent glyph and labels.
+- [x] `Ionicon` supports outline/filled name pairs.
+- [x] `Tabs` and `NavigationBar` accept `activeIcon` or an icon callback and derive active state from the selected tab.
+- [x] Showcase phone bottom tabs and tablet sidebar use different glyphs per route; component gallery includes an interactive save toggle.
+- [x] Pure resolver and source-contract tests added.
+
+**Not yet run:** TypeScript/native builds, Expo rendering and accessibility tests. The draft PR remains unmerged.
