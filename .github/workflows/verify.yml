@@ -1,0 +1,102 @@
+name: verify-uvse-nativekit
+
+on:
+  push:
+    branches: [main, 'feat/**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nativekit-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  libraries:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Install Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Enable the pinned pnpm
+        run: corepack enable
+      - name: Install locked workspace dependencies
+        run: corepack pnpm install --frozen-lockfile
+      - name: Check for high-severity production dependency advisories
+        run: corepack pnpm audit --prod --audit-level high
+      - name: Reject deprecated React APIs in source
+        run: corepack pnpm verify:deprecations
+      - name: Generate UVSE launcher assets
+        run: corepack pnpm icons:generate
+      - name: Verify showcase source contracts
+        run: corepack pnpm verify:showcase-source
+      - name: Verify library types, builds and unit tests
+        run: corepack pnpm verify
+      - name: Typecheck both Expo consumers
+        run: |
+          corepack pnpm --filter @uvse/nativekit-showcase typecheck
+          corepack pnpm --filter @uvse/nativekit-native-integrations typecheck
+      - name: Verify Expo dependency matrix
+        run: |
+          corepack pnpm --filter @uvse/nativekit-showcase exec expo install --check
+          corepack pnpm --filter @uvse/nativekit-native-integrations exec expo install --check
+      - name: Build local distribution archives
+        run: corepack pnpm pack:local
+      - name: Verify package archives, checksums and Gluestack license
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd artifacts
+          sha256sum -c SHA256SUMS
+          shopt -s nullglob
+          archives=( *.tgz )
+          if (( ${#archives[@]} == 0 )); then
+            echo "No packed archives found"
+            exit 1
+          fi
+          for archive in "${archives[@]}"; do
+            tar tzf "$archive" | grep -q '^package/lib/index.js$'
+            tar tzf "$archive" | grep -q '^package/lib/index.d.ts$'
+          done
+          core_version=$(node -p "require('../packages/nativekit/package.json').version")
+          core_archive="uvse-nativekit-${core_version}.tgz"
+          test -f "$core_archive"
+          tar tzf "$core_archive" | grep -q '^package/styles.css$'
+          tar tzf "$core_archive" | grep -q '^package/LICENSE.gluestack$'
+          tar tzf "$core_archive" | grep -q '^package/lib/ui/button/index.js$'
+      - name: Verify packed Expo consumers
+        run: |
+          corepack pnpm smoke:packed:android
+          corepack pnpm smoke:packed:ios
+          corepack pnpm smoke:packed:native:android
+          corepack pnpm smoke:packed:native:ios
+      - name: Upload package artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: uvse-nativekit-packages
+          path: artifacts/*.tgz
+          if-no-files-found: error
+
+  bundles:
+    runs-on: ubuntu-latest
+    needs: libraries
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: corepack enable
+      - run: corepack pnpm install --frozen-lockfile
+      - run: corepack pnpm icons:generate
+      - run: corepack pnpm build
+      - name: Export Android and iOS showcase JavaScript bundles
+        run: |
+          corepack pnpm --filter @uvse/nativekit-showcase exec expo export --platform android --output-dir ../../artifacts/showcase-android
+          corepack pnpm --filter @uvse/nativekit-showcase exec expo export --platform ios --output-dir ../../artifacts/showcase-ios
+      - name: Export native integration example Android JavaScript bundle
+        run: corepack pnpm --filter @uvse/nativekit-native-integrations exec expo export --platform android --output-dir ../../artifacts/native-integrations-android

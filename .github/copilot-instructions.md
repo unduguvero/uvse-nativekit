@@ -1,0 +1,1 @@
+Follow AGENTS.md, STATUS.md, docs/architecture.md, docs/component-catalog.md, docs/verification.md and the applicable .agents/skills/*/SKILL.md. Never claim unverified production readiness. Keep NativeKit generic and build/test immutable .tgz consumers.

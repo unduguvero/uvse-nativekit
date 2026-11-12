@@ -1,0 +1,36 @@
+{
+  "name": "@uvse/nativekit-patterns",
+  "version": "0.2.0-alpha.1",
+  "description": "Token-driven original SVG patterns for native surfaces, sheets, gradients and backgrounds",
+  "license": "UNLICENSED",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./lib/index.js",
+  "types": "./lib/index.d.ts",
+  "react-native": "./lib/index.js",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "react-native": "./lib/index.js",
+      "default": "./lib/index.js"
+    }
+  },
+  "files": [
+    "lib",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "tsx --test test/*.test.ts"
+  },
+  "peerDependencies": {
+    "@uvse/nativekit": ">=0.2.0-alpha.1 <1.0.0",
+    "react": ">=19.0.0",
+    "react-native": ">=0.80.0",
+    "react-native-svg": ">=15.0.0"
+  },
+  "devDependencies": {
+    "@uvse/nativekit": "workspace:*"
+  }
+}

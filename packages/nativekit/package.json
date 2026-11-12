@@ -1,0 +1,102 @@
+{
+  "name": "@uvse/nativekit",
+  "version": "0.2.0-alpha.1",
+  "description": "Source-first Gluestack v5 and NativeWind v5 enterprise React Native UI kit",
+  "license": "UNLICENSED",
+  "sideEffects": [
+    "./styles.css"
+  ],
+  "type": "module",
+  "main": "./lib/index.js",
+  "types": "./lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "default": "./lib/index.js",
+      "react-native": "./lib/index.js"
+    },
+    "./theme": {
+      "types": "./lib/theme.d.ts",
+      "default": "./lib/theme.js"
+    },
+    "./ui": {
+      "types": "./lib/ui/index.d.ts",
+      "react-native": "./lib/ui/index.js",
+      "default": "./lib/ui/index.js"
+    },
+    "./ui/*": {
+      "types": "./lib/ui/*/index.d.ts",
+      "react-native": "./lib/ui/*/index.js",
+      "default": "./lib/ui/*/index.js"
+    },
+    "./components": {
+      "types": "./lib/components/index.d.ts",
+      "react-native": "./lib/components/index.js",
+      "default": "./lib/components/index.js"
+    },
+    "./components/*": {
+      "types": "./lib/components/*/index.d.ts",
+      "react-native": "./lib/components/*/index.js",
+      "default": "./lib/components/*/index.js"
+    },
+    "./providers": {
+      "types": "./lib/providers/index.d.ts",
+      "react-native": "./lib/providers/index.js",
+      "default": "./lib/providers/index.js"
+    },
+    "./utils": {
+      "types": "./lib/utils/index.d.ts",
+      "react-native": "./lib/utils/index.js",
+      "default": "./lib/utils/index.js"
+    },
+    "./styles.css": "./styles.css",
+    "./ui-provider": {
+      "types": "./lib/ui-provider.d.ts",
+      "react-native": "./lib/ui-provider.js",
+      "default": "./lib/ui-provider.js"
+    }
+  },
+  "files": [
+    "lib",
+    "README.md",
+    "styles.css",
+    "LICENSE.gluestack"
+  ],
+  "scripts": {
+    "prebuild": "node scripts/clean-lib.mjs",
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "tsx --test test/*.test.ts",
+    "typecheck:timed": "tsc -p tsconfig.json --noEmit --extendedDiagnostics",
+    "build:timed": "tsc -p tsconfig.build.json --extendedDiagnostics"
+  },
+  "peerDependencies": {
+    "nativewind": "5.0.0-rc.1",
+    "react": ">=19.0.0",
+    "react-native": ">=0.86.0",
+    "react-native-css": "3.1.0-rc.1",
+    "react-native-reanimated": ">=4.0.0",
+    "react-native-svg": ">=15.0.0"
+  },
+  "devDependencies": {
+    "@expo/html-elements": "^0.12.5",
+    "@gluestack-ui/core": "^5.0.15",
+    "@gluestack-ui/utils": "^5.0.6",
+    "@legendapp/motion": "^2.4.0",
+    "@types/react": "^19.3.0",
+    "nativewind": "5.0.0-rc.1",
+    "react": "19.3.0",
+    "react-native": "0.88.1",
+    "react-native-css": "3.1.0-rc.1",
+    "react-native-reanimated": "4.7.1",
+    "react-native-svg": "15.16.0"
+  },
+  "react-native": "./lib/index.js",
+  "dependencies": {
+    "@expo/html-elements": "^0.12.5",
+    "@gluestack-ui/core": "^5.0.15",
+    "@gluestack-ui/utils": "^5.0.6",
+    "@legendapp/motion": "^2.4.0",
+    "tailwind-merge": "1.14.0"
+  }
+}
