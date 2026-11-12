@@ -45,7 +45,9 @@
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "tsx --test test/*.test.ts"
+    "test": "tsx --test test/*.test.ts",
+    "typecheck:timed": "tsc -p tsconfig.json --noEmit --extendedDiagnostics",
+    "build:timed": "tsc -p tsconfig.build.json --extendedDiagnostics"
   },
   "peerDependencies": {
     "react": ">=19.0.0",

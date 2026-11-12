@@ -56,3 +56,10 @@ Use the public `@uvse/nativekit/ui/*` Gluestack exports for visual components. K
 - Before creating a new type helper, wrapper, icon adapter, or component, search the existing source and replace old deprecated aliases rather than copying them. Keep component props and refs strongly typed; never hide new errors with `any`, `@ts-ignore`, `@ts-nocheck`, or blanket `@ts-expect-error` comments.
 - Run `pnpm verify:deprecations` and `pnpm typecheck` before committing. The guard runs regression tests to verify both forbidden and allowed syntax. `pnpm verify` runs the automated deprecation guard before building. This guard blocks known deprecated React aliases; it is not a substitute for reviewing other `@deprecated` diagnostics.
 - When a dependency deprecates an API, document the migration and add a new rejection pattern and regression test for that API. Avoid pinning older versions merely to silence deprecation warnings.
+
+## TypeScript check/build performance
+
+- Core NativeKit typecheck and declaration build use separate incremental TypeScript caches (`tsconfig.typecheck.tsbuildinfo` and `tsconfig.build.tsbuildinfo`), which are gitignored. Preserve these across local runs; do not commit them.
+- During local iteration prefer `pnpm --filter @uvse/nativekit typecheck`. Run `pnpm --filter @uvse/nativekit build` when exports/types are ready; declaration generation can reveal additional TS2742 errors.
+- Use `pnpm --filter @uvse/nativekit typecheck:timed` and `pnpm --filter @uvse/nativekit build:timed` for `--extendedDiagnostics` when performance regressions are reported. Record wall-clock, memory and TypeScript check/emit time before introducing workarounds.
+- Never disable `strict`, `declaration`, or required validation solely to improve benchmark numbers. A cold run still must process the project once, and cache gains depend on which files changed.
