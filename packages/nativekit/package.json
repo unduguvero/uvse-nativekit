@@ -1,9 +1,11 @@
 {
   "name": "@uvse/nativekit",
-  "version": "0.1.0",
-  "description": "Gluestack v5 + NativeWind 5 reusable enterprise React Native primitives, workflows and semantics",
+  "version": "0.2.0-alpha.1",
+  "description": "Source-first Gluestack v5 and NativeWind v5 enterprise React Native UI kit",
   "license": "UNLICENSED",
-  "sideEffects": false,
+  "sideEffects": [
+    "./styles.css"
+  ],
   "type": "module",
   "main": "./lib/index.js",
   "types": "./lib/index.d.ts",
@@ -27,7 +29,12 @@
       "react-native": "./lib/ui/*/index.js",
       "default": "./lib/ui/*/index.js"
     },
-    "./styles.css": "./styles.css"
+    "./styles.css": "./styles.css",
+    "./ui-provider": {
+      "types": "./lib/ui-provider.d.ts",
+      "react-native": "./lib/ui-provider.js",
+      "default": "./lib/ui-provider.js"
+    }
   },
   "files": [
     "lib",
