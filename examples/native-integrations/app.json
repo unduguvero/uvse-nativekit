@@ -1,22 +1,23 @@
 {
   "expo": {
-    "name": "NativeKit Integrations",
-    "slug": "nativekit-native-integrations",
+    "name": "UVSE Native Integrations",
+    "slug": "uvse-native-integrations",
     "version": "0.1.0",
     "orientation": "default",
     "userInterfaceStyle": "automatic",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.uvse.nativekit.integrations"
+      "bundleIdentifier": "com.unduguvero.nativekit.integrations"
     },
     "android": {
-      "package": "com.uvse.nativekit.integrations",
+      "package": "com.unduguvero.nativekit.integrations",
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-foreground.png",
         "monochromeImage": "./assets/adaptive-monochrome.png",
-        "backgroundColor": "#0C2541"
+        "backgroundColor": "#176B56"
       }
     },
-    "icon": "./assets/icon.png"
+    "icon": "./assets/icon.png",
+    "backgroundColor": "#F6F8F6"
   }
 }

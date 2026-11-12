@@ -7,7 +7,11 @@
     "start": "expo start --dev-client",
     "android": "expo run:android",
     "ios": "expo run:ios",
-    "export": "expo export --platform all"
+    "export": "expo export --platform all",
+    "prestart": "node ../../scripts/generate-uvse-icons.mjs",
+    "preandroid": "node ../../scripts/generate-uvse-icons.mjs",
+    "preios": "node ../../scripts/generate-uvse-icons.mjs",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@uvse/nativekit": "workspace:*",

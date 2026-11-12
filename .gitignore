@@ -12,3 +12,8 @@ coverage/
 examples/*/android/
 examples/*/ios/
 examples/*/expo-env.d.ts
+
+# Deterministic, locally generated brand assets
+examples/*/assets/icon.png
+examples/*/assets/adaptive-foreground.png
+examples/*/assets/adaptive-monochrome.png
