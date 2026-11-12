@@ -29,6 +29,8 @@ jobs:
         run: corepack pnpm install --frozen-lockfile
       - name: Check for high-severity production dependency advisories
         run: corepack pnpm audit --prod --audit-level high
+      - name: Reject deprecated React APIs in source
+        run: node scripts/verify-deprecated-apis.mjs
       - name: Generate UVSE launcher assets
         run: corepack pnpm icons:generate
       - name: Verify showcase source contracts

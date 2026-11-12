@@ -48,3 +48,11 @@ The core package now owns 38 Gluestack source families plus its stylesheet, them
 ## Extension component styling
 
 Use the public `@uvse/nativekit/ui/*` Gluestack exports for visual components. Keep SVG, Lucide/Ionicons, Lottie and native accessibility integrations for their specialized rendering. Do not create nine separate Tailwind configurations. Every new literal `className` in extension packages must be safelisted in `packages/nativekit/styles.css` and checked by `pnpm verify:extension-style`. Both Expo examples pin NativeWind 5.0.0-rc.1 with react-native-css 3.1.0-rc.1. This RC1 pairing is only upstream-tested for Expo 57; Expo SDK 58 remains a separate acceptance gate.
+
+## Deprecated API policy (mandatory)
+
+- Do not introduce APIs or types marked `@deprecated` in the supported React, React Native, Expo, TypeScript, Gluestack, NativeWind, or installed dependency versions. Check editor diagnostics and dependency changelogs before editing component code.
+- Use `React.ComponentRef<typeof Component>` rather than the deprecated `React.ElementRef<typeof Component>`. For React 19, prefer public component props, and do not import unstable React Native private type paths.
+- Before creating a new type helper, wrapper, icon adapter, or component, search the existing source and replace old deprecated aliases rather than copying them. Keep component props and refs strongly typed; never hide new errors with `any`, `@ts-ignore`, `@ts-nocheck`, or blanket `@ts-expect-error` comments.
+- Run `pnpm verify:deprecations` and `pnpm typecheck` before committing. `pnpm verify` runs the automated deprecation guard before building. This guard blocks known deprecated React aliases; it is not a substitute for reviewing other `@deprecated` diagnostics.
+- When a dependency deprecates an API, document the migration and add a new rejection pattern and regression test for that API. Avoid pinning older versions merely to silence deprecation warnings.
