@@ -26,13 +26,7 @@ const StyledUIIcon = styled(UIIcon, {
   className: "style",
 });
 
-const IconWrapper = React.forwardRef<
-  React.ComponentRef<typeof UIIcon>,
-  React.ComponentPropsWithoutRef<typeof UIIcon>
->(function IconWrapper({ ...props }, ref) {
-  return <StyledUIIcon {...props} ref={ref} />;
-});
-
+// StyledUIIcon is already ref-aware; avoid an incompatible second ref wrapper.
 const SCOPE = 'CHECKBOX';
 
 
@@ -43,7 +37,7 @@ const UICheckbox = createCheckbox({
       ? withStyleContext(View, SCOPE)
       : withStyleContext(Pressable, SCOPE),
   Group: View,
-  Icon: IconWrapper,
+  Icon: StyledUIIcon,
   Label: LabelWrapper,
   Indicator: IndicatorWrapper,
 });
@@ -122,7 +116,11 @@ const CheckboxLabel = React.forwardRef<
 type ICheckboxIconProps = React.ComponentPropsWithoutRef<
   typeof UICheckbox.Icon
 > &
-  VariantProps<typeof checkboxIconStyle>;
+  VariantProps<typeof checkboxIconStyle> & {
+    size?: number;
+    width?: number;
+    height?: number;
+  };
 
 const CheckboxIcon = React.forwardRef<
   React.ComponentRef<typeof UICheckbox.Icon>,

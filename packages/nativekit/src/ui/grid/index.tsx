@@ -17,11 +17,11 @@ const GridContext = createContext<any>({});
 function parseGapFromClassName(className: string = ''): number {
   if (/\bgap-x-px\b/.test(className)) return 1;
   const gapXMatch = className.match(/\bgap-x-(\d+(?:\.\d+)?)\b/);
-  if (gapXMatch) return parseFloat(gapXMatch[1]) * 4;
+  if (gapXMatch) return parseFloat(gapXMatch[1]!) * 4;
 
   if (/\bgap-px\b/.test(className)) return 1;
   const gapMatch = className.match(/\bgap-(\d+(?:\.\d+)?)\b/);
-  if (gapMatch) return parseFloat(gapMatch[1]) * 4;
+  if (gapMatch) return parseFloat(gapMatch[1]!) * 4;
 
   return 0;
 }
@@ -38,7 +38,7 @@ function generateResponsiveNumColumns({ gridClass }: { gridClass: string }) {
     const match = classname.match(regex);
     if (match) {
       const prefix = match[1] || 'default';
-      const value = parseInt(match[2], 10);
+      const value = parseInt(match[2]!, 10);
       result[prefix] = value;
     }
   });

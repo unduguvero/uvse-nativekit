@@ -134,10 +134,7 @@ const ModalContent = React.forwardRef<
   return (
     <UIModal.Content
       ref={ref}
-      entering={ZoomIn.duration(200).withInitialValues({
-        transform: [{ scale: 0.9 }],
-        opacity: 0,
-      })}
+      entering={ZoomIn.duration(200)}
       exiting={FadeOut.duration(200)}
       {...props}
       className={modalContentStyle({

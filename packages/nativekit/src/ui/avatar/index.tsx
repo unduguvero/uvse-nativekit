@@ -136,7 +136,7 @@ const AvatarImage = React.forwardRef<
       className={avatarImageStyle({
         class: className,
       })}
-      // @ts-expect-error - resizeMode is React Native specific
+      // resizeMode is supported in RN image props.
       resizeMode="cover"
     />
   );

@@ -34,7 +34,7 @@ const Image = React.forwardRef<
       className={imageStyle({ size, class: className })}
       {...props}
       ref={ref}
-      // @ts-expect-error : web only
+      // The web-only branch is supported by current image props.
       style={
         Platform.OS === 'web'
           ? { height: 'revert-layer', width: 'revert-layer' }

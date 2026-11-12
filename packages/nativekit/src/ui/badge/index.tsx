@@ -96,18 +96,7 @@ type IBadgeIconProps = React.ComponentPropsWithoutRef<typeof PrimitiveIcon> &
     size?: number;
 };
   
-const StyledUIIcon = styled(UIIcon, {
-  className: {
-    target: 'style',
-    nativeStyleToProp: {
-      height: true,
-      width: true,
-      fill: true,
-      color: 'classNameColor',
-      stroke: true,
-    },
-  },
-});
+const StyledUIIcon = styled(UIIcon, { className: 'style' });
 
 
 const BadgeIcon = React.forwardRef<
