@@ -1,6 +1,6 @@
 # UVSE NativeKit
 
-An independent TypeScript design system for **Undugu Vero** Android, iOS and responsive tablet applications. Built on React Native and Expo. A production-style showcase demonstrates the components in a realistic community workspace, with **explicitly mock data and local-only interactions**.
+A Gluestack UI v5 source-first TypeScript design system for **Undugu Vero** Android, iOS and responsive tablet applications. Built on React Native and Expo. A production-style showcase demonstrates the components in a realistic community workspace, with **explicitly mock data and local-only interactions**.
 
 > **Release status: pre-release migration branch.** The source has been ported, but CI, strict RN 0.88 type checks, packed-consumer tests, the refreshed pnpm lockfile, native builds, visual accessibility review and device acceptance are not yet verified. Do not tag or publish as production-ready until the gates in [STATUS.md](STATUS.md) are green.
 
@@ -8,7 +8,7 @@ An independent TypeScript design system for **Undugu Vero** Android, iOS and res
 
 | Package | Purpose |
 |---|---|
-| `@uvse/nativekit` | Core theme, responsive layouts, forms, states, data, navigation and feedback |
+| `@uvse/nativekit` | 38 Gluestack v5 UI families, NativeWind v5 and Tailwind v4 theme, responsive layout, forms, data, navigation and feedback |
 | `@uvse/nativekit-workflows` | Generic wizard and workflow utilities |
 | `@uvse/nativekit-charts` | SVG metrics and accessible chart primitives |
 | `@uvse/nativekit-icons` | Optional icon adapters |
@@ -19,6 +19,19 @@ An independent TypeScript design system for **Undugu Vero** Android, iOS and res
 | `@uvse/nativekit-patterns` | Token-driven vector patterns |
 | `@uvse/nativekit-brand-uvse` | Original optional UVSE vector identity |
 
+The core package is now versioned **0.2.0-alpha.1**. There are no
+production application consumers yet, so we can make clean breaking changes.
+
+NativeWind 5.0.0-rc.0 and react-native-css 3.1.0-rc.0 are **exact, paired
+prerelease dependencies**; the production readiness of this combination with
+Expo SDK 58 is **not yet verified**.
+
+See [Gluestack and NativeWind integration](docs/GLUESTACK-NATIVEWIND-V5.md)
+for package subpath imports, CSS entrypoints, the unified
+`NativeKitUIProvider`, third-party license requirements, and acceptance
+commands. The Expo showcase now imports its composable controls directly
+from the reusable library, not a separate local copy.
+
 The **generic packages must not embed** financial policies, organization access rules, credentials, API endpoints, Mpesa logic, approval decisions, or real notifications. UVSE apps and `uvse-api` own those responsibilities.
 
 ## Technology baseline (2026-11-12)
@@ -26,7 +39,7 @@ The **generic packages must not embed** financial policies, organization access 
 - Node.js 24, Corepack, pnpm 12.9.1 and TypeScript.
 - Expo SDK 58, React Native 0.88.1, React 19.3.0.
 - Expo-managed: SVG 15.16.0, Safe Area ~5.11.1, Reanimated 4.7.1, Worklets ~0.13, System UI ~58.0.7.
-- NativeWind is **optional** at the library integration boundary; the showcase uses deterministic React Native styling and no Tailwind runtime.
+- NativeWind v5 RC0 and Tailwind CSS v4 are required by the Gluestack-powered core component layer; host Expo apps import the distributed `styles.css` once.
 - Six hundred or more components are **not** claimed. Review `docs/component-catalog.md` and `STATUS.md` for the source inventory and verification gaps.
 
 ## Quick start
@@ -72,36 +85,14 @@ The default Expo showcase is safe for Expo Go where supported. `examples/native-
 
 Read [UVSE implementation and validation](docs/UVSE-IMPLEMENTATION.md), [status](STATUS.md), [architecture](docs/architecture.md), [distribution](docs/distribution.md), and [agent contract](AGENTS.md). Use `pnpm pack:local` and SHA256 checksums for offline consumer integration until a private registry is configured.
 
-## Gluestack UI v5, NativeWind v5 and reference design
-
-The updated Expo showcase is now a source-first **gluestack-ui v5** integration:
-`@gluestack-ui/core`, `@gluestack-ui/utils`, NativeWind v5 preview
-and Tailwind CSS v4. The official MIT-licensed source for Button,
-Box, Card, Text and GluestackUIProvider is checked into
-`examples/expo-showcase/components/ui/`; see `third_party/`.
-
-The dashboard follows the supplied interactive HTML reference using a pale
-blue-gray canvas, navy headings, blue interactive accents, subtle elevation,
-grouped tablet navigation, phone bottom tabs and an original blue-to-teal
-topographic SVG hero. See [visual design mapping](docs/DESIGN-REFERENCE-20261112.md).
-
-**Scope:** Gluestack primitives are integrated into the showcase, not yet
-published as portable `@uvse` Gluestack adapters. The ten original library
-packages remain framework-neutral. NativeWind v5 is a **preview** package,
-and this is still an unverified migration; do not assume production readiness
-because Gluestack UI v5 itself is stable.
-
-The showcase uses licensed Expo Google Fonts for the reference's typography:
-IBM Plex Sans (headings), Inter (body) and Fira Code (monospaced numbers).
-Font files are resolved through package dependencies and are not copied into
-this repository. The `expo-font` hook provides a system-font fallback on error.
-
-Package changes require a new `pnpm-lock.yaml`, Expo compatibility checks,
-typecheck, device inspection and packed consumers. `pnpm verify:showcase-source`
-performs source-contract assertions only, not native tests.
-
 ## Source provenance and license
 
 Independent port of the generic library foundation from private `miannilisso/mianni-nativekit` at `4491466741ebf7d33b6d30d9fcbfc1c241a463b9` (2026-11-12). The port transfers 219 UTF-8 files; generated Android artifacts, bundled debug signing material, and Mianni launcher bitmap assets were deliberately excluded. UVSE branding is original and built by script.
 
 Internal development; `UNLICENSED`. Review third-party licenses before publishing.
+
+## Component foundation update
+
+The shared library now includes Gluestack source-first Button, Box, Card, Input, Checkbox, Switch, Avatar, Badge, Progress, Tabs, Accordion, Modal, Actionsheet, Popover, Skeleton, Drawer, Radio, Select, Toast, layout and other primitive families. Composed NativeKit components and the responsive showcase use those packaged primitives.
+
+To consume, use `@uvse/nativekit/ui/button` and similar subpaths, wrap the app in `NativeKitUIProvider`, and import `@uvse/nativekit/styles.css` from the app's Tailwind v4 entry stylesheet. See the integration guide for the exact required imports and build gates.
