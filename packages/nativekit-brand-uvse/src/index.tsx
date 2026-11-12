@@ -4,7 +4,7 @@ import { View, type StyleProp, type ViewStyle } from "react-native";
 import Svg, { Circle, Path, Rect } from "react-native-svg";
 import { NKText, useNativeKitTheme, type BrandIdentity } from "@uvse/nativekit";
 
-export const ORIGINAL_UVSE_GREEN = "#176B56";
+export const ORIGINAL_UVSE_BLUE = "#24649A";
 export type UVSELogoTone = "primary" | "foreground" | "original" | "white" | "black";
 export function UVSESymbol({ size = 64, tone = "primary", color, style, accessibleLabel = "Undugu Vero logo" }: {
   size?: number; tone?: UVSELogoTone; color?: string;
@@ -12,7 +12,7 @@ export function UVSESymbol({ size = 64, tone = "primary", color, style, accessib
 }) {
   const t = useNativeKitTheme();
   const fill = color ?? (tone === "foreground" ? t.colors.foreground
-    : tone === "original" ? ORIGINAL_UVSE_GREEN
+    : tone === "original" ? ORIGINAL_UVSE_BLUE
     : tone === "white" ? "#FFFFFF" : tone === "black" ? "#000000" : t.colors.primary);
   return <View accessible accessibilityRole="image" accessibilityLabel={accessibleLabel}
     style={[{ width: size, height: size, justifyContent: "center", alignItems: "center" }, style]}>

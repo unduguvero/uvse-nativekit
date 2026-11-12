@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from "react";
-import { Pressable, ScrollView, TextInput, View, useColorScheme, useWindowDimensions } from "react-native";
+import { Pressable, ScrollView, Text, TextInput, View, useColorScheme, useWindowDimensions } from "react-native";
 import { SafeAreaProvider, useSafeAreaInsets } from "react-native-safe-area-context";
 import { useFonts } from "expo-font";
 import { IBMPlexSans_700Bold } from "@expo-google-fonts/ibm-plex-sans";
@@ -563,7 +563,13 @@ export default function UVSEWorkspace() {
     muted: "#6D7B8D", border: "#E4EAF1", borderStrong: "#BFCFDF", focus: "#64B9F7",
   } } : undefined;
   if (!fontsLoaded && !fontError) {
-    return <View style={{ flex: 1, backgroundColor: dark ? "#0D1B2A" : "#F6F8FC" }} />;
+    return <View style={{ flex: 1, backgroundColor: dark ? "#0D1B2A" : "#F6F8FC",
+      alignItems: "center", justifyContent: "center", gap: 14 }}>
+      <UVSESymbol size={60} />
+      <Text style={{ fontSize: 14, color: dark ? "#EDF4FC" : "#152639" }}>
+        Preparing your community workspace...
+      </Text>
+    </View>;
   }
   const typography = fontsLoaded ? {
     heading: "IBMPlexSans_700Bold",

@@ -14,7 +14,7 @@
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-foreground.png",
         "monochromeImage": "./assets/adaptive-monochrome.png",
-        "backgroundColor": "#176B56"
+        "backgroundColor": "#24649A"
       }
     },
     "icon": "./assets/icon.png",

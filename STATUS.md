@@ -10,6 +10,7 @@ Updated 2026-11-12. **Not production certified. No green CI/device acceptance cl
 | Gluestack UI v5 | Upstream Button/Box/Card/Text/Provider copied into showcase with MIT notice | Verify dependencies, build, version compatibility and a11y |
 | NativeWind v5 + Tailwind v4 | Expo Metro, PostCSS, CSS tokens and setup committed | Resolve preview package compatibility and regenerate lockfile |
 | Reference design | Blue-gray canvas, topographic hero, subtle cards, grouped sidebar, phone bottom bar | Screenshot parity on phone and tablet |
+| Reference typography | Expo Google Fonts for IBM Plex Sans, Inter, Fira Code | Render and verify native glyphs and accessibility |
 | Expo showcase shell | New phone bottom tabs, tablet sidebar, responsive dashboards | TS typecheck, Android/iOS builds, rotation and screenshots |
 | Main showcase sections | Overview, groups, people, wallets, inbox, library and appearance | Test navigation, focus, overflow, localization and font scaling |
 | Existing components | Copied from source, types and public exports retained | Strict RN 0.88 migration and interaction tests |
@@ -44,4 +45,3 @@ NativeWind 5 remains a preview dependency even though Gluestack UI v5 is stable.
 compile Expo showcase, validate generated icons, pass Android/iOS native builds,
 run a11y review, and resolve GitHub Actions startup_failure.
 
-| Reference typography | Expo Google Fonts + useFonts for IBM Plex Sans, Inter, Fira Code | Install, render and verify Android/iOS glyph metrics and legibility |
