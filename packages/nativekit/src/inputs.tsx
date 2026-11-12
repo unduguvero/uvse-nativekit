@@ -49,8 +49,8 @@ export function TextField({
       <GInputField {...props} editable={editable}
         accessibilityLabel={props.accessibilityLabel ?? label}
         accessibilityState={{disabled:!editable}}
-        onFocus={(event)=>{setFocused(true);props.onFocus?.(event);}}
-        onBlur={(event)=>{setFocused(false);props.onBlur?.(event);}}
+        onFocus={(event: Parameters<NonNullable<TextInputProps["onFocus"]>>[0])=>{setFocused(true);props.onFocus?.(event);}}
+        onBlur={(event: Parameters<NonNullable<TextInputProps["onBlur"]>>[0])=>{setFocused(false);props.onBlur?.(event);}}
         placeholderTextColor={t.colors.muted}
         style={[{flex:1,minHeight:height,paddingVertical:4,fontSize,
           fontFamily:t.typography.body,color:t.colors.foreground},style]} />
