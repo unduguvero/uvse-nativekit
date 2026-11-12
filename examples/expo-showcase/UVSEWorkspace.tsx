@@ -11,14 +11,13 @@ import {
   ShieldCheck, UsersRound, Wallet, X,
 } from "lucide-react-native";
 import {
-  BrandProvider, Button, Card, NativeKitProvider, NKText, OTPInput, PasswordField,
+  BrandProvider, Button, Card, NativeKitUIProvider, NKText, OTPInput, PasswordField,
   ProgressBar, StateView, SwitchField, Tabs, ToastProvider, useNativeKitTheme,
   useToast, type PaletteSelection, type ThemePreference,
 } from "@uvse/nativekit";
 import { LineChart } from "@uvse/nativekit-charts";
 import { makeUVSEIdentity, UVSESymbol } from "@uvse/nativekit-brand-uvse";
 import { ReferenceHero as Hero, ReferenceMetric as Metric, ReferencePageIntro } from "./ReferencePieces";
-import { GluestackUIProvider } from "./components/ui/gluestack-ui-provider";
 import { AdvancedGallery } from "./AdvancedGallery";
 import { GraphicsGallery } from "./GraphicsGallery";
 import { IdentityFilesGallery } from "./IdentityFilesGallery";
@@ -579,14 +578,12 @@ export default function UVSEWorkspace() {
     numeric: "FiraCode_400Regular",
   } : undefined;
   return <SafeAreaProvider>
-    <GluestackUIProvider mode={mode}>
-    <NativeKitProvider mode={mode} palette={palette} overrides={{...overrides, typography}}>
+    <NativeKitUIProvider mode={mode} palette={palette} overrides={{...overrides, typography}}>
       <BrandProvider identity={brand}>
         <ToastProvider>
           <Workspace mode={mode} onModeChange={setMode} palette={palette} onPaletteChange={setPalette} />
         </ToastProvider>
       </BrandProvider>
-    </NativeKitProvider>
-    </GluestackUIProvider>
+    </NativeKitUIProvider>
   </SafeAreaProvider>;
 }

@@ -3,10 +3,10 @@ import { Pressable, View, useWindowDimensions, type ViewStyle } from "react-nati
 import Svg, { Circle, Defs, LinearGradient, Path, Rect, Stop } from "react-native-svg";
 import { ArrowRight, ArrowUpRight, CalendarClock, CheckCircle2, UsersRound } from "lucide-react-native";
 import { useNativeKitTheme, NKText } from "@uvse/nativekit";
-import { Box } from "./components/ui/box";
-import { Card as GluestackCard } from "./components/ui/card";
-import { Button as GluestackButton, ButtonText } from "./components/ui/button";
-import { Text as GluestackText } from "./components/ui/text";
+import { Box } from "@uvse/nativekit/ui/box";
+import { Card as GluestackCard } from "@uvse/nativekit/ui/card";
+import { Button as GluestackButton, ButtonText } from "@uvse/nativekit/ui/button";
+import { Text as GluestackText } from "@uvse/nativekit/ui/text";
 
 /** Topographic contour backdrop, drawn from local path geometry (not a remote image). */
 function contour(cx: number, cy: number, radius: number, phase: number) {
