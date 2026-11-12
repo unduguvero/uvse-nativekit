@@ -91,3 +91,15 @@ At that checkpoint, no assertion of a working APK/IPA, real-device screenshots o
 **Android phone verification:** `expo run:android --variant release --no-bundler --no-install` built and installed the current APK (94,829,660 bytes; SHA256 `a58b479452ea734f2373c7ba43e603b3f55fa276c278a67a0d0013792b35c4db`). The app launched and remained foreground on Samsung SM-A165F (Android 16); home and component-library screenshots are in `docs/evidence/`. The APK is locally signed for device testing, not distribution. No tablet/iOS/accessibility acceptance is claimed. NativeWind v5 remains prerelease.
 
 **TypeScript timing (warm incremental run; no comparable pre-refactor timing was recorded):** typecheck wall 1.24 s, TypeScript total 0.92 s, 169,560 KB; declaration build wall 1.08 s, TypeScript total 0.80 s, 131,563 KB. This is a post-refactor observation, not evidence of a performance improvement.
+
+## 2026-11-13 reference-led visual refinement (new changes awaiting verification)
+
+- [x] Introduced a prominent-center `NavigationBar` dock for the showcase phone shell, and a `Tabs` capsule variant; demo center action navigates to Wallets.
+- [x] Added a showcase-only wallet balance design with controlled show/hide, Deposit, Send, Withdraw buttons, inflow/outflow and KES numeric presentation. Mock callbacks do not send funds.
+- [x] Added a showcase-only colorful two-step group composer with editable group name, searched member rows, selection indicators and removable avatar chips. No organization or invitation is created.
+- [x] Added a showcase-only green welcome screen and three-step pastel onboarding with back/next/skip/progress; the wallet artwork is an original vector **placeholder**, not the requested finished 3D illustration.
+- [x] Added a showcase-only community analytics card using capsule tabs, ring, legend, KPI insight and responsive bar chart; its figures are intentionally synthetic. Tab content must still be extended per section.
+- [x] Changed the core-charts gradient host to a measured native View/SVG overlay to address clipped text, and measured chart widths in the showcase.
+- [x] Assigned `Inter_600SemiBold` to label typography and used Fira Code for additional numerical totals. Screenshots suggest a customized **Android system font** may also be affecting fallback glyphs (status bar text is handwritten).
+
+**Crucial:** These edits were committed after the last locally verified release APK. They have **not** yet passed a fresh TypeScript build, full `pnpm verify`, packed consumer validation, or Samsung UI review. Treat visual and typing outcomes as unverified; PR #1 remains Draft. Required: new device captures in both modes, Android large-font/rotation testing, iOS/tablet testing, a11y contrast/touch-target checks and actual working CI (GitHub Actions still returns `startup_failure`). See `docs/VISUAL-QA-20261113.md`.
