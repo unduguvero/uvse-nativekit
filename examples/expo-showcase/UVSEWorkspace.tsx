@@ -1,17 +1,16 @@
 import React, { useMemo, useState } from "react";
-import { Pressable, ScrollView, TextInput, View, useWindowDimensions } from "react-native";
+import { Pressable, ScrollView, TextInput, View, useColorScheme, useWindowDimensions } from "react-native";
 import { SafeAreaProvider, useSafeAreaInsets } from "react-native-safe-area-context";
 import Svg, { Circle, Defs, LinearGradient, Rect, Stop } from "react-native-svg";
 import {
-  ArrowDownLeft, ArrowRight, ArrowUpRight, Bell, BookOpen, Building2, Check,
-  CheckCircle2, ChevronRight, CircleHelp, Clock3, FileText, Home,
-  Layers3, LayoutDashboard, Menu, Plus, Search, Settings2, ShieldCheck,
-  Sparkles, TrendingUp, UsersRound, Wallet, X,
+  ArrowRight, ArrowUpRight, Bell, Building2, ChevronRight, CircleHelp, Clock3,
+  FileText, Home, Layers3, LayoutDashboard, Plus, Search, Settings2,
+  ShieldCheck, Sparkles, UsersRound, Wallet, X,
 } from "lucide-react-native";
 import {
   BrandProvider, Button, Card, NativeKitProvider, NKText, OTPInput, PasswordField,
   ProgressBar, StateView, SwitchField, Tabs, ToastProvider, useNativeKitTheme,
-  useToast, type NativeKitTheme, type PaletteSelection, type ThemePreference,
+  useToast, type PaletteSelection, type ThemePreference,
 } from "@uvse/nativekit";
 import { LineChart } from "@uvse/nativekit-charts";
 import { makeUVSEIdentity, UVSESymbol } from "@uvse/nativekit-brand-uvse";
@@ -123,7 +122,7 @@ function Hero({ onExplore }: { onExplore: () => void }) {
   </View>;
 }
 function Metric({ label, value, detail, icon: Icon, tone, width }: {
-  label: string; value: string; detail: string; icon: typeof Home; tone: string; width: string | number;
+  label: string; value: string; detail: string; icon: typeof Home; tone: string; width: "22%" | "46%";
 }) {
   const t = useNativeKitTheme();
   return <View style={{ width, minWidth: 142, flexGrow: 1 }}>
@@ -163,7 +162,7 @@ function Overview({ go, preview, wide }: {
       <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 12 }}>
         <Metric width={wide ? "22%" : "46%"} label="Active groups" value="12"
           detail="+2 this quarter" icon={Building2} tone="#1D8365" />
-        <Metric width={wide ? "22%" : "46%"} label="Members" value="328"
+        <Metric width={wide ? "22%" : "46%"} label="Members" value="325"
           detail="Across 4 communities" icon={UsersRound} tone="#487BA7" />
         <Metric width={wide ? "22%" : "46%"} label="Wallet balance" value="KES 1.24m"
           detail="Sample balance" icon={Wallet} tone="#996C39" />
@@ -439,13 +438,12 @@ function Workspace({ mode, onModeChange, palette, onPaletteChange }: Props) {
   const inset = useSafeAreaInsets(), { width } = useWindowDimensions();
   const tablet = width >= 820, wide = width >= 1140;
   const [screen, setScreen] = useState<Screen>("overview");
-  const [mobileMore, setMobileMore] = useState(false);
   const [search, setSearch] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
   const current = NAV.find(n => n.id === screen) ?? NAV[0];
   const preview = (action: string) => notify({ title: "Preview only",
     message: action + ". No backend request or real change occurred.", tone: "info" });
-  const changeScreen = (next: Screen) => { setScreen(next); setMobileMore(false); };
+  const changeScreen = (next: Screen) => { setScreen(next); setSearch(false); };
   const mobileNav = NAV.filter(item => ["overview", "communities", "wallets", "inbox", "showcase"].includes(item.id));
   return <View style={{ flex: 1, backgroundColor: t.colors.canvas, paddingTop: inset.top }}>
     <View style={{ flex: 1, flexDirection: "row" }}>
@@ -515,6 +513,19 @@ function Workspace({ mode, onModeChange, palette, onPaletteChange }: Props) {
           <Pressable onPress={() => { setSearch(false); setSearchTerm(""); }} accessibilityLabel="Close search">
             <X size={20} color={t.colors.muted} /></Pressable>
         </View> : null}
+        {search && searchTerm.trim() ? <View style={{ padding: 12, backgroundColor: t.colors.surface,
+          borderBottomWidth: 1, borderColor: t.colors.border, gap: 6 }}>
+          {groups.filter(g => g.name.toLowerCase().includes(searchTerm.toLowerCase())).slice(0, 3).map(g =>
+            <Pressable key={g.name} onPress={() => { changeScreen("communities"); setSearchTerm(""); }}
+              accessibilityRole="button" style={{ padding: 12 }}>
+              <NKText variant="label">{g.name}</NKText><NKText variant="caption" tone="muted">Community group</NKText>
+            </Pressable>)}
+          {people.filter(p => p.name.toLowerCase().includes(searchTerm.toLowerCase())).slice(0, 3).map(p =>
+            <Pressable key={p.name} onPress={() => { changeScreen("people"); setSearchTerm(""); }}
+              accessibilityRole="button" style={{ padding: 12 }}>
+              <NKText variant="label">{p.name}</NKText><NKText variant="caption" tone="muted">Member</NKText>
+            </Pressable>)}
+        </View> : null}
         <ScrollView keyboardShouldPersistTaps="handled" style={{ flex: 1 }}
           contentContainerStyle={{ width: "100%", maxWidth: 1220, alignSelf: "center",
             padding: tablet ? 26 : 16, paddingBottom: 40, gap: 18 }}>
@@ -563,8 +574,17 @@ export default function UVSEWorkspace() {
   const [mode, setMode] = useState<ThemePreference>("system");
   const [palette, setPalette] = useState<PaletteSelection>("default");
   const brand = useMemo(() => makeUVSEIdentity({ name: "Undugu Vero", tagline: "Together we grow" }), []);
+  const systemMode = useColorScheme();
+  const dark = mode === "dark" || (mode === "system" && systemMode === "dark");
+  const overrides = palette === "default" ? { colors: dark ? {
+    primary: "#96E6C0", onPrimary: "#123A2E", secondary: "#214C3E",
+    onSecondary: "#E5FFEF", canvas: "#0C1B18", focus: "#A9F0CC",
+  } : {
+    primary: "#176B56", onPrimary: "#FFFFFF", secondary: "#E3F3E9",
+    onSecondary: "#155341", canvas: "#F6F8F6", focus: "#25856D",
+  } } : undefined;
   return <SafeAreaProvider>
-    <NativeKitProvider mode={mode} palette={palette}>
+    <NativeKitProvider mode={mode} palette={palette} overrides={overrides}>
       <BrandProvider identity={brand}>
         <ToastProvider>
           <Workspace mode={mode} onModeChange={setMode} palette={palette} onPaletteChange={setPalette} />
