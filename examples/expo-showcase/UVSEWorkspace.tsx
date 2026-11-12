@@ -1,11 +1,10 @@
 import React, { useMemo, useState } from "react";
 import { Pressable, ScrollView, TextInput, View, useColorScheme, useWindowDimensions } from "react-native";
 import { SafeAreaProvider, useSafeAreaInsets } from "react-native-safe-area-context";
-import Svg, { Circle, Defs, LinearGradient, Rect, Stop } from "react-native-svg";
 import {
   ArrowRight, ArrowUpRight, Bell, Building2, ChevronRight, CircleHelp, Clock3,
   FileText, Home, Layers3, LayoutDashboard, Plus, Search, Settings2,
-  ShieldCheck, Sparkles, UsersRound, Wallet, X,
+  ShieldCheck, UsersRound, Wallet, X,
 } from "lucide-react-native";
 import {
   BrandProvider, Button, Card, NativeKitProvider, NKText, OTPInput, PasswordField,
@@ -14,6 +13,8 @@ import {
 } from "@uvse/nativekit";
 import { LineChart } from "@uvse/nativekit-charts";
 import { makeUVSEIdentity, UVSESymbol } from "@uvse/nativekit-brand-uvse";
+import { ReferenceHero as Hero, ReferenceMetric as Metric, ReferencePageIntro } from "./ReferencePieces";
+import { GluestackUIProvider } from "./components/ui/gluestack-ui-provider";
 import { AdvancedGallery } from "./AdvancedGallery";
 import { GraphicsGallery } from "./GraphicsGallery";
 import { IdentityFilesGallery } from "./IdentityFilesGallery";
@@ -87,61 +88,10 @@ function Heading({ title, subtitle, action, onAction }: {
     </Pressable> : null}
   </View>;
 }
-function Hero({ onExplore }: { onExplore: () => void }) {
-  return <View style={{ borderRadius: 24, minHeight: 218, overflow: "hidden", backgroundColor: "#174F45" }}>
-    <Svg width="100%" height="100%" style={{ position: "absolute", top: 0, left: 0, right: 0, bottom: 0 }}>
-      <Defs><LinearGradient id="hero" x1="0" y1="0" x2="1" y2="1">
-        <Stop offset="0" stopColor="#134D48" /><Stop offset=".55" stopColor="#1D7767" />
-        <Stop offset="1" stopColor="#4CA88A" /></LinearGradient></Defs>
-      <Rect width="100%" height="100%" fill="url(#hero)" />
-      <Circle cx="94%" cy="15%" r="115" fill="#FFFFFF" opacity={0.065} />
-      <Circle cx="87%" cy="80%" r="155" fill="#FFFFFF" opacity={0.075} />
-      <Circle cx="95%" cy="30%" r="70" stroke="#FFFFFF" strokeWidth="1" opacity={0.23} fill="none" />
-    </Svg>
-    <View style={{ padding: 25, gap: 13, maxWidth: 570 }}>
-      <View style={{ alignSelf: "flex-start", paddingHorizontal: 11, paddingVertical: 6,
-        backgroundColor: "rgba(255,255,255,.15)", borderRadius: 99, flexDirection: "row", gap: 6, alignItems: "center" }}>
-        <Sparkles size={14} color="#DAF8E7" />
-        <NKText variant="caption" style={{ color: "#E7FFF2", fontWeight: "700", fontSize: 11 }}>
-          COMMUNITY WORKSPACE
-        </NKText>
-      </View>
-      <NKText variant="title" style={{ color: "white", fontSize: 29, lineHeight: 36 }}>
-        Stronger communities, together.
-      </NKText>
-      <NKText style={{ color: "#E4F8EE", lineHeight: 22 }}>
-        A clearer way to manage people, groups and community finances in one welcoming place.
-      </NKText>
-      <Pressable onPress={onExplore} accessibilityRole="button"
-        style={{ alignSelf: "flex-start", backgroundColor: "#FFFFFF", paddingHorizontal: 17, minHeight: 43,
-          borderRadius: 12, flexDirection: "row", alignItems: "center", gap: 9 }}>
-        <NKText variant="label" style={{ color: "#185A4A" }}>Explore communities</NKText>
-        <ArrowUpRight color="#185A4A" size={16} />
-      </Pressable>
-    </View>
-  </View>;
-}
-function Metric({ label, value, detail, icon: Icon, tone, width }: {
-  label: string; value: string; detail: string; icon: typeof Home; tone: string; width: "22%" | "46%";
-}) {
-  const t = useNativeKitTheme();
-  return <View style={{ width, minWidth: 142, flexGrow: 1 }}>
-    <Card variant="outlined" style={{ gap: 14, height: "100%", minHeight: 145, borderRadius: 18 }}>
-      <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
-        <NKText variant="caption" tone="muted">{label}</NKText>
-        <View style={{ backgroundColor: tone + "18", padding: 8, borderRadius: 10 }}>
-          <Icon size={18} color={tone} />
-        </View>
-      </View>
-      <NKText variant="title" style={{ fontSize: 28 }}>{value}</NKText>
-      <NKText variant="caption" style={{ color: t.colors.muted }}>{detail}</NKText>
-    </Card>
-  </View>;
-}
 function GroupRow({ group, onPress }: { group: (typeof groups)[number]; onPress: () => void }) {
   const t = useNativeKitTheme();
   return <Pressable onPress={onPress} accessibilityRole="button"
-    style={{ minHeight: 76, flexDirection: "row", gap: 13, alignItems: "center",
+    style={{ minHeight: 70, flexDirection: "row", gap: 13, alignItems: "center",
       paddingVertical: 12, borderBottomWidth: 1, borderColor: t.colors.border }}>
     <Initials text={group.initials} background={group.accent} color={group.ink} size={44} />
     <View style={{ flex: 1, gap: 4 }}>
@@ -155,31 +105,34 @@ function Overview({ go, preview, wide }: {
   go: (screen: Screen) => void; preview: (action: string) => void; wide: boolean;
 }) {
   const t = useNativeKitTheme();
-  return <View style={{ gap: 23 }}>
+  return <View style={{ gap: 19 }}>
+    <ReferencePageIntro label="UVSE / OVERVIEW" title="Good afternoon, CBO Admin"
+      subtitle="Your communities, people, wallet activity and approvals at a glance."
+      actionLabel="Invite member" onAction={() => go("people")} />
     <Hero onExplore={() => go("communities")} />
     <View style={{ gap: 12 }}>
       <Heading title="At a glance" subtitle="Illustrative organization data · preview only" />
       <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 12 }}>
-        <Metric width={wide ? "22%" : "46%"} label="Active groups" value="12"
-          detail="+2 this quarter" icon={Building2} tone="#1D8365" />
-        <Metric width={wide ? "22%" : "46%"} label="Members" value="325"
-          detail="Across 4 communities" icon={UsersRound} tone="#487BA7" />
+        <Metric width={wide ? "22%" : "46%"} label="Active groups" value="04"
+          detail="Community networks" icon={Building2} tone="#108568" />
+        <Metric width={wide ? "22%" : "46%"} label="Active members" value="325"
+          detail="Across all groups" icon={UsersRound} tone="#108568" />
         <Metric width={wide ? "22%" : "46%"} label="Wallet balance" value="KES 1.24m"
-          detail="Sample balance" icon={Wallet} tone="#996C39" />
-        <Metric width={wide ? "22%" : "46%"} label="Pending reviews" value="03"
-          detail="Needs attention" icon={Clock3} tone="#A05A60" />
+          detail="Illustrative data" icon={Wallet} tone="#108568" />
+        <Metric width={wide ? "22%" : "46%"} label="Pending approvals" value="03"
+          detail="Review required" icon={Clock3} tone="#BA4C52" />
       </View>
     </View>
     <View style={{ flexDirection: wide ? "row" : "column", gap: 14, alignItems: "stretch" }}>
       <View style={{ flex: 1.3, minWidth: 0, gap: 12 }}>
-        <Heading title="Your communities" action="View all" onAction={() => go("communities")} />
+        <Heading title="Community groups" action="View all" onAction={() => go("communities")} />
         <Card variant="outlined" style={{ borderRadius: 20 }}>
           {groups.slice(0, 3).map((group) =>
             <GroupRow key={group.initials} group={group} onPress={() => go("communities")} />)}
         </Card>
       </View>
       <View style={{ flex: 1, minWidth: 0, gap: 12 }}>
-        <Heading title="Needs your attention" action="Open wallet" onAction={() => go("wallets")} />
+        <Heading title="Today’s focus" action="Open wallet" onAction={() => go("wallets")} />
         <Card variant="outlined" style={{ gap: 14, borderRadius: 20 }}>
           <Chip label="APPROVAL REQUIRED" color="#8F5F1A" background="#FFF0D8" />
           <NKText variant="heading">Withdrawal request</NKText>
@@ -207,7 +160,7 @@ function Overview({ go, preview, wide }: {
       </View>
     </View>
     <Card variant="outlined" style={{ gap: 12, borderRadius: 20 }}>
-      <Heading title="Member engagement" subtitle="Illustrative activity over the last 7 days" />
+      <Heading title="Community participation" subtitle="Illustrative membership trend · no API connection" />
       <LineChart title="Weekly participation" data={[
         { label: "Mon", value: 42 }, { label: "Tue", value: 57 }, { label: "Wed", value: 51 },
         { label: "Thu", value: 69 }, { label: "Fri", value: 63 }, { label: "Sat", value: 78 },
@@ -447,25 +400,25 @@ function Workspace({ mode, onModeChange, palette, onPaletteChange }: Props) {
   const mobileNav = NAV.filter(item => ["overview", "communities", "wallets", "inbox", "showcase"].includes(item.id));
   return <View style={{ flex: 1, backgroundColor: t.colors.canvas, paddingTop: inset.top }}>
     <View style={{ flex: 1, flexDirection: "row" }}>
-      {tablet ? <View style={{ width: 252, backgroundColor: t.colors.surface,
-        borderRightWidth: 1, borderColor: t.colors.border, padding: 18, gap: 20 }}>
-        <View style={{ flexDirection: "row", alignItems: "center", gap: 11, paddingVertical: 14 }}>
-          <UVSESymbol size={43} />
+      {tablet ? <View style={{ width: 228, backgroundColor: t.colors.surface,
+        borderRightWidth: 1, borderColor: t.colors.border, padding: 14, gap: 15 }}>
+        <View style={{ flexDirection: "row", alignItems: "center", gap: 10, paddingVertical: 15, paddingHorizontal: 10 }}>
+          <UVSESymbol size={36} />
           <View style={{ gap: 1 }}>
-            <NKText variant="heading" style={{ fontSize: 17 }}>UNDUGU VERO</NKText>
-            <NKText variant="caption" tone="muted">Community workspace</NKText>
+            <NKText variant="heading" style={{ fontSize: 16, letterSpacing: -.4 }}>undugu vero</NKText>
+            <NKText variant="caption" tone="muted">Community Platform</NKText>
           </View>
         </View>
         <NKText variant="caption" tone="muted" style={{ paddingHorizontal: 12, fontWeight: "700" }}>
-          WORKSPACE
+          COMMUNITY OPERATIONS
         </NKText>
         <View style={{ gap: 5 }}>
           {NAV.map(item => {
             const Icon = item.icon, selected = screen === item.id;
             return <Pressable key={item.id} onPress={() => changeScreen(item.id)}
               accessibilityRole="button" accessibilityState={{ selected }}
-              style={{ flexDirection: "row", alignItems: "center", gap: 13, minHeight: 48,
-                borderRadius: 12, paddingHorizontal: 13,
+              style={{ flexDirection: "row", alignItems: "center", gap: 13, minHeight: 44,
+                borderRadius: 10, paddingHorizontal: 11,
                 backgroundColor: selected ? t.colors.secondary : "transparent" }}>
               <Icon size={19} color={selected ? t.colors.primary : t.colors.muted} />
               <NKText variant="label" style={{ color: selected ? t.colors.primary : t.colors.muted }}>
@@ -484,7 +437,7 @@ function Workspace({ mode, onModeChange, palette, onPaletteChange }: Props) {
         </View>
       </View> : null}
       <View style={{ flex: 1, minWidth: 0 }}>
-        <View style={{ paddingHorizontal: tablet ? 27 : 17, minHeight: 73, backgroundColor: t.colors.surface,
+        <View style={{ paddingHorizontal: tablet ? 27 : 17, minHeight: 64, backgroundColor: t.colors.surface,
           borderBottomWidth: 1, borderColor: t.colors.border, flexDirection: "row", alignItems: "center", gap: 12 }}>
           {!tablet ? <UVSESymbol size={38} /> : null}
           <View style={{ flex: 1, gap: 2 }}>
@@ -527,7 +480,7 @@ function Workspace({ mode, onModeChange, palette, onPaletteChange }: Props) {
             </Pressable>)}
         </View> : null}
         <ScrollView keyboardShouldPersistTaps="handled" style={{ flex: 1 }}
-          contentContainerStyle={{ width: "100%", maxWidth: 1220, alignSelf: "center",
+          contentContainerStyle={{ width: "100%", maxWidth: 1380, alignSelf: "center",
             padding: tablet ? 26 : 16, paddingBottom: 40, gap: 18 }}>
           <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
             <Chip label="INTERACTIVE PREVIEW" color="#165C46" background="#DFF2E7" />
@@ -577,13 +530,18 @@ export default function UVSEWorkspace() {
   const systemMode = useColorScheme();
   const dark = mode === "dark" || (mode === "system" && systemMode === "dark");
   const overrides = palette === "default" ? { colors: dark ? {
-    primary: "#96E6C0", onPrimary: "#123A2E", secondary: "#214C3E",
-    onSecondary: "#E5FFEF", canvas: "#0C1B18", focus: "#A9F0CC",
+    primary: "#8FC5F2", onPrimary: "#0C2540", secondary: "#203A52",
+    onSecondary: "#EDF4FC", canvas: "#0D1B2A", surface: "#14263A",
+    raised: "#1B3046", inset: "#1B3046", foreground: "#EDF4FC",
+    muted: "#BAC9DA", border: "#2B4158", borderStrong: "#52708C", focus: "#8FC5F2",
   } : {
-    primary: "#176B56", onPrimary: "#FFFFFF", secondary: "#E3F3E9",
-    onSecondary: "#155341", canvas: "#F6F8F6", focus: "#25856D",
+    primary: "#24649A", onPrimary: "#FFFFFF", secondary: "#E8F2FC",
+    onSecondary: "#24649A", canvas: "#F6F8FC", surface: "#FFFFFF",
+    raised: "#FFFFFF", inset: "#F0F4F9", foreground: "#152639",
+    muted: "#6D7B8D", border: "#E4EAF1", borderStrong: "#BFCFDF", focus: "#64B9F7",
   } } : undefined;
   return <SafeAreaProvider>
+    <GluestackUIProvider mode={mode}>
     <NativeKitProvider mode={mode} palette={palette} overrides={overrides}>
       <BrandProvider identity={brand}>
         <ToastProvider>
@@ -591,5 +549,6 @@ export default function UVSEWorkspace() {
         </ToastProvider>
       </BrandProvider>
     </NativeKitProvider>
+    </GluestackUIProvider>
   </SafeAreaProvider>;
 }
