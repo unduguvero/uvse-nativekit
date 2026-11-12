@@ -1,7 +1,7 @@
 {
   "name": "@uvse/nativekit",
   "version": "0.1.0",
-  "description": "Themeable React Native UI components, states and adaptive layout",
+  "description": "Gluestack v5 + NativeWind 5 reusable enterprise React Native primitives, workflows and semantics",
   "license": "UNLICENSED",
   "sideEffects": false,
   "type": "module",
@@ -17,15 +17,23 @@
       "types": "./lib/theme.d.ts",
       "default": "./lib/theme.js"
     },
-    "./nativewind": {
-      "require": "./nativewind.cjs",
-      "default": "./nativewind.cjs"
-    }
+    "./ui": {
+      "types": "./lib/ui/index.d.ts",
+      "react-native": "./lib/ui/index.js",
+      "default": "./lib/ui/index.js"
+    },
+    "./ui/*": {
+      "types": "./lib/ui/*/index.d.ts",
+      "react-native": "./lib/ui/*/index.js",
+      "default": "./lib/ui/*/index.js"
+    },
+    "./styles.css": "./styles.css"
   },
   "files": [
     "lib",
     "README.md",
-    "nativewind.cjs"
+    "styles.css",
+    "LICENSE.gluestack"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
@@ -34,12 +42,30 @@
   },
   "peerDependencies": {
     "react": ">=19.0.0",
-    "react-native": ">=0.80.0"
+    "react-native": ">=0.86.0",
+    "react-native-svg": ">=15.0.0",
+    "react-native-reanimated": ">=4.0.0",
+    "nativewind": "5.0.0-rc.0",
+    "react-native-css": "3.1.0-rc.0"
   },
   "devDependencies": {
     "@types/react": "^19.3.0",
     "react": "19.3.0",
-    "react-native": "0.88.1"
+    "react-native": "0.88.1",
+    "@gluestack-ui/core": "^5.0.15",
+    "@gluestack-ui/utils": "^5.0.6",
+    "@legendapp/motion": "^2.4.0",
+    "@expo/html-elements": "^0.12.5",
+    "react-native-svg": "15.16.0",
+    "react-native-reanimated": "4.7.1",
+    "nativewind": "5.0.0-rc.0",
+    "react-native-css": "3.1.0-rc.0"
   },
-  "react-native": "./lib/index.js"
+  "react-native": "./lib/index.js",
+  "dependencies": {
+    "@gluestack-ui/core": "^5.0.15",
+    "@gluestack-ui/utils": "^5.0.6",
+    "@legendapp/motion": "^2.4.0",
+    "@expo/html-elements": "^0.12.5"
+  }
 }

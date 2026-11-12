@@ -55,3 +55,5 @@ export * from './welcome';
 export * from './widgets';
 
 export * from './people-management';
+export * as UI from "./ui";
+export { NativeKitUIProvider } from "./ui-provider";
