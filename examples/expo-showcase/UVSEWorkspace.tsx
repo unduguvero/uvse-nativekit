@@ -26,6 +26,7 @@ import { GraphicsGallery } from "./GraphicsGallery";
 import { WalletBalanceCard } from "./WalletBalanceCard";
 import { GroupComposerPreview } from "./GroupComposerPreview";
 import { OnboardingDesignGallery } from "./OnboardingDesignGallery";
+import { AnalyticsDesignCard } from "./AnalyticsDesignCard";
 import { IdentityFilesGallery } from "./IdentityFilesGallery";
 import { PatternGallery } from "./PatternGallery";
 import { PeopleBrandGallery } from "./PeopleBrandGallery";
@@ -168,13 +169,7 @@ function Overview({ go, preview, wide }: {
         </Card>
       </View>
     </View>
-    <Card variant="outlined" style={{ gap: 12, borderRadius: 20 }}>
-      <Heading title="Community participation" subtitle="Illustrative membership trend · no API connection" />
-      <LineChart title="Weekly participation" data={[
-        { label: "Mon", value: 42 }, { label: "Tue", value: 57 }, { label: "Wed", value: 51 },
-        { label: "Thu", value: 69 }, { label: "Fri", value: 63 }, { label: "Sat", value: 78 },
-      ]} />
-    </Card>
+    <AnalyticsDesignCard />
   </View>;
 }
 function Communities({ go, preview }: { go: (screen: Screen) => void; preview: (s: string) => void }) {
