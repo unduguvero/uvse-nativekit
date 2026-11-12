@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { View } from "react-native";
+import { Box as View } from "@uvse/nativekit/ui/box";
 import { Button, Card, NKText, ProgressBar, StatusBadge, useNativeKitTheme } from "@uvse/nativekit";
 import type { FileDescriptor } from "./model";
 import { formatFileSize } from "./model";
@@ -11,7 +11,7 @@ export function DownloadProgress({ name, state, progress, error, onRetry,
   error?: string; onRetry?: () => void; onCancel?: () => void;
 }) {
   const t = useNativeKitTheme();
-  return <Card level="surface"><View style={{ gap: t.spacing.sm }}>
+  return <Card level="surface"><View className="gap-3" style={{ gap: t.spacing.sm }}>
     <NKText variant="label">{name}</NKText>
     <StatusBadge label={state} tone={state === "completed" ? "success"
       : state === "failed" ? "danger" : "info"} />
@@ -45,12 +45,12 @@ export function FileAttachmentCard({ file, onOpen, onDownload }: {
   onDownload?: (file: FileDescriptor) => void | Promise<void>;
 }) {
   const t = useNativeKitTheme();
-  return <Card level="raised"><View style={{ gap: t.spacing.sm }}>
+  return <Card level="raised"><View className="gap-3" style={{ gap: t.spacing.sm }}>
     <NKText variant="label">{file.name}</NKText>
     <NKText variant="caption" tone="muted">
       {file.mimeType ?? "File"} · {formatFileSize(file.sizeBytes)}
     </NKText>
-    <View style={{ flexDirection: "row", gap: t.spacing.sm, flexWrap: "wrap" }}>
+    <View className="flex-row" style={{ flexDirection: "row", gap: t.spacing.sm, flexWrap: "wrap" }}>
       {onOpen ? <Button size="sm" variant="outline" onPress={() => onOpen(file)}>Open</Button> : null}
       {onDownload ? <DownloadButton onDownload={async () => { await onDownload(file); }} /> : null}
     </View>
@@ -63,7 +63,7 @@ export function FileActionMenu({ file, onOpen, onDownload, onRemove, onShare }: 
   onRemove?: (file: FileDescriptor) => void;
 }) {
   const t = useNativeKitTheme();
-  return <View style={{ gap: t.spacing.sm }}>
+  return <View className="gap-3" style={{ gap: t.spacing.sm }}>
     <NKText variant="label">{file.name}</NKText>
     <View style={{ flexDirection: "row", flexWrap: "wrap", gap: t.spacing.sm }}>
       {onOpen ? <Button size="sm" variant="outline" onPress={() => onOpen(file)}>Open</Button> : null}

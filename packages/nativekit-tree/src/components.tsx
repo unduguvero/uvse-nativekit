@@ -1,5 +1,7 @@
 import React, { useMemo, useState } from "react";
-import { FlatList, Pressable, View } from "react-native";
+import { FlatList, Pressable } from "react-native";
+import { Box as View } from "@uvse/nativekit/ui/box";
+import { Checkbox, CheckboxIndicator, CheckboxLabel } from "@uvse/nativekit/ui/checkbox";
 import { NKText, TextField, useNativeKitTheme } from "@uvse/nativekit";
 import {
   flattenVisibleTree, toggleTreeSelection, treeCheckState, validateTree,
@@ -49,7 +51,7 @@ export function TreeMultiSelect({
   const renderRow = ({ item }: { item: TreeRow }) => {
     const { node, level, hasChildren, expanded } = item;
     const state = treeCheckState(node, selectedIds);
-    return <View style={{
+    return <View className="flex-row items-center" style={{
       flexDirection: "row", alignItems: "center", gap: t.spacing.sm,
       paddingLeft: Math.min(96, level * 16) + t.spacing.sm, paddingRight: t.spacing.md,
       borderBottomWidth: 1, borderBottomColor: t.colors.border, backgroundColor: t.colors.surface,
@@ -62,39 +64,37 @@ export function TreeMultiSelect({
         style={{ width: 42, height: 48, alignItems: "center", justifyContent: "center" }}>
         <NKText variant="label" style={{ color: t.colors.primary }}>{expanded ? "−" : "+"}</NKText>
       </Pressable> : <View style={{ width: 42 }} />}
-      <Pressable accessibilityRole="checkbox" accessibilityLabel={node.label}
+      <Checkbox value={node.id} isChecked={state !== "unchecked"}
+        isDisabled={disabled || !!node.disabled}
+        onChange={() => toggle(node.id)}
+        accessibilityLabel={node.label}
         accessibilityHint={hasChildren ? "Selects or clears the accessible subtree" : undefined}
         accessibilityState={{ checked: state === "mixed" ? "mixed" : state === "checked",
           disabled: disabled || !!node.disabled }}
-        disabled={disabled || node.disabled} onPress={() => toggle(node.id)}
-        style={{ minHeight: 48, flex: 1, flexDirection: "row", alignItems: "center", gap: t.spacing.md }}>
-        <View style={{
-          width: 22, height: 22, borderWidth: 2, borderRadius: 6,
-          borderColor: state === "unchecked" ? t.colors.borderStrong : t.colors.primary,
-          backgroundColor: state === "checked" ? t.colors.primary : t.colors.surface,
-          justifyContent: "center", alignItems: "center",
-        }}>
-          {state !== "unchecked" ? <NKText variant="caption" style={{
-            color: state === "checked" ? t.colors.onPrimary : t.colors.primary,
-          }}>{state === "mixed" ? "−" : "✓"}</NKText> : null}
-        </View>
-        <View style={{ flex: 1, gap: 2 }}>
-          <NKText variant="label">{node.label}</NKText>
+        className="min-h-12 flex-1 flex-row items-center gap-3">
+        <CheckboxIndicator className="h-[22px] w-[22px] rounded-md border-2 border-input">
+          {state !== "unchecked" ? <NKText variant="caption"
+            style={{ color: state === "checked" ? t.colors.onPrimary : t.colors.primary }}>
+            {state === "mixed" ? "−" : "✓"}
+          </NKText> : null}
+        </CheckboxIndicator>
+        <View className="flex-1 gap-0.5">
+          <CheckboxLabel className="text-foreground text-sm font-medium">{node.label}</CheckboxLabel>
           {node.description ? <NKText variant="caption" tone="muted" numberOfLines={2}>
             {node.description}
           </NKText> : null}
         </View>
-      </Pressable>
+      </Checkbox>
     </View>;
   };
-  return <View style={{ gap: t.spacing.sm }}>
+  return <View className="gap-3" style={{ gap: t.spacing.sm }}>
     <NKText variant="label">{label}</NKText>
     {searchable ? <TextField label={"Search " + label} value={query} onChangeText={setQuery}
       editable={!disabled} placeholder="Find a category or group…" /> : null}
     {problems.length ? <NKText tone="danger" accessibilityRole="alert">
       Invalid selection tree: {problems[0]}
     </NKText> : error ? <NKText tone="danger" accessibilityRole="alert">{error}</NKText> : null}
-    <View style={{ height: inline ? undefined : height, borderColor: t.colors.border, borderWidth: 1,
+    <View className="overflow-hidden rounded-xl border border-border bg-card" style={{ height: inline ? undefined : height, borderColor: t.colors.border, borderWidth: 1,
       borderRadius: t.radius.lg, overflow: "hidden", backgroundColor: t.colors.surface }}>
       {inline ? <View>
         {rows.length ? rows.map(item => <React.Fragment key={item.node.id}>

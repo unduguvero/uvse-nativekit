@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
-import { FlatList, Modal, Pressable, ScrollView, View } from "react-native";
+import { Modal } from "react-native";
+import { Box as View } from "@uvse/nativekit/ui/box";
 import { Button, Card, NKText, ProgressBar, StateView, Timeline, useNativeKitTheme } from "@uvse/nativekit";
 import type { WorkflowDraft } from "./journey";
 import type { WorkflowStatus } from "./machine";
@@ -10,7 +11,7 @@ export function ResumePrompt({ draft, onResume, onDiscard, busy = false }: {
   onDiscard: (workflowId: string) => void | Promise<void>; busy?: boolean;
 }) {
   const t = useNativeKitTheme();
-  return <Card level="raised"><View style={{ gap: t.spacing.md }}>
+  return <Card level="raised"><View className="gap-4" style={{ gap: t.spacing.md }}>
     <NKText variant="heading">Resume your progress?</NKText>
     <NKText tone="muted">A saved draft was found from {draft.updatedAt}.</NKText>
     <NKText variant="caption">Current step: {draft.currentStepId}</NKText>
@@ -30,7 +31,7 @@ export function OnboardingCarousel({ slides, onDone, onSkip }: {
   const [index, setIndex] = useState(0);
   const current = slides[Math.min(index, slides.length - 1)];
   if (!current) return null;
-  return <View style={{ gap: t.spacing.lg, alignItems: "center" }}>
+  return <View className="items-center gap-5" style={{ gap: t.spacing.lg }}>
     {current.illustration ? <View style={{ minHeight: 140 }}>{current.illustration}</View> : null}
     <NKText variant="heading" style={{ textAlign: "center" }}>{current.title}</NKText>
     <NKText tone="muted" style={{ textAlign: "center" }}>{current.description}</NKText>
@@ -50,7 +51,7 @@ export function GuidedTour({ visible, slides, onClose }: {
 }) {
   const t = useNativeKitTheme();
   return <Modal visible={visible} animationType="fade" transparent onRequestClose={onClose}>
-    <View style={{ flex: 1, backgroundColor: t.colors.overlay, justifyContent: "center", padding: 20 }}>
+    <View className="flex-1 justify-center p-5" style={{ backgroundColor: t.colors.overlay }}>
       <Card level="floating"><OnboardingCarousel slides={slides} onDone={onClose} onSkip={onClose} /></Card>
     </View>
   </Modal>;
@@ -81,7 +82,7 @@ export function ApprovalPanel({ title, status, description, onApprove, onReject,
     } finally { setBusy(false); }
   };
   return <Card level="raised">
-    <View style={{ gap: t.spacing.md }}>
+    <View className="gap-4" style={{ gap: t.spacing.md }}>
       <NKText variant="heading">{title}</NKText>
       <NKText tone="muted">{description ?? workflowLabel(status)}</NKText>
       {error ? <NKText tone="danger" accessibilityRole="alert">{error}</NKText> : null}

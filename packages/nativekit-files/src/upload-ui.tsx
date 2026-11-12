@@ -1,5 +1,6 @@
 import React from "react";
-import { Image, View } from "react-native";
+import { Image } from "react-native";
+import { Box as View } from "@uvse/nativekit/ui/box";
 import { Button, Card, NKText, ProgressBar, StatusBadge, useNativeKitTheme } from "@uvse/nativekit";
 import { formatFileSize, type FileDescriptor, type UploadItem } from "./model";
 
@@ -8,7 +9,7 @@ export function FilePreview({ file, onOpen, onRemove }: {
 }) {
   const t = useNativeKitTheme();
   const source = file.thumbnailUri ?? (file.kind === "image" ? file.uri : undefined);
-  return <Card level="surface"><View style={{ flexDirection: "row",
+  return <Card level="surface"><View className="gap-3" style={{ flexDirection: "row",
     gap: t.spacing.md, alignItems: "center" }}>
     {source ? <Image source={{ uri: source }}
       accessibilityLabel={"Preview: " + file.name}
@@ -33,7 +34,7 @@ export function DocumentUploader({ title = "Documents", files, onPick, onRemove,
   disabled?: boolean; error?: string;
 }) {
   const t = useNativeKitTheme();
-  return <View style={{ gap: t.spacing.md }}>
+  return <View className="gap-4" style={{ gap: t.spacing.md }}>
     <NKText variant="heading">{title}</NKText>
     <Button variant="outline" disabled={disabled}
       onPress={() => { void onPick(); }}>Choose documents</Button>
@@ -75,7 +76,7 @@ export function UploadProgressCard({ item, onRetry, onCancel, onRemove }: {
   const tone = item.state === "completed" ? "success" : item.state === "failed" ? "danger"
     : item.state === "processing" ? "warning" : "info";
   return <Card level="surface"><View style={{ gap: t.spacing.sm }}>
-    <View style={{ flexDirection: "row", gap: t.spacing.sm, alignItems: "center" }}>
+    <View className="flex-row" style={{ flexDirection: "row", gap: t.spacing.sm, alignItems: "center" }}>
       <View style={{ flex: 1 }}>
         <NKText variant="label" numberOfLines={2}>{item.name}</NKText>
         <NKText variant="caption" tone="muted">{formatFileSize(item.sizeBytes)}</NKText>
@@ -100,7 +101,7 @@ export function UploadQueue({ items, onRetry, onCancel, onRemove }: {
   onRemove?: (id: string) => void;
 }) {
   const t = useNativeKitTheme();
-  return <View style={{ gap: t.spacing.sm }}>
+  return <View className="gap-3" style={{ gap: t.spacing.sm }}>
     {!items.length ? <NKText tone="muted">No uploads queued</NKText>
       : items.map((item) => <UploadProgressCard key={item.id} item={item}
         onRetry={onRetry} onCancel={onCancel} onRemove={onRemove} />)}

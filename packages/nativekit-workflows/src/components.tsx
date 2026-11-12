@@ -1,5 +1,6 @@
 import React from "react";
-import { Pressable, View } from "react-native";
+import { Pressable } from "react-native";
+import { Box as View } from "@uvse/nativekit/ui/box";
 import { Button, Card, NKText, ProgressBar, StatusBadge, useNativeKitTheme } from "@uvse/nativekit";
 import type { WorkflowStatus } from "./machine";
 import { workflowLabel } from "./machine";
@@ -13,7 +14,7 @@ export function Stepper({
   vertical?: boolean; onSelect?: (index: number) => void;
 }) {
   const t = useNativeKitTheme();
-  return <View style={{ flexDirection: vertical ? "column" : "row", gap: t.spacing.sm }}>
+  return <View className="gap-3" style={{ flexDirection: vertical ? "column" : "row", gap: t.spacing.sm }}>
     {steps.map((step, i) => {
       const isDone = completed.includes(step.id);
       const active = currentIndex === i;
@@ -51,7 +52,7 @@ export function WizardPanel({
 }) {
   const t = useNativeKitTheme();
   return <Card level="raised">
-    <View style={{ gap: t.spacing.lg }}>
+    <View className="gap-5" style={{ gap: t.spacing.lg }}>
       <Stepper steps={steps} currentIndex={index} completed={completed} onSelect={onSelect} />
       <ProgressBar value={completed.length} max={steps.length} showValue label="Onboarding progress" />
       {children}
@@ -72,7 +73,7 @@ export function OnboardingChecklist({
   onSelect?: (id: string) => void;
 }) {
   const t = useNativeKitTheme();
-  return <View style={{ gap: t.spacing.sm }}>
+  return <View className="gap-3" style={{ gap: t.spacing.sm }}>
     <ProgressBar label="Setup readiness" value={items.filter((i) => i.done).length}
       max={items.length} showValue />
     {items.map((item) => <Pressable key={item.id} disabled={!onSelect} onPress={() => onSelect?.(item.id)}
@@ -96,7 +97,7 @@ export function WorkflowStatusCard({ title, status, detail }: {
     : status === "failed" || status === "rejected" ? "danger"
       : status === "blocked" || status === "awaiting_approval" ? "warning" : "info";
   return <Card level="raised">
-    <View style={{ gap: 10 }}>
+    <View className="gap-3">
       <NKText variant="heading">{title}</NKText>
       <StatusBadge label={workflowLabel(status)} tone={tone} />
       {detail ? <NKText tone="muted">{detail}</NKText> : null}
