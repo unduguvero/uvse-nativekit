@@ -6,7 +6,7 @@ Build a reusable, accessible, secure enterprise-grade React Native design system
 ## Rules
 - Node 24 + pnpm 12.9.1. Expo SDK 58 must match React Native 0.88 and React 19.3. Never use latest-by-default for native packages without Expo compatibility checks.
 - Use `expo install --fix` and `expo install --check` for Expo-owned native modules. Lock dependencies and check in a fresh lockfile. CI must use frozen lockfile once migration is repaired.
-- This greenfield overhaul deliberately adopts NativeWind 5.0.0-rc.0 and react-native-css 3.1.0-rc.0 as an exact, paired prerelease stack. Do not treat NativeWind RC as production-stable. Avoid mixing preview/RC dependencies, and validate against Expo SDK 58 on real devices.
+- This greenfield overhaul deliberately adopts NativeWind 5.0.0-rc.1 and react-native-css 3.1.0-rc.1 as an exact, paired prerelease stack. Do not treat NativeWind RC as production-stable. Avoid mixing preview/RC dependencies, and validate against Expo SDK 58 on real devices.
 - React, React Native, NativeWind and native animation engines are peer dependencies of the core library. Gluestack runtime modules are direct dependencies. Do not bundle React/RN. Preserve packed tarball consumer tests.
 - Types are strict; avoid `any` and deprecated React Native APIs. Add tests for every new export and feature.
 - Use theme tokens, semantic surfaces, safe areas, adaptable dimensions, reduced motion, sufficient contrast, keyboard and screen-reader UX.
@@ -44,3 +44,7 @@ Use feature branches and draft pull requests for unverified migrations. Never me
 ## Shared UI foundation acceptance
 
 The core package now owns 38 Gluestack source families plus its stylesheet, theme bridge and composite controls. Test a genuine `npm pack`/`.tgz` consumer, not only workspace imports. The package stylesheet must be retained in tarballs and marked side-effectful, and Tailwind v4 must scan compiled classes through its explicit `@source` directive. NativeKitUIProvider supplies both Gluestack contexts and NativeKit feedback; do not nest a second provider in example applications. Keep the PR in draft until all builds and device acceptance pass.
+
+## Extension component styling
+
+Use the public `@uvse/nativekit/ui/*` Gluestack exports for visual components. Keep SVG, Lucide/Ionicons, Lottie and native accessibility integrations for their specialized rendering. Do not create nine separate Tailwind configurations. Every new literal `className` in extension packages must be safelisted in `packages/nativekit/styles.css` and checked by `pnpm verify:extension-style`. Both Expo examples pin NativeWind 5.0.0-rc.1 with react-native-css 3.1.0-rc.1. This RC1 pairing is only upstream-tested for Expo 57; Expo SDK 58 remains a separate acceptance gate.

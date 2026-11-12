@@ -22,7 +22,7 @@ A Gluestack UI v5 source-first TypeScript design system for **Undugu Vero** Andr
 The core package is now versioned **0.2.0-alpha.1**. There are no
 production application consumers yet, so we can make clean breaking changes.
 
-NativeWind 5.0.0-rc.0 and react-native-css 3.1.0-rc.0 are **exact, paired
+NativeWind 5.0.0-rc.1 and react-native-css 3.1.0-rc.1 are **exact, paired
 prerelease dependencies**; the production readiness of this combination with
 Expo SDK 58 is **not yet verified**.
 
@@ -39,7 +39,7 @@ The **generic packages must not embed** financial policies, organization access 
 - Node.js 24, Corepack, pnpm 12.9.1 and TypeScript.
 - Expo SDK 58, React Native 0.88.1, React 19.3.0.
 - Expo-managed: SVG 15.16.0, Safe Area ~5.11.1, Reanimated 4.7.1, Worklets ~0.13, System UI ~58.0.7.
-- NativeWind v5 RC0 and Tailwind CSS v4 are required by the Gluestack-powered core component layer; host Expo apps import the distributed `styles.css` once.
+- NativeWind v5 RC1 and Tailwind CSS v4 are required by the Gluestack-powered core component layer; host Expo apps import the distributed `styles.css` once.
 - Six hundred or more components are **not** claimed. Review `docs/component-catalog.md` and `STATUS.md` for the source inventory and verification gaps.
 
 ## Quick start
@@ -96,3 +96,7 @@ Internal development; `UNLICENSED`. Review third-party licenses before publishin
 The shared library now includes Gluestack source-first Button, Box, Card, Input, Checkbox, Switch, Avatar, Badge, Progress, Tabs, Accordion, Modal, Actionsheet, Popover, Skeleton, Drawer, Radio, Select, Toast, layout and other primitive families. Composed NativeKit components and the responsive showcase use those packaged primitives.
 
 To consume, use `@uvse/nativekit/ui/button` and similar subpaths, wrap the app in `NativeKitUIProvider`, and import `@uvse/nativekit/styles.css` from the app's Tailwind v4 entry stylesheet. See the integration guide for the exact required imports and build gates.
+
+## Supporting package migration
+
+All nine supporting packages have been aligned with the Gluestack-backed core. Workflows, files and tree selectors now use Gluestack layout primitives; the tree selector also uses controlled Gluestack Checkbox. SVG, brand, chart, Lottie and accessibility components now use shared Box surfaces and semantic tokens while retaining their specialized engines. Both Expo examples import the same core CSS. See [extension migration](docs/EXTENSION-MIGRATION.md).

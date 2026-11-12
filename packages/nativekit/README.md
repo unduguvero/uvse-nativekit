@@ -2,7 +2,7 @@
 
 **Version 0.2.0-alpha.1 (source migration, not yet verified).**
 
-The core package is now **Gluestack UI v5 source-first + NativeWind v5 RC0 +
+The core package is now **Gluestack UI v5 source-first + NativeWind v5 RC1 +
 Tailwind CSS v4**. This is a deliberate breaking migration: there are no
 shipping UVSE clients that require compatibility with the previous inlined
 React Native component implementations.

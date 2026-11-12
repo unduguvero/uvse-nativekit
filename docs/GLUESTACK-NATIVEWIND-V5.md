@@ -11,16 +11,16 @@ copy-and-own primitives rather than maintaining a second foundational UI system.
 | Concern | Implementation |
 |---|---|
 | Accessible, stateful UI primitives | Gluestack v5 source under `packages/nativekit/src/ui/*` |
-| Classes/variants | NativeWind 5.0.0-rc.0 (prerelease) |
+| Classes/variants | NativeWind 5.0.0-rc.1 (prerelease) |
 | Design tokens | Tailwind CSS v4, `packages/nativekit/styles.css` |
-| Underlying native style runtime | `react-native-css@3.1.0-rc.0`, exact RC pair |
+| Underlying native style runtime | `react-native-css@3.1.0-rc.1`, exact RC pair |
 | React/RN platform | Expo SDK 58, React Native 0.88, React 19.3 (unverified) |
 | Provider and theme | `NativeKitUIProvider` synchronizes semantic tokens, overlays, feedback |
 | Specialized use cases | Existing workflows, charts, data, file and pattern modules |
 | Consumer verification | Actual `.tgz` install in isolated Expo app; no source-only shortcuts |
 
 **NativeWind v5 is a prerelease as of 2026-11-12.** The official NativeWind
-v5 RC0 documentation warns that it is not intended for production use and
+v5 RC1 documentation warns that it is not intended for production use and
 lists Expo SDK 57 as its tested target. Do not claim the full stack is
 production-approved for Expo 58 without real native and regression testing.
 
@@ -137,3 +137,7 @@ green status token. The user-supplied reference HTML is not bundled.
 The kit intentionally contains no UVSE permissions, wallet money movement,
 MPesa API calls, backend policies or sample secrets. Real operations require
 uvse-api authorization, auditing and server-confirmed states.
+
+## Greenfield extension migration
+
+The nine supporting packages now consume the shared Gluestack source-first component core instead of each needing independent Tailwind builds. They may use Gluestack Box, shared button/card/progress fields, or direct Checkbox where useful. SVG, icon, Lottie and native focus renderers remain specialized. The core stylesheet has `@source inline()` declarations for extension class names, verified by `pnpm verify:extension-style`, so pnpm-isolated packed consumers need only import the core stylesheet. NativeWind 5.0.0-rc.1 pairs with react-native-css 3.1.0-rc.1; its official tested Expo target is 57 and this repo's Expo 58 remains unverified.
