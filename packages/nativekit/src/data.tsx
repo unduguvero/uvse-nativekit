@@ -1,5 +1,7 @@
 import React from "react";
-import { View, type DimensionValue } from "react-native";
+import { View } from "react-native";
+import { Badge as GBadge, BadgeText as GBadgeText } from "./ui/badge";
+import { Progress as GProgress, ProgressFilledTrack } from "./ui/progress";
 import { useNativeKitTheme } from "./provider";
 import { NKText } from "./surface";
 import {
@@ -27,7 +29,7 @@ export function StatusBadge({ label, tone = "info", variant = "soft",
   ) : active;
   const radius=shape==="square"?0:shape==="pill"?t.radius.full:t.radius.sm;
   const height=size==="xs"?24:size==="sm"?28:size==="md"?32:size==="lg"?38:44;
-  return <View accessible accessibilityRole="text" accessibilityLabel={label}
+  return <GBadge accessible accessibilityRole="text" accessibilityLabel={label}
     style={{alignSelf:"flex-start",flexDirection:"row",alignItems:"center",
       paddingHorizontal:Math.round(t.spacing.sm*densityScale[density]),
       paddingVertical:Math.max(2,Math.round(t.spacing.xs*densityScale[density])),
@@ -38,10 +40,9 @@ export function StatusBadge({ label, tone = "info", variant = "soft",
     {leading}
     {showDot ? <View style={{width:7,height:7,borderRadius:4,
       backgroundColor:textColor}} /> : null}
-    <NKText variant={size==="lg"||size==="xl"?"label":"caption"}
-      style={{color:textColor}}>{label}</NKText>
+    <GBadgeText style={{color:textColor}}>{label}</GBadgeText>
     {trailing}
-  </View>;
+  </GBadge>;
 }
 export type ProgressBarSize = "sm" | "md" | "lg";
 export function ProgressBar({
@@ -64,12 +65,11 @@ export function ProgressBar({
       <NKText variant="caption">{label??"Progress"}</NKText>
       {showValue?<NKText variant="caption" tone="muted">{percent}%</NKText>:null}
     </View>:null}
-    <View accessible accessibilityRole="progressbar" accessibilityLabel={label??"Progress"}
+    <GProgress value={percent} accessible accessibilityRole="progressbar" accessibilityLabel={label??"Progress"}
       accessibilityValue={{min:0,max:100,now:percent}}
       style={{height,backgroundColor:trackColor??t.colors.inset,
         borderRadius:radius,overflow:"hidden"}}>
-      <View style={{width:(String(percent)+"%") as DimensionValue,
-        height:"100%",backgroundColor:active,borderRadius:radius}} />
-    </View>
+      <ProgressFilledTrack style={{height:"100%",backgroundColor:active,borderRadius:radius}} />
+    </GProgress>
   </View>;
 }
