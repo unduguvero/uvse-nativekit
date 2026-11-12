@@ -22,7 +22,7 @@
     "verify:showcase-source": "node scripts/verify-showcase-source.mjs",
     "verify:extension-style": "node scripts/verify-extension-style.mjs",
     "verify:nativewind-rc-utilities": "node scripts/verify-nativewind-rc-utilities.mjs",
-    "verify:deprecations": "node scripts/verify-deprecated-apis.mjs"
+    "verify:deprecations": "node --test scripts/tests/verify-deprecated-apis.test.mjs && node scripts/verify-deprecated-apis.mjs"
   },
   "devDependencies": {
     "@types/react": "^19.3.0",
