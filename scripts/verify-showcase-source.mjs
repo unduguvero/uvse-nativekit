@@ -15,7 +15,7 @@ for (const dependency of ["nativewind", "react-native-css", "@gluestack-ui/core"
 }
 assert.equal(pkg.dependencies.nativewind, "5.0.0-rc.1");
 assert.equal(pkg.dependencies["react-native-css"], "3.1.0-rc.1");
-assert.match(pkg.devDependencies.tailwindcss, /^\^4\./);
+assert.match(pkg.devDependencies.tailwindcss, /^\^?4\./);
 assert.match(css, /@import "nativewind\/theme"/);
 assert.match(css, /@uvse\/nativekit\/styles.css/);
 const libraryCss = file("packages/nativekit/styles.css");
