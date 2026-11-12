@@ -18,6 +18,7 @@ import {
 import { LineChart } from "@uvse/nativekit-charts";
 import { makeUVSEIdentity, UVSESymbol } from "@uvse/nativekit-brand-uvse";
 import { ReferenceHero as Hero, ReferenceMetric as Metric, ReferencePageIntro } from "./ReferencePieces";
+import { GluestackGallery } from "./GluestackGallery";
 import { AdvancedGallery } from "./AdvancedGallery";
 import { GraphicsGallery } from "./GraphicsGallery";
 import { IdentityFilesGallery } from "./IdentityFilesGallery";
@@ -331,7 +332,7 @@ function Inbox({ preview }: { preview: (s: string) => void }) {
   </View>;
 }
 function ComponentLibrary({ palette, onPaletteChange, mode, onModeChange }: Props) {
-  const [tab, setTab] = useState("essentials");
+  const [tab, setTab] = useState("foundation");
   const [password, setPassword] = useState("");
   const [otp, setOtp] = useState("");
   const [alerts, setAlerts] = useState(true);
@@ -339,13 +340,15 @@ function ComponentLibrary({ palette, onPaletteChange, mode, onModeChange }: Prop
   return <View style={{ gap: 16 }}>
     <Heading title="NativeKit library" subtitle="Real components, meaningful states, accessible interactions" />
     <Tabs value={tab} onChange={setTab} variant="pill" items={[
+      { key: "foundation", label: "Foundation" },
       { key: "essentials", label: "Essentials" }, { key: "people", label: "People & theme" },
       { key: "advanced", label: "Advanced" }, { key: "flows", label: "Workflows" },
       { key: "files", label: "Identity & files" }, { key: "patterns", label: "Patterns" },
       { key: "variants", label: "Variants" }, { key: "tree", label: "Trees" },
       { key: "charts", label: "Graphics" },
     ]} />
-    {tab === "essentials" ? <View style={{ gap: 14 }}>
+    {tab === "foundation" ? <GluestackGallery />
+      : tab === "essentials" ? <View style={{ gap: 14 }}>
       <Card variant="outlined" style={{ gap: 14, borderRadius: 20 }}>
         <NKText variant="heading">Secure form components</NKText>
         <PasswordField label="Workspace password" value={password} onChangeText={setPassword}
