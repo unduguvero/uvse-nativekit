@@ -37,7 +37,11 @@
     "@gluestack-ui/core": "^5.0.15",
     "@gluestack-ui/utils": "^5.0.6",
     "nativewind": "^5.0.0-preview.4",
-    "react-native-css": "^3.0.4"
+    "react-native-css": "^3.0.4",
+    "expo-font": "~58.0.12",
+    "@expo-google-fonts/ibm-plex-sans": "0.4.1",
+    "@expo-google-fonts/inter": "0.4.2",
+    "@expo-google-fonts/fira-code": "0.4.1"
   },
   "devDependencies": {
     "babel-preset-expo": "~58.0.0",

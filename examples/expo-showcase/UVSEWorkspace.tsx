@@ -1,6 +1,10 @@
 import React, { useMemo, useState } from "react";
 import { Pressable, ScrollView, TextInput, View, useColorScheme, useWindowDimensions } from "react-native";
 import { SafeAreaProvider, useSafeAreaInsets } from "react-native-safe-area-context";
+import { useFonts } from "expo-font";
+import { IBMPlexSans_700Bold } from "@expo-google-fonts/ibm-plex-sans";
+import { Inter_400Regular } from "@expo-google-fonts/inter";
+import { FiraCode_400Regular } from "@expo-google-fonts/fira-code";
 import {
   ArrowRight, ArrowUpRight, Bell, Building2, ChevronRight, CircleHelp, Clock3,
   FileText, Home, Layers3, LayoutDashboard, Plus, Search, Settings2,
@@ -539,6 +543,11 @@ function Workspace({ mode, onModeChange, palette, onPaletteChange }: Props) {
 export default function UVSEWorkspace() {
   const [mode, setMode] = useState<ThemePreference>("system");
   const [palette, setPalette] = useState<PaletteSelection>("default");
+  const [fontsLoaded, fontError] = useFonts({
+    IBMPlexSans_700Bold,
+    Inter_400Regular,
+    FiraCode_400Regular,
+  });
   const brand = useMemo(() => makeUVSEIdentity({ name: "Undugu Vero", tagline: "Together we grow" }), []);
   const systemMode = useColorScheme();
   const dark = mode === "dark" || (mode === "system" && systemMode === "dark");
@@ -553,9 +562,19 @@ export default function UVSEWorkspace() {
     raised: "#FFFFFF", inset: "#F0F4F9", foreground: "#152639",
     muted: "#6D7B8D", border: "#E4EAF1", borderStrong: "#BFCFDF", focus: "#64B9F7",
   } } : undefined;
+  if (!fontsLoaded && !fontError) {
+    return <View style={{ flex: 1, backgroundColor: dark ? "#0D1B2A" : "#F6F8FC" }} />;
+  }
+  const typography = fontsLoaded ? {
+    heading: "IBMPlexSans_700Bold",
+    body: "Inter_400Regular",
+    display: "IBMPlexSans_700Bold",
+    mono: "FiraCode_400Regular",
+    numeric: "FiraCode_400Regular",
+  } : undefined;
   return <SafeAreaProvider>
     <GluestackUIProvider mode={mode}>
-    <NativeKitProvider mode={mode} palette={palette} overrides={overrides}>
+    <NativeKitProvider mode={mode} palette={palette} overrides={{...overrides, typography}}>
       <BrandProvider identity={brand}>
         <ToastProvider>
           <Workspace mode={mode} onModeChange={setMode} palette={palette} onPaletteChange={setPalette} />
