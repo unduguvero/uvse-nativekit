@@ -72,6 +72,29 @@ The default Expo showcase is safe for Expo Go where supported. `examples/native-
 
 Read [UVSE implementation and validation](docs/UVSE-IMPLEMENTATION.md), [status](STATUS.md), [architecture](docs/architecture.md), [distribution](docs/distribution.md), and [agent contract](AGENTS.md). Use `pnpm pack:local` and SHA256 checksums for offline consumer integration until a private registry is configured.
 
+## Gluestack UI v5, NativeWind v5 and reference design
+
+The updated Expo showcase is now a source-first **gluestack-ui v5** integration:
+`@gluestack-ui/core`, `@gluestack-ui/utils`, NativeWind v5 preview
+and Tailwind CSS v4. The official MIT-licensed source for Button,
+Box, Card, Text and GluestackUIProvider is checked into
+`examples/expo-showcase/components/ui/`; see `third_party/`.
+
+The dashboard follows the supplied interactive HTML reference using a pale
+blue-gray canvas, navy headings, blue interactive accents, subtle elevation,
+grouped tablet navigation, phone bottom tabs and an original blue-to-teal
+topographic SVG hero. See [visual design mapping](docs/DESIGN-REFERENCE-20261112.md).
+
+**Scope:** Gluestack primitives are integrated into the showcase, not yet
+published as portable `@uvse` Gluestack adapters. The ten original library
+packages remain framework-neutral. NativeWind v5 is a **preview** package,
+and this is still an unverified migration; do not assume production readiness
+because Gluestack UI v5 itself is stable.
+
+Package changes require a new `pnpm-lock.yaml`, Expo compatibility checks,
+typecheck, device inspection and packed consumers. `pnpm verify:showcase-source`
+performs source-contract assertions only, not native tests.
+
 ## Source provenance and license
 
 Independent port of the generic library foundation from private `miannilisso/mianni-nativekit` at `4491466741ebf7d33b6d30d9fcbfc1c241a463b9` (2026-11-12). The port transfers 219 UTF-8 files; generated Android artifacts, bundled debug signing material, and Mianni launcher bitmap assets were deliberately excluded. UVSE branding is original and built by script.

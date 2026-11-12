@@ -22,6 +22,8 @@ jobs:
         run: corepack pnpm install --frozen-lockfile
       - name: Create UVSE launcher assets
         run: corepack pnpm icons:generate
+      - name: Validate showcase source and reference styling contracts
+        run: corepack pnpm verify:showcase-source
       - name: Verify package exports, TypeScript and tests
         run: corepack pnpm verify
       - name: Typecheck both Expo examples

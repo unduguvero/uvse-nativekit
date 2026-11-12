@@ -72,3 +72,35 @@ Use frozen lockfile, full package compilation/typechecks/unit tests, generated i
 
 **Never merge or tag as stable on a zero-job/startup-failure workflow or a failed upgrade check.**
 See [STATUS.md](../STATUS.md) for current blockers.
+
+## 8. Gluestack and user HTML design alignment (2026-11-12)
+
+The requested user-provided interactive HTML design has been inspected and mapped
+in [DESIGN-REFERENCE-20261112.md](DESIGN-REFERENCE-20261112.md).
+Updated showcase imports MIT-licensed source-first gluestack-ui v5 primitives.
+Its NativeWind v5 + Tailwind CSS v4 pipeline is configured through Expo Metro,
+PostCSS and `global.css` semantic variables.
+
+Current scope is a *showcase-first integration*, not a wholesale replacement of
+NativeKit's ten independent reusable packages. Migrate baseline components
+incrementally only when their typed API, tests, accessibility and packed
+consumer parity are established.
+
+Install prerequisites from the repository root:
+
+```bash
+fnm use 24
+corepack enable
+corepack pnpm install --no-frozen-lockfile
+corepack pnpm --filter @uvse/nativekit-showcase exec expo install --fix
+corepack pnpm install --lockfile-only
+corepack pnpm verify:showcase-source
+corepack pnpm verify
+corepack pnpm --filter @uvse/nativekit-showcase typecheck
+corepack pnpm showcase
+```
+
+The matching `pnpm-lock.yaml` has not yet been regenerated in this remote
+session. CI intentionally uses a frozen lockfile and must not be bypassed.
+NativeWind v5 currently uses a preview release; gluestack-ui v5 itself is
+stable, but the combination and Expo SDK 58 require independent validation.

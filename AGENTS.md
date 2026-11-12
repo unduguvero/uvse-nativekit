@@ -29,3 +29,14 @@ Build a reusable, accessible, secure enterprise-grade React Native design system
 
 ## Source control
 Use feature branches and draft pull requests for unverified migrations. Never merge until required checks pass. Make no unsupported claims of test success. See STATUS.md and docs/UVSE-IMPLEMENTATION.md.
+
+## Gluestack v5 reference-showcase integration (2026-11-12)
+
+- Read `docs/DESIGN-REFERENCE-20261112.md` before changing the showcase.
+- Upstream Gluestack v5 source belongs in `examples/expo-showcase/components/ui` and is MIT-licensed; preserve `third_party/gluestack-ui.LICENSE` and attribution.
+- Tailwind v4 uses CSS-first tokens in `global.css`; **do not** add a Tailwind v3 `tailwind.config.js` or NativeWind v4 Babel plugin.
+- Compile against `@gluestack-ui/core@^5`, `@gluestack-ui/utils@^5`; NativeWind v5 is preview quality and must not be called stable.
+- Preserve existing `@uvse/nativekit` public APIs until isolated consumer acceptance covers a replacement. UI kit generic packages must not depend on UVSE business policies.
+- Test style/className mapping in clean package installation; class scan and source copying are not proofs of packed consumer compatibility.
+- Use pale blue-gray surfaces, blue/teal contour hero, navy text, compact grouped sidebar, 5 mobile tabs, semantic error/approval colors.
+- Avoid real financial success from local-only preview callbacks; backend is authoritative.

@@ -7,6 +7,9 @@ Updated 2026-11-12. **Not production certified. No green CI/device acceptance cl
 | Source repository port | Completed on feature branch (219 text files) | Review all generic exports and sample content |
 | Package namespace and brand | `@uvse/*`; dedicated UVSE vector mark | Verify every packaged entrypoint and original icon assets |
 | Expo SDK baseline | Manifests upgraded to SDK 58 / RN 0.88 / React 19.3 | Regenerate pnpm lockfile, `expo install --check` |
+| Gluestack UI v5 | Upstream Button/Box/Card/Text/Provider copied into showcase with MIT notice | Verify dependencies, build, version compatibility and a11y |
+| NativeWind v5 + Tailwind v4 | Expo Metro, PostCSS, CSS tokens and setup committed | Resolve preview package compatibility and regenerate lockfile |
+| Reference design | Blue-gray canvas, topographic hero, subtle cards, grouped sidebar, phone bottom bar | Screenshot parity on phone and tablet |
 | Expo showcase shell | New phone bottom tabs, tablet sidebar, responsive dashboards | TS typecheck, Android/iOS builds, rotation and screenshots |
 | Main showcase sections | Overview, groups, people, wallets, inbox, library and appearance | Test navigation, focus, overflow, localization and font scaling |
 | Existing components | Copied from source, types and public exports retained | Strict RN 0.88 migration and interaction tests |
@@ -28,3 +31,15 @@ Updated 2026-11-12. **Not production certified. No green CI/device acceptance cl
 6. **Package security:** dependency and license review, SBOM, signed release artifacts, private registry setup or verified tarballs.
 
 This status is intentionally conservative. Passing `expo export` does not prove an Android APK/iOS IPA builds or works on real hardware.
+
+## 2026-11-12 reference HTML and Gluestack update
+
+The attached interactive HTML was visually inspected at desktop/tablet/phone sizes.
+See `docs/DESIGN-REFERENCE-20261112.md`. Gluestack's upstream MIT-licensed
+source-first primitives were introduced into the **showcase only**; core UI
+packages were deliberately not replaced with non-validated API wrappers.
+NativeWind 5 remains a preview dependency even though Gluestack UI v5 is stable.
+
+**Required before merge:** regenerate SDK 58 lockfile; check native peer versions,
+compile Expo showcase, validate generated icons, pass Android/iOS native builds,
+run a11y review, and resolve GitHub Actions startup_failure.

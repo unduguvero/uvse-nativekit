@@ -10,7 +10,7 @@
     "build": "pnpm --filter @uvse/nativekit build && pnpm --filter @uvse/nativekit-workflows build && pnpm --filter @uvse/nativekit-charts build && pnpm --filter @uvse/nativekit-icons build && pnpm --filter @uvse/nativekit-files build && pnpm --filter @uvse/nativekit-tree build && pnpm --filter @uvse/nativekit-motion build && pnpm --filter @uvse/nativekit-a11y build && pnpm --filter @uvse/nativekit-patterns build && pnpm --filter @uvse/nativekit-brand-uvse build",
     "typecheck": "pnpm -r --filter './packages/*' typecheck",
     "test": "pnpm -r --filter './packages/*' test",
-    "verify": "pnpm build && pnpm typecheck && pnpm test && node scripts/verify-exports.mjs",
+    "verify": "pnpm build && pnpm typecheck && pnpm test && node scripts/verify-exports.mjs && pnpm verify:showcase-source",
     "pack:local": "pnpm build && node scripts/pack-local.mjs",
     "showcase": "pnpm icons:generate && pnpm --filter @uvse/nativekit-showcase start",
     "smoke:packed:android": "node scripts/verify-packed-consumer.mjs --android",
@@ -18,7 +18,8 @@
     "native-showcase": "pnpm icons:generate && pnpm --filter @uvse/nativekit-native-integrations start",
     "smoke:packed:native:android": "node scripts/verify-packed-consumer.mjs --native --android",
     "smoke:packed:native:ios": "node scripts/verify-packed-consumer.mjs --native --ios",
-    "icons:generate": "node scripts/generate-uvse-icons.mjs"
+    "icons:generate": "node scripts/generate-uvse-icons.mjs",
+    "verify:showcase-source": "node scripts/verify-showcase-source.mjs"
   },
   "devDependencies": {
     "@types/react": "^19.3.0",
