@@ -10,12 +10,12 @@ import {
 import { UVSELogoLockup, UVSESymbol } from "@uvse/nativekit-brand-uvse";
 import { PatternSurface } from "@uvse/nativekit-patterns";
 const examplePeople:PersonDisplay[]=[
-  {id:"a",name:"Alex Morgan",subtitle:"Workspace administrator",roleLabel:"Admin",status:"online"},
-  {id:"b",name:"Jamie Ochieng",subtitle:"Inventory coordinator",roleLabel:"Inventory",status:"online"},
-  {id:"c",name:"Taylor Njeri",subtitle:"Sales representative",roleLabel:"Sales",status:"away"},
-  {id:"d",name:"Robin Wanjiku",subtitle:"Repairs technician",roleLabel:"Repairs",status:"busy"},
-  {id:"e",name:"Sam Kimani",subtitle:"Finance administrator",roleLabel:"Finance",status:"offline"},
-  {id:"f",name:"Casey Otieno",subtitle:"Company staff",roleLabel:"Staff",status:"online"},
+  {id:"a",name:"Alex Morgan",subtitle:"CBO administrator",roleLabel:"Admin",status:"online"},
+  {id:"b",name:"Jamie Ochieng",subtitle:"Community coordinator",roleLabel:"Coordinator",status:"online"},
+  {id:"c",name:"Taylor Njeri",subtitle:"Group secretary",roleLabel:"Secretary",status:"away"},
+  {id:"d",name:"Robin Wanjiku",subtitle:"Group leader",roleLabel:"Leader",status:"busy"},
+  {id:"e",name:"Sam Kimani",subtitle:"Finance trustee",roleLabel:"Finance",status:"offline"},
+  {id:"f",name:"Casey Otieno",subtitle:"Community member",roleLabel:"Staff",status:"online"},
 ];
 export function PeopleBrandGallery({palette,onPaletteChange,mode,onModeChange}:{
   palette:PaletteSelection;onPaletteChange:(id:PaletteSelection)=>void;
@@ -103,8 +103,8 @@ export function PeopleBrandGallery({palette,onPaletteChange,mode,onModeChange}:{
       <MetricWidget title="Active tasks" value="08" detail="Example widget data"/>
       <PeopleWidget people={examplePeople}/>
       <QuickActionsWidget actions={[
-        {id:"inventory",title:"Inventory",description:"View available products",
-          onPress:()=>setMessage("Inventory example action")},
+        {id:"communities",title:"Coordinator",description:"View active communities",
+          onPress:()=>setMessage("Coordinator example action")},
         {id:"team",title:"People",description:"Open team directory",
           onPress:()=>setMessage("People example action")},
       ]}/>
@@ -119,7 +119,7 @@ export function PeopleBrandGallery({palette,onPaletteChange,mode,onModeChange}:{
         {welcome?<View style={{height:530,borderRadius:t.radius.lg,
           overflow:"hidden",borderWidth:1,borderColor:t.colors.border}}>
           <WelcomeScreen title="Welcome to your workspace"
-            description="A calm, clear place to work across people, stock and daily operations."
+            description="A calm, clear place to work across people, communities and trusted financial workflows."
             eyebrow="GET STARTED" layout="hero"
             illustration={<UVSESymbol size={150}/>}
             primaryActionLabel="Continue"
