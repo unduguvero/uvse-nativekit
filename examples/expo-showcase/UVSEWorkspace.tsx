@@ -3,7 +3,7 @@ import { Pressable, ScrollView, Text, TextInput, View, useColorScheme, useWindow
 import { SafeAreaProvider, useSafeAreaInsets } from "react-native-safe-area-context";
 import { useFonts } from "expo-font";
 import { IBMPlexSans_700Bold } from "@expo-google-fonts/ibm-plex-sans";
-import { Inter_400Regular } from "@expo-google-fonts/inter";
+import { Inter_400Regular, Inter_600SemiBold } from "@expo-google-fonts/inter";
 import { FiraCode_400Regular } from "@expo-google-fonts/fira-code";
 import {
   ArrowRight, ArrowUpRight, Bell, Building2, ChevronRight, CircleHelp, Clock3,
@@ -550,6 +550,7 @@ export default function UVSEWorkspace() {
   const [fontsLoaded, fontError] = useFonts({
     IBMPlexSans_700Bold,
     Inter_400Regular,
+    Inter_600SemiBold,
     FiraCode_400Regular,
   });
   const brand = useMemo(() => makeUVSEIdentity({ name: "Undugu Vero", tagline: "Together we grow" }), []);
@@ -578,6 +579,7 @@ export default function UVSEWorkspace() {
   const typography = fontsLoaded ? {
     heading: "IBMPlexSans_700Bold",
     body: "Inter_400Regular",
+    label: "Inter_600SemiBold",
     display: "IBMPlexSans_700Bold",
     mono: "FiraCode_400Regular",
     numeric: "FiraCode_400Regular",

@@ -24,8 +24,18 @@ export function NKText({
     : tone === "muted" ? t.colors.muted : t.colors[tone];
   const typography: TextStyle = {
     color, fontSize: size[variant], lineHeight: Math.round(size[variant] * 1.42),
-    fontFamily: variant === "mono" ? t.typography.mono : variant === "numeric" ? (t.typography.numeric ?? t.typography.mono) : variant === "display" ? (t.typography.display ?? t.typography.heading) : variant === "heading" || variant === "title" || variant === "subtitle" ? t.typography.heading : t.typography.body,
-    fontWeight: variant === "heading" || variant === "title" || variant === "display" ? "700" : variant === "label" || variant === "button" || variant === "subtitle" ? "600" : "400",
+    fontFamily: variant === "mono" ? t.typography.mono :
+      variant === "numeric" ? (t.typography.numeric ?? t.typography.mono) :
+      variant === "display" ? (t.typography.display ?? t.typography.heading) :
+      variant === "heading" || variant === "title" ? t.typography.heading :
+      variant === "label" || variant === "button" || variant === "subtitle"
+        ? (t.typography.label ?? t.typography.body) : t.typography.body,
+    // Explicitly loaded font files should not request a different synthetic
+    // fontWeight: Android can fall back to the device's customized system font.
+    fontWeight: variant === "heading" || variant === "title" || variant === "display"
+      ? (t.typography.heading ? undefined : "700") :
+      variant === "label" || variant === "button" || variant === "subtitle"
+        ? (t.typography.label ? undefined : "600") : (t.typography.body ? undefined : "400"),
   };
   return <GText {...props} style={[typography, style]}>{children}</GText>;
 }

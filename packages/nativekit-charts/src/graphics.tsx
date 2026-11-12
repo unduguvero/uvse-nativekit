@@ -1,6 +1,6 @@
-import { Box as View } from "@uvse/nativekit/ui/box";
-import React from "react";
-import { ImageBackground, Pressable, type ImageSourcePropType, type StyleProp, type ViewStyle } from "react-native";
+
+import React, { useId, useState } from "react";
+import { ImageBackground, Pressable, View, type ImageSourcePropType, type LayoutChangeEvent, type StyleProp, type ViewStyle } from "react-native";
 import Svg, { Defs, LinearGradient, Rect, Stop } from "react-native-svg";
 import { NKText, useNativeKitTheme } from "@uvse/nativekit";
 
@@ -12,15 +12,34 @@ export function GradientBackground({ children, colors, angle = "diagonal",
   const t = useNativeKitTheme();
   const start = colors?.[0] ?? t.colors.primary;
   const end = colors?.[1] ?? t.colors.info;
-  const coords = angle === "horizontal" ? ["100%", "0%"] : angle === "vertical"
-    ? ["0%", "100%"] : ["100%", "100%"];
-  return <View style={[{ position: "relative", borderRadius: radius, overflow: "hidden" }, style]}>
-    <Svg pointerEvents="none" width="100%" height="100%" style={{ position: "absolute", top: 0, left: 0 }}>
-      <Defs><LinearGradient id="nk-gradient" x1="0%" y1="0%" x2={coords[0]} y2={coords[1]}>
-        <Stop offset="0%" stopColor={start} /><Stop offset="100%" stopColor={end} />
-      </LinearGradient></Defs>
-      <Rect width="100%" height="100%" fill="url(#nk-gradient)" />
-    </Svg>
+  // An independent SVG id prevents gradients in adjacent cards from colliding.
+  const id = "nk-gradient-" + useId().replace(/[^a-zA-Z0-9_-]/g, "");
+  const [size, setSize] = useState({ width: 0, height: 0 });
+  const onLayout = ({ nativeEvent: { layout } }: LayoutChangeEvent) => {
+    const width = Math.max(0, layout.width);
+    const height = Math.max(0, layout.height);
+    setSize(previous => previous.width === width && previous.height === height
+      ? previous : { width, height });
+  };
+  const endPoint = angle === "horizontal" ? { x2: "100%", y2: "0%" } :
+    angle === "vertical" ? { x2: "0%", y2: "100%" } :
+      { x2: "100%", y2: "100%" };
+  // Let the native View grow with its children. The SVG then measures that
+  // actual height; percentage-height SVGs previously clipped large-font text.
+  return <View onLayout={onLayout} style={[{
+    position: "relative", borderRadius: radius, overflow: "hidden",
+    backgroundColor: start,
+  }, style]}>
+    {size.width > 0 && size.height > 0 ?
+      <Svg pointerEvents="none" width={size.width} height={size.height}
+        style={{ position: "absolute", top: 0, left: 0 }}>
+        <Defs><LinearGradient id={id} x1="0%" y1="0%"
+          x2={endPoint.x2} y2={endPoint.y2}>
+          <Stop offset="0%" stopColor={start} />
+          <Stop offset="100%" stopColor={end} />
+        </LinearGradient></Defs>
+        <Rect width={size.width} height={size.height} fill={"url(#" + id + ")"} />
+      </Svg> : null}
     {children}
   </View>;
 }

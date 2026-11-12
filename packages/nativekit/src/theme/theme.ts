@@ -14,7 +14,7 @@ export interface NativeKitTheme {
   spacing: Record<SpaceKey, number>;
   radius: Record<"sm" | "md" | "lg" | "xl" | "full", number>;
   typography: {
-    heading?: string; body?: string; mono?: string; display?: string; numeric?: string;
+    heading?: string; body?: string; label?: string; mono?: string; display?: string; numeric?: string;
   };
   motion: { quick: number; standard: number; deliberate: number };
 }

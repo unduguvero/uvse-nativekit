@@ -9,7 +9,7 @@ const demo = [
 ];
 export function GraphicsGallery() {
   return <View style={{ gap: 20 }}>
-    <GradientBackground style={{ padding: 24 }}>
+    <GradientBackground style={{ minHeight: 148, padding: 24, justifyContent: "center" }}>
       <NKText variant="heading" style={{ color: "#FFFFFF" }}>Rich graphics</NKText>
       <NKText style={{ color: "#FFFFFF" }}>Gradients, SVG and chart rendering in a native UI.</NKText>
     </GradientBackground>
