@@ -3,6 +3,7 @@ import { View } from "react-native";
 import { vars } from "nativewind";
 import { NativeKitProvider, useNativeKitTheme, type NativeKitProviderProps } from "./provider";
 import { GluestackUIProvider } from "./ui/gluestack-ui-provider";
+import { ToastProvider, type ToastPlacement } from "./feedback";
 
 /** Convert a semantic hex color to Tailwind-compatible `R G B` channel values. */
 function channels(color: string, fallback = "36 100 154"): string {
@@ -55,15 +56,21 @@ function TokenScope({ children }: { children: React.ReactNode }) {
  * are provided here. Consumers import `@uvse/nativekit/styles.css` once in
  * their Expo app's root CSS file. They do not create a second Gluestack provider.
  */
+export interface NativeKitUIProviderProps extends NativeKitProviderProps {
+  toastPlacement?: ToastPlacement;
+  toastTopInset?: number;
+  toastBottomInset?: number;
+}
 export function NativeKitUIProvider({
-  children,
-  mode = "system",
-  palette = "default",
-  overrides,
-}: NativeKitProviderProps) {
+  children, mode = "system", palette = "default", overrides,
+  toastPlacement = "top", toastTopInset = 0, toastBottomInset = 0,
+}: NativeKitUIProviderProps) {
   return <NativeKitProvider mode={mode} palette={palette} overrides={overrides}>
     <TokenScope>
-      <GluestackUIProvider mode={mode}>{children}</GluestackUIProvider>
+      <GluestackUIProvider mode={mode}>
+        <ToastProvider placement={toastPlacement} topInset={toastTopInset}
+          bottomInset={toastBottomInset}>{children}</ToastProvider>
+      </GluestackUIProvider>
     </TokenScope>
   </NativeKitProvider>;
 }

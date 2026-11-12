@@ -12,7 +12,7 @@ import {
 } from "lucide-react-native";
 import {
   BrandProvider, Button, Card, NativeKitUIProvider, NKText, OTPInput, PasswordField,
-  ProgressBar, StateView, SwitchField, Tabs, ToastProvider, useNativeKitTheme,
+  ProgressBar, StateView, SwitchField, Tabs, useNativeKitTheme,
   useToast, type PaletteSelection, type ThemePreference,
 } from "@uvse/nativekit";
 import { LineChart } from "@uvse/nativekit-charts";
@@ -583,9 +583,7 @@ export default function UVSEWorkspace() {
   return <SafeAreaProvider>
     <NativeKitUIProvider mode={mode} palette={palette} overrides={{...overrides, typography}}>
       <BrandProvider identity={brand}>
-        <ToastProvider>
-          <Workspace mode={mode} onModeChange={setMode} palette={palette} onPaletteChange={setPalette} />
-        </ToastProvider>
+        <Workspace mode={mode} onModeChange={setMode} palette={palette} onPaletteChange={setPalette} />
       </BrandProvider>
     </NativeKitUIProvider>
   </SafeAreaProvider>;
