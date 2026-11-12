@@ -20,7 +20,7 @@ const gsVariant = (v: ButtonVariant) =>
 
 export function Button({ children, variant = "primary", size = "md", tone,
   density = "comfortable", shape = "rounded", loading = false, disabled,
-  leading, trailing, fullWidth, style, hitSlop, ...props }: ButtonProps) {
+  leading, trailing, fullWidth, style, hitSlop, accessibilityState, ...props }: ButtonProps) {
   const t = useNativeKitTheme();
   const intent = tone ?? (variant === "destructive" ? "danger" :
     variant === "secondary" ? "neutral" : "primary");
@@ -43,7 +43,7 @@ export function Button({ children, variant = "primary", size = "md", tone,
       size === "md" ? "default" : size}
     isDisabled={busy} hitSlop={hitSlop ?? (size === "xs" ? 8 : 0)}
     accessibilityRole="button"
-    accessibilityState={{ disabled: busy, busy: loading }}
+    accessibilityState={{ ...accessibilityState, disabled: busy, busy: loading }}
     style={[base, style]}>
     {loading ? <ButtonSpinner color={appearance.color} /> :
       leading ? <View>{leading}</View> : null}
