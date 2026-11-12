@@ -1,7 +1,7 @@
 {
   "name": "@uvse/nativekit-brand-uvse",
   "version": "0.1.0",
-  "description": "Optional palette-aware UVSE SVG identity; generic NativeKit core remains unbranded",
+  "description": "Optional original UVSE SVG brand adapter; core remains generic",
   "license": "UNLICENSED",
   "type": "module",
   "sideEffects": false,
