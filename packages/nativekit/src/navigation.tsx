@@ -1,5 +1,6 @@
+import { Box as View } from "./ui/box";
 import React from "react";
-import { Pressable, ScrollView, View } from "react-native";
+import { Pressable, ScrollView } from "react-native";
 import { useNativeKitTheme } from "./provider";
 import { NKText } from "./surface";
 import type { ComponentDensity } from "./variant-contract";

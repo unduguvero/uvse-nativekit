@@ -1,5 +1,6 @@
+import { Box as View } from "./ui/box";
 import React, { useState } from "react";
-import { ActivityIndicator, Pressable, View, type StyleProp, type ViewStyle } from "react-native";
+import { ActivityIndicator, Pressable, type StyleProp, type ViewStyle } from "react-native";
 import { useNativeKitTheme } from "./provider";
 import { Card, NKText } from "./surface";
 import { AvatarGroup, type PersonDisplay } from "./people";

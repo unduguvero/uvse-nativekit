@@ -1,5 +1,6 @@
+import { Box as View } from "./ui/box";
 import React from "react";
-import { Pressable, View, type StyleProp, type ViewStyle } from "react-native";
+import { Pressable, type StyleProp, type ViewStyle } from "react-native";
 import { useNativeKitTheme } from "./provider";
 import { NKText } from "./surface";
 import { Button, type ButtonProps } from "./controls";

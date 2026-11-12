@@ -1,5 +1,6 @@
+import { Box as View } from "./ui/box";
 import React, { useMemo } from "react";
-import { Pressable, View, type ImageSourcePropType } from "react-native";
+import { Pressable, type ImageSourcePropType } from "react-native";
 import { useNativeKitTheme } from "./provider";
 import { NKText, Card } from "./surface";
 import { Avatar, type AvatarStatus } from "./polish";
