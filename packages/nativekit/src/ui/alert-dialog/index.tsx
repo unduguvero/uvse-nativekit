@@ -23,7 +23,15 @@ const RootComponent = withStyleContext(View, SCOPE);
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 const AnimatedView = Animated.createAnimatedComponent(View);
 
-const StyledAnimatedPressable = styled(AnimatedPressable, { className: 'style' });
+// NativeWind v5's styled() generic expands Reanimated's animated prop unions
+// beyond TypeScript's recursion limit. Narrow only the adapter boundary;
+// the runtime component and its native animations stay unchanged.
+type AlertBackdropAdapterProps = React.ComponentPropsWithoutRef<typeof Pressable> &
+  Pick<React.ComponentProps<typeof AnimatedPressable>, 'entering' | 'exiting'>;
+const StyledAnimatedPressable = styled(
+  AnimatedPressable as unknown as React.ComponentType<AlertBackdropAdapterProps>,
+  { className: 'style' }
+);
 
 const UIAccessibleAlertDialog = createAlertDialog({
   Root: RootComponent,

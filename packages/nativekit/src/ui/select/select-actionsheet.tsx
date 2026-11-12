@@ -45,7 +45,12 @@ const StyledScrollView = styled(ScrollView, {
   contentContainerClassName: 'contentContainerStyle',
   indicatorClassName: 'indicatorStyle',
 });
-const StyledVirtualizedList = styled(VirtualizedList, {
+// The generic VirtualizedList class's static getDerivedStateFromProps signature
+// does not match NativeWind v5's styled() ReactComponent overload. Adapt its
+// concrete props at this boundary without changing runtime virtualization.
+const StyledVirtualizedList = styled(
+  VirtualizedList as unknown as React.ComponentType<React.ComponentProps<typeof VirtualizedList>>,
+  {
   className: 'style',
   ListFooterComponentClassName: 'ListFooterComponentStyle',
   ListHeaderComponentClassName: 'ListHeaderComponentStyle',

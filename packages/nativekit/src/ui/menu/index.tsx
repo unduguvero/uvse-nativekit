@@ -103,9 +103,14 @@ const Separator = React.forwardRef<
   );
 });
 
-const StyledAnimatedView = styled(AnimatedView, {
-  className: 'style',
-});
+// Keep the real Reanimated ScrollView, but prevent styled() from expanding
+// its recursive animation and list generics inside Gluestack createMenu.
+type MenuScrollAdapterProps = React.ComponentPropsWithoutRef<typeof ScrollView> &
+  Pick<React.ComponentProps<typeof AnimatedView>, 'entering' | 'exiting'>;
+const StyledAnimatedView = styled(
+  AnimatedView as unknown as React.ComponentType<MenuScrollAdapterProps>,
+  { className: 'style' }
+);
 export const UIMenu = createMenu({
   Root: StyledAnimatedView,
   Item: Item,
