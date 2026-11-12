@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Pressable, View, type ImageSourcePropType, Image } from "react-native";
 import { useNativeKitTheme } from "./provider";
+import { Avatar as GAvatar } from "./ui/avatar";
 import { NKText, Card } from "./surface";
 import { Button } from "./controls";
 
@@ -23,14 +24,14 @@ export function Avatar({name,image,size=44,accessibilityLabel,shape="circle",sta
   return <View accessible accessibilityRole="image"
     accessibilityLabel={accessibilityLabel??(name+(status?", "+status:""))}
     style={{width:size,height:size}}>
-    <View style={{width:size,height:size,borderRadius:radius,overflow:"hidden",
+    <GAvatar className="bg-secondary" style={{width:size,height:size,borderRadius:radius,overflow:"hidden",
       backgroundColor:bg,alignItems:"center",justifyContent:"center"}}>
       {image?<Image source={image} resizeMode="cover"
         style={{width:size,height:size,borderRadius:radius}}/>:
         <NKText variant="label" style={{color:fg,fontSize:Math.max(11,Math.round(size*.30))}}>
           {initials}
         </NKText>}
-    </View>
+    </GAvatar>
     {status?<View accessibilityElementsHidden importantForAccessibility="no-hide-descendants"
       style={{position:"absolute",right:0,bottom:0,
         width:Math.max(9,size*.25),height:Math.max(9,size*.25),
