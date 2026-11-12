@@ -71,3 +71,7 @@ an independent React Native screen implementation using sample CBO/group/member 
 
 **Status:** styling and Gluestack source integration committed; screenshots, builds,
 native validations and performance measurements remain unverified.
+
+## Cross-package visual consistency
+
+Workflow, file, tree, chart, brand, pattern, motion and accessibility UI now uses the same Gluestack Box layout substrate and semantic blue-gray theme. SVG patterns and charts remain vector-based; the icon package inherits semantic colors rather than introducing a second styling layer. Both Expo apps reference the central styles.css. Visual screenshot parity is still pending.

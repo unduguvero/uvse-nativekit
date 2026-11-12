@@ -14,7 +14,7 @@ Example:
 
 The modules are compiled to lib/ and packed locally. Do not deep-import source paths. No API client or tenant/branch role headers belong in NativeKit.
 
-NativeWind v5 RC0 + react-native-css v3.1 RC0 are required by the source-first Gluestack component layer. Host CSS must import @uvse/nativekit/styles.css after Tailwind v4 and NativeWind imports. The package stylesheet includes explicit src/lib @source directives. See docs/GLUESTACK-NATIVEWIND-V5.md.
+NativeWind v5 RC1 + react-native-css v3.1 RC1 are required by the source-first Gluestack component layer. Host CSS must import @uvse/nativekit/styles.css after Tailwind v4 and NativeWind imports. The package stylesheet includes explicit src/lib @source directives. See docs/GLUESTACK-NATIVEWIND-V5.md.
 
 Advanced imports: `SelectField`, `MultiSelectField`, `VirtualizedDataTable`, `CommandPalette`, `NotificationCenter`, `ShimmerSkeleton` from `@uvse/nativekit`; `DonutChart`, `GradientButton`, `ImageOverlayCard` from `@uvse/nativekit-charts`; `ResumePrompt`, `GuidedTour`, `ApprovalPanel`, `JobProgressCard` from `@uvse/nativekit-workflows`. Date/time fields require a host-supplied native picker callback. ToastProvider accepts topInset and exposes `notify`, `update`, `dismiss`, `clear`. See docs/advanced-components.md.
 
@@ -35,4 +35,8 @@ Install `@uvse/nativekit-patterns` as an optional ninth `.tgz` alongside `react-
 
 ## Critical: new Gluestack package contracts
 
-Direct subpaths include `@uvse/nativekit/ui/button`, `/ui/card`, `/ui/input`, `/ui/checkbox`, `/ui/modal` and the other source-owned component families. Do not create duplicate UI copies inside the host app. Import package CSS once at the host entrypoint; pin NativeWind 5.0.0-rc.0 with react-native-css 3.1.0-rc.0 and lightningcss 1.30.1. This is still a prerelease stack, requiring real native verification.
+Direct subpaths include `@uvse/nativekit/ui/button`, `/ui/card`, `/ui/input`, `/ui/checkbox`, `/ui/modal` and the other source-owned component families. Do not create duplicate UI copies inside the host app. Import package CSS once at the host entrypoint; pin NativeWind 5.0.0-rc.1 with react-native-css 3.1.0-rc.1 and lightningcss 1.30.1. This is still a prerelease stack, requiring real native verification.
+
+## Gluestack-backed extension packages
+
+Workflow, file, tree, chart, pattern, brand, motion and accessibility packages now import core Gluestack-backed primitives. Icons retain Lucide/Ionicons with theme colors. Import the single core CSS file once, and run `pnpm verify:extension-style` after changing any literal className in extension source. Avoid injecting a second `GluestackUIProvider` in nested packages. The native integrations example now shares the same NativeKitUIProvider as the main showcase.

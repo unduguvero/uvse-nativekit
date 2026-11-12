@@ -7,15 +7,15 @@ All ten packages are **unpublished**. NativeKit creates `.tgz` archives (npm's t
 | Package | Archive | Intended consumers |
 | --- | --- | --- |
 | @uvse/nativekit | uvse-nativekit-0.2.0-alpha.1.tgz | All |
-| @uvse/nativekit-workflows | uvse-nativekit-workflows-0.1.0.tgz | Apps using wizards and state machines |
-| @uvse/nativekit-charts | uvse-nativekit-charts-0.1.0.tgz | Apps rendering SVG charts |
-| @uvse/nativekit-icons | uvse-nativekit-icons-0.1.0.tgz | Apps choosing Lucide or modular icon subpaths |
-| @uvse/nativekit-files | uvse-nativekit-files-0.1.0.tgz | File and bulk-transfer UI |
-| @uvse/nativekit-tree | uvse-nativekit-tree-0.1.0.tgz | Hierarchical selection |
-| @uvse/nativekit-motion | uvse-nativekit-motion-0.1.0.tgz | **Optional** native Lottie integration |
-| @uvse/nativekit-a11y | uvse-nativekit-a11y-0.1.0.tgz | **Optional** native focus and keyboard integration |
-| @uvse/nativekit-patterns | uvse-nativekit-patterns-0.1.0.tgz | Theme-aware vector overlays and patterned UI surfaces |
-| @uvse/nativekit-brand-uvse | uvse-nativekit-brand-uvse-0.1.0.tgz | Optional user-supplied UVSE vector mark; generic apps need not install |
+| @uvse/nativekit-workflows | uvse-nativekit-workflows-0.2.0-alpha.1.tgz | Apps using wizards and state machines |
+| @uvse/nativekit-charts | uvse-nativekit-charts-0.2.0-alpha.1.tgz | Apps rendering SVG charts |
+| @uvse/nativekit-icons | uvse-nativekit-icons-0.2.0-alpha.1.tgz | Apps choosing Lucide or modular icon subpaths |
+| @uvse/nativekit-files | uvse-nativekit-files-0.2.0-alpha.1.tgz | File and bulk-transfer UI |
+| @uvse/nativekit-tree | uvse-nativekit-tree-0.2.0-alpha.1.tgz | Hierarchical selection |
+| @uvse/nativekit-motion | uvse-nativekit-motion-0.2.0-alpha.1.tgz | **Optional** native Lottie integration |
+| @uvse/nativekit-a11y | uvse-nativekit-a11y-0.2.0-alpha.1.tgz | **Optional** native focus and keyboard integration |
+| @uvse/nativekit-patterns | uvse-nativekit-patterns-0.2.0-alpha.1.tgz | Theme-aware vector overlays and patterned UI surfaces |
+| @uvse/nativekit-brand-uvse | uvse-nativekit-brand-uvse-0.2.0-alpha.1.tgz | Optional user-supplied UVSE vector mark; generic apps need not install |
 
 All version identifiers are pre-release examples and must change when archive bytes change. Do not overwrite the contents of the same immutable version.
 
@@ -40,12 +40,12 @@ After acceptance, copy the exact approved archives and SHA256SUMS into `uvse-mob
 {
   "dependencies": {
     "@uvse/nativekit": "file:../../vendor/uvse-nativekit-0.2.0-alpha.1.tgz",
-    "@uvse/nativekit-workflows": "file:../../vendor/uvse-nativekit-workflows-0.1.0.tgz",
-    "@uvse/nativekit-charts": "file:../../vendor/uvse-nativekit-charts-0.1.0.tgz",
-    "@uvse/nativekit-icons": "file:../../vendor/uvse-nativekit-icons-0.1.0.tgz",
-    "@uvse/nativekit-files": "file:../../vendor/uvse-nativekit-files-0.1.0.tgz",
-    "@uvse/nativekit-tree": "file:../../vendor/uvse-nativekit-tree-0.1.0.tgz",
-    "@uvse/nativekit-patterns": "file:../../vendor/uvse-nativekit-patterns-0.1.0.tgz"
+    "@uvse/nativekit-workflows": "file:../../vendor/uvse-nativekit-workflows-0.2.0-alpha.1.tgz",
+    "@uvse/nativekit-charts": "file:../../vendor/uvse-nativekit-charts-0.2.0-alpha.1.tgz",
+    "@uvse/nativekit-icons": "file:../../vendor/uvse-nativekit-icons-0.2.0-alpha.1.tgz",
+    "@uvse/nativekit-files": "file:../../vendor/uvse-nativekit-files-0.2.0-alpha.1.tgz",
+    "@uvse/nativekit-tree": "file:../../vendor/uvse-nativekit-tree-0.2.0-alpha.1.tgz",
+    "@uvse/nativekit-patterns": "file:../../vendor/uvse-nativekit-patterns-0.2.0-alpha.1.tgz"
   }
 }
 ```
@@ -89,3 +89,7 @@ The packer now creates ten tarballs. The baseline isolated Expo consumer install
 ## Gluestack source and CSS verification
 
 The core package is a pre-release `0.2.0-alpha.1` with 38 Gluestack component families, MIT attribution and a `styles.css` file. The isolated consumer test now derives exact archive filenames from each package manifest rather than assuming every package is version 0.1.0. It verifies the stylesheet is present, NativeWind v5/react-native-css and Gluestack dependencies are installed, and the Expo bundle can be exported. Run the full native build and device QA before publishing.
+
+## Shared CSS in isolated extension archives
+
+Supporting packages use Gluestack via public core exports, not ten Tailwind configurations. The core tarball ships `styles.css` and its `@source inline()` safelist for literal extension classes. A separate `pnpm verify:extension-style` guard checks consistency before packaging. Both Expo hosts import that stylesheet. The RC1 dependency pair and Expo SDK 58 still require a clean frozen install and real native-device acceptance.

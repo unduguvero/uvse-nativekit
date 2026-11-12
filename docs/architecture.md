@@ -25,7 +25,7 @@ Compact (<600 dp), medium (600–839 dp) and expanded (>=840 dp) based on **avai
 A NativeKit Button can request an action; it cannot approve one. Completed workflows/receipts must only reflect verified backend state. Pending synchronization is separately shown; no client-supplied role/tenant identifier can confer permission.
 
 ## Dependency upgrade policy
-Pin Expo SDK / React Native / React / SVG / Worklets and the exact NativeWind 5 RC0/react-native-css RC0 pair in each consuming app; the RC remains pre-production until validated. React and native packages must be singleton peers. Do not deep-import internal package files.
+Pin Expo SDK / React Native / React / SVG / Worklets and the exact NativeWind 5 RC1/react-native-css RC1 pair in each consuming app; the RC remains pre-production until validated. React and native packages must be singleton peers. Do not deep-import internal package files.
 
 ## Packaging
 Each package compiles TS/TSX to JavaScript and d.ts using tsc; npm pack creates .tgz. Validation must inspect packed exports and use an independent Metro consumer. See distribution guide.
@@ -48,3 +48,7 @@ The advanced fields, tables, overlays, error-boundaries, metrics and feedback li
 `@uvse/nativekit-patterns` is an independently packaged optional React Native + react-native-svg peer library. It imports theme tokens from core, sanitized local SVG geometry from generated TypeScript modules, and renders transparent pattern shapes as decoration underneath application content. It does not import a server, NativeWind compiler, image loader, canvas/raster library, or arbitrary untrusted XML. Ambient opacity is the default; stronger presets are explicit. App-level NativeKitProvider controls semantic theme mode and brand overrides.
 
 Core `variant-contract.ts` centralizes typed sizes, density, shape, tone and form validation recipe logic. Button, Card and TextField now consume these recipes. Subsequent component families will adopt only relevant dimensions. See docs/patterns.md and docs/variants.md.
+
+## Extension UI migration
+
+The source-first Gluestack layer belongs exclusively to `@uvse/nativekit`; supporting modules consume it through `@uvse/nativekit/ui/*` and add their specialized data logic. Every package now declares `>=0.2.0-alpha.1 <1.0.0` for the core. Tailwind v4 utilities from extensions are safelisted in the core stylesheet so optional pnpm isolated package locations cannot silently strip them. One Metro/PostCSS/NativeWind pipeline exists per consuming Expo app, not per library package. See `EXTENSION-MIGRATION.md`.
