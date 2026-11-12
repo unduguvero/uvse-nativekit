@@ -2,7 +2,7 @@
  * Explicit sources cover both workspace source imports and isolated packed consumers. */
 @source "./src/**/*.{ts,tsx}";
 @source "./lib/**/*.{js,jsx}";
-/* NativeWind native engine rejects :root.dark and :root.light selector overrides.
+/* NativeWind's native engine rejects class-based root theme selectors.
    Runtime palette switching uses NativeKitUIProvider vars() and Appearance. */
 /* Extension packages share NativeKit's one Tailwind build. These utilities are
  * safelisted because optional packages may be packed under pnpm's isolated layout.
