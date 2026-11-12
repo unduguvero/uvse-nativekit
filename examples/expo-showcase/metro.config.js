@@ -1,3 +1,5 @@
 const { getDefaultConfig } = require("expo/metro-config");
-// UI components have deterministic styles; no NativeWind source scanning required.
-module.exports = getDefaultConfig(__dirname);
+const { withNativewind } = require("nativewind/metro");
+const config = getDefaultConfig(__dirname);
+// NativeWind v5: CSS-first Tailwind 4. Keep Expo's workspace-aware resolver.
+module.exports = withNativewind(config);

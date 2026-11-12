@@ -1,0 +1,7 @@
+{
+  "componentsPath": "components/ui",
+  "style": "nativewind-v5",
+  "tailwind": {
+    "css": "global.css"
+  }
+}

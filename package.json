@@ -29,5 +29,10 @@
     "tsx": "^4.20.6",
     "typescript": "^5.9.3"
   },
-  "description": "Production-oriented React Native design system workspace for Undugu Vero"
+  "description": "Production-oriented React Native design system workspace for Undugu Vero",
+  "pnpm": {
+    "overrides": {
+      "lightningcss": "1.30.1"
+    }
+  }
 }

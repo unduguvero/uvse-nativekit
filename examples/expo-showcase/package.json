@@ -12,7 +12,9 @@
     "preandroid": "node ../../scripts/generate-uvse-icons.mjs",
     "preios": "node ../../scripts/generate-uvse-icons.mjs",
     "preweb": "node ../../scripts/generate-uvse-icons.mjs",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "gluestack:add": "gluestack-ui add",
+    "gluestack:check": "tsc --noEmit"
   },
   "dependencies": {
     "@uvse/nativekit": "workspace:*",
@@ -31,9 +33,16 @@
     "react-native-reanimated": "4.7.1",
     "react-native-safe-area-context": "~5.11.1",
     "react-native-svg": "15.16.0",
-    "react-native-worklets": "~0.13.0"
+    "react-native-worklets": "~0.13.0",
+    "@gluestack-ui/core": "^5.0.15",
+    "@gluestack-ui/utils": "^5.0.6",
+    "nativewind": "^5.0.0-preview.4",
+    "react-native-css": "^3.0.4"
   },
   "devDependencies": {
-    "babel-preset-expo": "~58.0.0"
+    "babel-preset-expo": "~58.0.0",
+    "tailwindcss": "^4.2.0",
+    "@tailwindcss/postcss": "^4.2.0",
+    "lightningcss": "1.30.1"
   }
 }

@@ -1,3 +1,84 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+@import "tailwindcss/utilities.css";
+@import "nativewind/theme";
+
+/* Adapted from the user-supplied HTML's named semantic roles. */
+@layer theme {
+  :root {
+    --primary: 36 100 154;
+    --primary-foreground: 255 255 255;
+    --background: 246 248 252;
+    --foreground: 21 38 57;
+    --card: 255 255 255;
+    --card-foreground: 21 38 57;
+    --popover: 255 255 255;
+    --popover-foreground: 21 38 57;
+    --secondary: 240 244 249;
+    --secondary-foreground: 21 38 57;
+    --muted: 240 244 249;
+    --muted-foreground: 109 123 141;
+    --border: 228 234 241;
+    --input: 228 234 241;
+    --accent: 232 242 252;
+    --accent-foreground: 36 100 154;
+    --destructive: 186 76 82;
+    --ring: 100 185 247;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --primary: 143 197 242;
+      --primary-foreground: 12 37 64;
+      --background: 13 27 42;
+      --foreground: 237 244 252;
+      --card: 20 38 58;
+      --card-foreground: 237 244 252;
+      --popover: 20 38 58;
+      --popover-foreground: 237 244 252;
+      --secondary: 27 48 70;
+      --secondary-foreground: 237 244 252;
+      --muted: 27 48 70;
+      --muted-foreground: 186 201 218;
+      --border: 43 65 88;
+      --input: 43 65 88;
+      --accent: 32 58 82;
+      --accent-foreground: 143 197 242;
+      --destructive: 255 158 158;
+      --ring: 143 197 242;
+    }
+  }
+  :root.light { --primary:36 100 154; --primary-foreground:255 255 255;
+    --background:246 248 252; --foreground:21 38 57; --card:255 255 255;
+    --card-foreground:21 38 57; --secondary:240 244 249;
+    --secondary-foreground:21 38 57; --muted:240 244 249;
+    --muted-foreground:109 123 141; --border:228 234 241;
+    --input:228 234 241; --accent:232 242 252; --accent-foreground:36 100 154;
+    --destructive:186 76 82; --ring:100 185 247; }
+  :root.dark { --primary:143 197 242; --primary-foreground:12 37 64;
+    --background:13 27 42; --foreground:237 244 252; --card:20 38 58;
+    --card-foreground:237 244 252; --secondary:27 48 70;
+    --secondary-foreground:237 244 252; --muted:27 48 70;
+    --muted-foreground:186 201 218; --border:43 65 88;
+    --input:43 65 88; --accent:32 58 82; --accent-foreground:143 197 242;
+    --destructive:255 158 158; --ring:143 197 242; }
+}
+@theme inline {
+  --color-primary: rgb(var(--primary));
+  --color-primary-foreground: rgb(var(--primary-foreground));
+  --color-background: rgb(var(--background));
+  --color-foreground: rgb(var(--foreground));
+  --color-card: rgb(var(--card));
+  --color-card-foreground: rgb(var(--card-foreground));
+  --color-popover: rgb(var(--popover));
+  --color-popover-foreground: rgb(var(--popover-foreground));
+  --color-secondary: rgb(var(--secondary));
+  --color-secondary-foreground: rgb(var(--secondary-foreground));
+  --color-muted: rgb(var(--muted));
+  --color-muted-foreground: rgb(var(--muted-foreground));
+  --color-border: rgb(var(--border));
+  --color-input: rgb(var(--input));
+  --color-accent: rgb(var(--accent));
+  --color-accent-foreground: rgb(var(--accent-foreground));
+  --color-destructive: rgb(var(--destructive));
+  --color-ring: rgb(var(--ring));
+}
