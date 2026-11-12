@@ -29,7 +29,8 @@ try {
   pkg.name = "nativekit-isolated-consumer";
   pkg.packageManager = "pnpm@12.9.1";
   for (const component of requiredVersions) {
-    const name = "uvse-" + component + "-0.1.0.tgz";
+    const sourceManifest = JSON.parse(readFileSync(join(root, "packages", component, "package.json"), "utf8"));
+    const name = "uvse-" + component + "-" + sourceManifest.version + ".tgz";
     const source = join(artifacts, name);
     if (!existsSync(source)) throw new Error("Missing archive: " + name);
     pkg.dependencies["@uvse/" + component] = "file:" + source;
@@ -59,7 +60,8 @@ try {
     const manifest = join(scratch, "node_modules", ...name.split("/"), "package.json");
     if (!existsSync(manifest)) throw new Error("Tarball not installed: " + name);
     const installed = JSON.parse(readFileSync(manifest, "utf8"));
-    if (installed.name !== name || installed.version !== "0.1.0") {
+    const sourceManifest = JSON.parse(readFileSync(join(root, "packages", component, "package.json"), "utf8"));
+    if (installed.name !== name || installed.version !== sourceManifest.version) {
       throw new Error("Unexpected package resolved for " + name);
     }
   }
