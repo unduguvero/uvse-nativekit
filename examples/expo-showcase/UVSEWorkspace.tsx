@@ -23,6 +23,7 @@ import { ReferenceHero as Hero, ReferenceMetric as Metric, ReferencePageIntro } 
 import { GluestackGallery } from "./GluestackGallery";
 import { AdvancedGallery } from "./AdvancedGallery";
 import { GraphicsGallery } from "./GraphicsGallery";
+import { WalletBalanceCard } from "./WalletBalanceCard";
 import { IdentityFilesGallery } from "./IdentityFilesGallery";
 import { PatternGallery } from "./PatternGallery";
 import { PeopleBrandGallery } from "./PeopleBrandGallery";
@@ -249,14 +250,9 @@ function Wallets({ preview }: { preview: (s: string) => void }) {
   const [reviewed, setReviewed] = useState(false);
   return <View style={{ gap: 18 }}>
     <Heading title="Community wallets" subtitle="All values and requests are synthetic showcase data" />
-    <View style={{ backgroundColor: "#153F43", borderRadius: 22, padding: 23, gap: 10 }}>
-      <NKText style={{ color: "#C7E8DD" }}>Combined wallet balance</NKText>
-      <NKText variant="display" style={{ color: "white", fontSize: 34 }}>KES 1,240,850</NKText>
-      <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-        <ShieldCheck color="#AEF2CC" size={16} />
-        <NKText variant="caption" style={{ color: "#CFEDE0" }}>Illustrative balance · not connected to M-Pesa</NKText>
-      </View>
-    </View>
+    <WalletBalanceCard balance={1240850} inflow={210450} outflow={34750}
+      onAction={action => preview(action.charAt(0).toUpperCase() + action.slice(1) +
+        " wallet action selected")} />
     <Card variant="outlined" style={{ gap: 12, borderRadius: 20 }}>
       <Heading title="Wallet overview" />
       {[["CBO operating wallet", "KES 865,000", "CBO"], ["Group savings wallets", "KES 375,850", "Groups"]]
@@ -530,7 +526,8 @@ function Workspace({ mode, onModeChange, palette, onPaletteChange }: Props) {
         key: item.id, label: item.id === "showcase" ? "Library" : item.label,
         icon: (active: boolean) => <StateIcon icon={item.icon}
           activeIcon={item.activeIcon} active={active} size={item.id === "wallets" ? 26 : 21}
-          color={item.id === "wallets" ? "#FFFFFF" : undefined} />,
+          color={item.id === "wallets" ? "#FFFFFF" : undefined}
+          activeColor={item.id === "wallets" ? "#FFFFFF" : undefined} />,
       }))} /> : null}
   </View>;
 }
