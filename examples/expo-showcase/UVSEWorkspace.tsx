@@ -409,31 +409,44 @@ function Workspace({ mode, onModeChange, palette, onPaletteChange }: Props) {
             <NKText variant="caption" tone="muted">Community Platform</NKText>
           </View>
         </View>
-        <NKText variant="caption" tone="muted" style={{ paddingHorizontal: 12, fontWeight: "700" }}>
-          COMMUNITY OPERATIONS
-        </NKText>
-        <View style={{ gap: 5 }}>
-          {NAV.map(item => {
+        {[
+          { label: "COMMUNITY", ids: ["overview", "communities", "people"] },
+          { label: "FINANCE & ACTIVITY", ids: ["wallets", "inbox"] },
+          { label: "WORKSPACE", ids: ["showcase", "settings"] },
+        ].map(group => <View key={group.label} style={{ gap: 3, marginTop: 8 }}>
+          <NKText variant="caption" tone="muted" style={{
+            paddingHorizontal: 12, marginBottom: 5, fontWeight: "800",
+            fontSize: 10, letterSpacing: 1.2,
+          }}>{group.label}</NKText>
+          {NAV.filter(item => group.ids.includes(item.id)).map(item => {
             const Icon = item.icon, selected = screen === item.id;
             return <Pressable key={item.id} onPress={() => changeScreen(item.id)}
               accessibilityRole="button" accessibilityState={{ selected }}
-              style={{ flexDirection: "row", alignItems: "center", gap: 13, minHeight: 44,
+              style={{ flexDirection: "row", alignItems: "center", gap: 11, minHeight: 44,
                 borderRadius: 10, paddingHorizontal: 11,
                 backgroundColor: selected ? t.colors.secondary : "transparent" }}>
-              <Icon size={19} color={selected ? t.colors.primary : t.colors.muted} />
-              <NKText variant="label" style={{ color: selected ? t.colors.primary : t.colors.muted }}>
-                {item.label}
-              </NKText>
+              <Icon size={18} color={selected ? t.colors.primary : t.colors.muted} />
+              <NKText variant="label" style={{ fontSize: 12.5,
+                color: selected ? t.colors.primary : t.colors.muted,
+                fontWeight: selected ? "800" : "600" }}>{item.label}</NKText>
+              {item.id === "wallets" ? <View style={{ marginLeft: "auto",
+                backgroundColor: t.colors.warning + "19", borderRadius: 7,
+                paddingHorizontal: 6, paddingVertical: 2 }}>
+                <NKText variant="caption" style={{ color: t.colors.warning, fontSize: 10 }}>3</NKText>
+              </View> : null}
             </Pressable>;
           })}
-        </View>
+        </View>)}
         <View style={{ flex: 1 }} />
-        <View style={{ padding: 13, borderRadius: 14, backgroundColor: t.colors.inset, gap: 7 }}>
-          <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-            <CircleHelp size={18} color={t.colors.primary} />
-            <NKText variant="label">Showcase mode</NKText>
+        <View style={{ borderTopWidth: 1, borderColor: t.colors.border,
+          paddingTop: 15, paddingHorizontal: 4, flexDirection: "row",
+          alignItems: "center", gap: 10 }}>
+          <Initials text="UC" size={36} />
+          <View style={{ flex: 1, gap: 2 }}>
+            <NKText variant="label" style={{ fontSize: 12 }}>Umoja Community CBO</NKText>
+            <NKText variant="caption" tone="muted">Preview workspace</NKText>
           </View>
-          <NKText variant="caption" tone="muted">Sample data, not a live UVSE account.</NKText>
+          <View style={{ width: 7, height: 7, borderRadius: 7, backgroundColor: "#2BB981" }} />
         </View>
       </View> : null}
       <View style={{ flex: 1, minWidth: 0 }}>
@@ -441,8 +454,8 @@ function Workspace({ mode, onModeChange, palette, onPaletteChange }: Props) {
           borderBottomWidth: 1, borderColor: t.colors.border, flexDirection: "row", alignItems: "center", gap: 12 }}>
           {!tablet ? <UVSESymbol size={38} /> : null}
           <View style={{ flex: 1, gap: 2 }}>
-            <NKText variant="caption" tone="muted">{tablet ? "UNDUGU VERO  /  WORKSPACE" : "UNDUGU VERO"}</NKText>
-            <NKText variant="heading" style={{ fontSize: tablet ? 19 : 17 }}>{current.label}</NKText>
+            <NKText variant="caption" tone="muted">{tablet ? "Workspace   /   " + current.label : "UNDUGU VERO"}</NKText>
+            {!tablet ? <NKText variant="heading" style={{ fontSize: 17 }}>{current.label}</NKText> : null}
           </View>
           <Pressable onPress={() => setSearch(v => !v)} accessibilityRole="button"
             accessibilityLabel="Search workspace" style={{ minHeight: 44, minWidth: 44,
