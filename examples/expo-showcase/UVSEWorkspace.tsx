@@ -328,7 +328,7 @@ function Wallets({ preview }: { preview: (s: string) => void }) {
       </Button>
     </Card>
     <Card variant="outlined" style={{ gap: 12, borderRadius: 20 }}>
-      <Heading title="Transfer preview" subtitle="Internal transfers have no fees in the proposed UVSE policy" />
+      <Heading title="Transfer preview" subtitle="Demonstration only — actual fees and approval rules come from the API" />
       <NKText variant="label">Amount (KES)</NKText>
       <TextInput value={amount} onChangeText={setAmount} keyboardType="decimal-pad"
         placeholder="Enter amount" placeholderTextColor={t.colors.muted}
@@ -336,7 +336,7 @@ function Wallets({ preview }: { preview: (s: string) => void }) {
         style={{ minHeight: 50, borderColor: t.colors.border, borderWidth: 1,
           borderRadius: 12, paddingHorizontal: 14, color: t.colors.foreground }} />
       <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
-        <NKText tone="muted">Internal transfer fee</NKText><NKText variant="label">KES 0.00</NKText>
+        <NKText tone="muted">Applicable fee</NKText><NKText variant="label">Calculated by server</NKText>
       </View>
       <Button variant="secondary" onPress={() => preview("Transfer draft of KES " + (amount || "0") + " — not submitted")}>
         Preview transfer
