@@ -1,20 +1,20 @@
 # Consumption contract
 
 The host app provides:
-- NativeKitProvider with a semantic theme adapter and system light/dark state.
-- ToastProvider at app-shell scope; its top placement must be reviewed with safe-area handling in the host.
+- NativeKitUIProvider, the standard root host for Gluestack, NativeKit themes, overlays, toast context and system light/dark behavior.
+- A SafeAreaProvider at app-shell scope; pass safe-area insets to NativeKitUIProvider toastTopInset/toastBottomInset when needed.
 - Secure auth/session storage, route navigation and app services; none are imported by NativeKit.
 - Native fonts registered by app; do not distribute font binaries from this kit.
 - Expo or bare React Native peer dependencies, plus optional react-native-svg/lucide peer modules for graphical packages.
 - A full-screen overlay or portal strategy where appropriate.
 
 Example:
-    import { NativeKitProvider, ToastProvider, Button } from "@uvse/nativekit";
+    import { NativeKitUIProvider, Button } from "@uvse/nativekit";
     import { Stepper } from "@uvse/nativekit-workflows";
 
 The modules are compiled to lib/ and packed locally. Do not deep-import source paths. No API client or tenant/branch role headers belong in NativeKit.
 
-NativeWind: host may configure v4; core components use semantic RN styles and do not depend on Tailwind scans. ClassName customization in packed components is still an unimplemented acceptance target.
+NativeWind v5 RC0 + react-native-css v3.1 RC0 are required by the source-first Gluestack component layer. Host CSS must import @uvse/nativekit/styles.css after Tailwind v4 and NativeWind imports. The package stylesheet includes explicit src/lib @source directives. See docs/GLUESTACK-NATIVEWIND-V5.md.
 
 Advanced imports: `SelectField`, `MultiSelectField`, `VirtualizedDataTable`, `CommandPalette`, `NotificationCenter`, `ShimmerSkeleton` from `@uvse/nativekit`; `DonutChart`, `GradientButton`, `ImageOverlayCard` from `@uvse/nativekit-charts`; `ResumePrompt`, `GuidedTour`, `ApprovalPanel`, `JobProgressCard` from `@uvse/nativekit-workflows`. Date/time fields require a host-supplied native picker callback. ToastProvider accepts topInset and exposes `notify`, `update`, `dismiss`, `clear`. See docs/advanced-components.md.
 
@@ -32,3 +32,7 @@ Install `@uvse/nativekit-patterns` as an optional ninth `.tgz` alongside `react-
 - BrandProvider supports `logoRenderer` for a fully theme-aware SVG. `@uvse/nativekit-brand-uvse` supplies the user's UVSESymbol but is OPTIONAL and is not a tenant logo default.
 - Use ButtonGroup, AvatarGroup, PeopleDirectory and WidgetGrid to build dashboards and organization views. App/API owns identity, memberships, permissions, invitations, paging and confirmed metrics.
 - For product/operations screens continue to use server-authorized entity data; widget and avatar status values are UI-only representations.
+
+## Critical: new Gluestack package contracts
+
+Direct subpaths include `@uvse/nativekit/ui/button`, `/ui/card`, `/ui/input`, `/ui/checkbox`, `/ui/modal` and the other source-owned component families. Do not create duplicate UI copies inside the host app. Import package CSS once at the host entrypoint; pin NativeWind 5.0.0-rc.0 with react-native-css 3.1.0-rc.0 and lightningcss 1.30.1. This is still a prerelease stack, requiring real native verification.

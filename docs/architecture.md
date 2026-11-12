@@ -1,6 +1,6 @@
 # Architecture and repository boundaries
 
-The nativekit repository is a **pnpm workspace used to build distributable libraries**, not a dependency of any one UVSE app. Two separately built Expo applications reside in uvse-mobile, outside this repository.
+The nativekit repository is a **pnpm workspace used to build distributable libraries**, not a dependency of any one UVSE app. There are no production consumers yet. Future UVSE mobile applications can consume verified, versioned artifacts from this repository.
 
 ## Dependency direction
 - @uvse/nativekit: React + React Native peer dependencies; semantic theme and state primitives.
@@ -9,14 +9,14 @@ The nativekit repository is a **pnpm workspace used to build distributable libra
 - @uvse/nativekit-icons: peers on core and lucide-react-native / react-native-svg.
 - examples/expo-showcase: development-only host depending on workspace builds.
 
-Core components rely on RN StyleSheet/inline semantic values for correct tarball consumption without requiring Tailwind source scanning. The showcase enables NativeWind v4 for app-level utility classes. Custom className prop support is **not yet complete** and must not be advertised.
+Core components now use source-first Gluestack v5 primitives with NativeWind v5 and Tailwind v4; explicit lib class scanning is published in `@uvse/nativekit/styles.css`. React/RN remain peers; optional domain workflows and graphical modules extend the component foundation.
 
 ## Responsibility matrix
 - NativeKit: visual state, theme, generic controls, interaction patterns and accessibility.
 - NativeKit-workflows: pure transition rules and visual workflow controller; does not persist or authorize.
 - UVSE design-tokens: brand JSON and generated native adapter (future task).
 - UVSE mobile app packages: app branding, auth sessions, typed API client, navigation, offline drafts and use-case orchestration.
-- FastAPI backend: identity, authorization, organizations, stock, sale/payment, till concurrency, audit and authoritative workflow completion.
+- FastAPI backend: identity, authorization, organizations, community organizations, membership, wallet funds, approvals, audit and authoritative workflow completion.
 
 ## Responsive model
 Compact (<600 dp), medium (600–839 dp) and expanded (>=840 dp) based on **available logical width** rather than device type. App shell can use bottom navigation or a rail/sidebar; components must also honor accessibility font scaling and orientation changes.
@@ -25,12 +25,12 @@ Compact (<600 dp), medium (600–839 dp) and expanded (>=840 dp) based on **avai
 A NativeKit Button can request an action; it cannot approve one. Completed workflows/receipts must only reflect verified backend state. Pending synchronization is separately shown; no client-supplied role/tenant identifier can confer permission.
 
 ## Dependency upgrade policy
-Pin compatible Expo SDK / React Native / React / SVG / worklets / NativeWind versions for each consuming app. Prefer stable NativeWind v4 until a tested v5 production migration exists. React and native packages must be singleton peers. Do not deep-import internal package files.
+Pin Expo SDK / React Native / React / SVG / Worklets and the exact NativeWind 5 RC0/react-native-css RC0 pair in each consuming app; the RC remains pre-production until validated. React and native packages must be singleton peers. Do not deep-import internal package files.
 
 ## Packaging
 Each package compiles TS/TSX to JavaScript and d.ts using tsc; npm pack creates .tgz. Validation must inspect packed exports and use an independent Metro consumer. See distribution guide.
 
-Optional NativeWind v4 integration: `require('@uvse/nativekit/nativewind')` provides a Tailwind v3 static fallback preset for consumer utility classes. It is **not** a runtime theme adapter, and className overrides of packed library components require separate acceptance testing.
+NativeWind v5 is now the core styling engine. The old v4 Tailwind preset export was removed; package consumers import `@uvse/nativekit/styles.css` through Tailwind v4 and use `NativeKitUIProvider` for runtime semantic palettes.
 
 ## Advanced package design
 The advanced fields, tables, overlays, error-boundaries, metrics and feedback live in core. SVG charts and image/gradient graphics live in the optional charts package (react-native-svg peer). Workflow draft schemas and conditional journey definitions live in workflows. See docs/advanced-components.md for exact scope, adapters and unresolved production gaps. The showcase is on Expo 57.0.23+ / RN 0.86.3; check Expo's current SDK 58 migration separately rather than upgrading both apps untested.
