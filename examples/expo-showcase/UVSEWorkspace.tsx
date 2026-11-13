@@ -14,7 +14,7 @@ import {
 import {
   BrandProvider, Button, Card, NativeKitUIProvider, NKText, OTPInput, PasswordField,
   ProgressBar, StateView, SwitchField, Tabs, NavigationBar, useNativeKitMode, useNativeKitTheme,
-  useToast, uvseBrandColors, type PaletteSelection, type ThemePreference,
+  useToast, type PaletteSelection, type ThemePreference,
 } from "@uvse/nativekit";
 import { StateIcon } from "@uvse/nativekit-icons";
 import { LineChart } from "@uvse/nativekit-charts";
@@ -434,9 +434,10 @@ function Workspace({ mode, onModeChange, palette, onPaletteChange }: Props) {
               style={{ flexDirection: "row", alignItems: "center", gap: 11, minHeight: 44,
                 borderRadius: 10, paddingHorizontal: 11,
                 backgroundColor: selected ? t.colors.secondary : "transparent" }}>
-              <StateIcon icon={item.icon} activeIcon={item.activeIcon} active={selected} size={18} />
+              <StateIcon icon={item.icon} activeIcon={item.activeIcon} active={selected}
+                size={18} activeColor={t.colors.onSecondary} />
               <NKText variant="label" style={{ fontSize: 12.5,
-                color: selected ? t.colors.primary : t.colors.muted,
+                color: selected ? t.colors.onSecondary : t.colors.muted,
                 fontWeight: selected ? "800" : "600" }}>{item.label}</NKText>
               {item.id === "wallets" ? <View style={{ marginLeft: "auto",
                 backgroundColor: t.colors.warning + "19", borderRadius: 7,
@@ -529,7 +530,8 @@ function Workspace({ mode, onModeChange, palette, onPaletteChange }: Props) {
       items={mobileNav.map(item => ({
         key: item.id, label: item.id === "showcase" ? "Library" : item.label,
         icon: (active: boolean) => <StateIcon icon={item.icon}
-          activeIcon={item.activeIcon} active={active} size={21} />,
+          activeIcon={item.activeIcon} active={active} size={21}
+          activeColor={t.colors.onSecondary} />,
       }))} /> : null}
   </View>;
 }
@@ -546,10 +548,10 @@ export default function UVSEWorkspace() {
   const systemMode = useColorScheme();
   const dark = mode === "dark" || (mode === "system" && systemMode === "dark");
   if (!fontsLoaded && !fontError) {
-    return <View style={{ flex: 1, backgroundColor: dark ? uvseBrandColors.blindForest : uvseBrandColors.whiteChalk,
+    return <View style={{ flex: 1, backgroundColor: dark ? "#0F1A16" : "#EAF3EE",
       alignItems: "center", justifyContent: "center", gap: 14 }}>
       <UVSESymbol size={60} />
-      <Text style={{ fontSize: 14, color: dark ? uvseBrandColors.ivory : uvseBrandColors.basaltBlack }}>
+      <Text style={{ fontSize: 14, color: dark ? "#F4F7F4" : "#1C1F1D" }}>
         Preparing your community workspace...
       </Text>
     </View>;
