@@ -3,6 +3,7 @@
  * This source contains no CSS global variables, side effects, or runtime I/O.
  */
 import type { NativeKitTheme, ThemeMode, ThemeOverride } from "./theme";
+import { uvseBrandColors as brand } from "./uvse-brand";
 
 export const paletteCatalog = {
   "palette-1": {
@@ -727,7 +728,8 @@ export const paletteCatalog = {
   }
 } as const;
 export type PaletteId = keyof typeof paletteCatalog;
-export type PaletteSelection = "default" | PaletteId;
+/** "default" is retained as a legacy alias for UVSE, so callers migrate without a visual regression. */
+export type PaletteSelection = "default" | "uvse" | "classic-blue" | PaletteId;
 export const paletteIds: readonly PaletteId[] = Object.keys(paletteCatalog) as PaletteId[];
 export type PaletteSwatch = { readonly name: string; readonly hex: string; readonly shades: Readonly<Record<string,string>> };
 
@@ -752,6 +754,64 @@ export function readableTextColor(background:string):"#000000"|"#FFFFFF" {
   return contrastRatio(background,"#000000")>=contrastRatio(background,"#FFFFFF")?"#000000":"#FFFFFF";
 }
 export function getPalette(id:PaletteId) { return paletteCatalog[id]; }
+/** Exact UVSE colors from design-tokens. Derive only missing UI semantic roles.
+ * Source's alpha border roles are converted to opaque hex for NativeWind vars(). */
+function uvseBrandOverrides(mode: ThemeMode): ThemeOverride {
+  if (mode === "dark") {
+    return { colors: {
+      canvas: brand.blindForest,
+      surface: brand.norfolkGreen,
+      raised: brand.fenceGreen,
+      inset: brand.pineNight,
+      foreground: brand.ivory,
+      muted: brand.radiantDawn,
+      primary: brand.sneezeweeds,
+      onPrimary: brand.basaltBlack,
+      secondary: brand.fenceGreen,
+      onSecondary: brand.ivory,
+      border: mixHex(brand.blindForest, brand.radiantDawn, 0.2),
+      borderStrong: mixHex(brand.blindForest, brand.radiantDawn, 0.35),
+      focus: brand.sneezeweeds,
+      skeleton: mixHex(brand.fenceGreen, brand.norfolkGreen, 0.4),
+      overlay: "rgba(15, 38, 27, 0.76)",
+    } };
+  }
+  return { colors: {
+    canvas: brand.whiteChalk,
+    surface: brand.white,
+    raised: brand.macadamiaBeige,
+    inset: brand.radiantDawn,
+    foreground: brand.basaltBlack,
+    muted: "#5B625E", // semanticColors.muted from @uvse/design-tokens.
+    primary: brand.emeraldGreen,
+    onPrimary: brand.white,
+    secondary: brand.radiantDawn,
+    onSecondary: brand.basaltBlack,
+    border: mixHex(brand.whiteChalk, brand.seaGrey, 0.24),
+    borderStrong: mixHex(brand.whiteChalk, brand.seaGrey, 0.55),
+    focus: brand.emeraldGreen,
+    skeleton: mixHex(brand.radiantDawn, brand.whiteChalk, 0.5),
+    overlay: "rgba(18, 34, 26, 0.78)",
+  } };
+}
+
+/** Preserve the blue showroom exactly as it appeared before UVSE became the default. */
+function classicBlueOverrides(mode: ThemeMode): ThemeOverride {
+  return { colors: mode === "dark" ? {
+    primary: "#8FC5F2", onPrimary: "#0C2540", secondary: "#203A52",
+    onSecondary: "#EDF4FC", canvas: "#0D1B2A", surface: "#14263A",
+    raised: "#1B3046", inset: "#1B3046", foreground: "#EDF4FC",
+    muted: "#BAC9DA", border: "#2B4158", borderStrong: "#52708C",
+    focus: "#8FC5F2",
+  } : {
+    primary: "#24649A", onPrimary: "#FFFFFF", secondary: "#E8F2FC",
+    onSecondary: "#24649A", canvas: "#F6F8FC", surface: "#FFFFFF",
+    raised: "#FFFFFF", inset: "#F0F4F9", foreground: "#152639",
+    muted: "#6D7B8D", border: "#E4EAF1", borderStrong: "#BFCFDF",
+    focus: "#64B9F7",
+  } };
+}
+
 /**
  * Derive a complete semantic theme from the five source swatches.
  *
@@ -763,7 +823,8 @@ export function getPalette(id:PaletteId) { return paletteCatalog[id]; }
 export function resolvePaletteOverrides(
   id: PaletteSelection, mode: ThemeMode, _base: NativeKitTheme,
 ): ThemeOverride {
-  if (id === "default") return {};
+  if (id === "uvse" || id === "default") return uvseBrandOverrides(mode);
+  if (id === "classic-blue") return classicBlueOverrides(mode);
   const [primarySwatch, accentSwatch, softSwatch, depthSwatch] = paletteCatalog[id].swatches;
   const dark = mode === "dark";
   const canvas = dark
