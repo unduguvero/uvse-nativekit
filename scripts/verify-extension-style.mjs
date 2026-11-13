@@ -7,7 +7,7 @@ const core = join(root, "packages", "nativekit");
 const css = readFileSync(join(core, "styles.css"), "utf8");
 const folders = [
   "nativekit-workflows", "nativekit-files", "nativekit-tree",
-  "nativekit-patterns", "nativekit-brand-mianni", "nativekit-charts",
+  "nativekit-patterns", "nativekit-brand-uvse", "nativekit-charts",
   "nativekit-icons", "nativekit-motion", "nativekit-a11y",
 ];
 function filesUnder(folder) {
