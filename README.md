@@ -4,25 +4,26 @@ A Gluestack UI v5 source-first TypeScript design system for **Undugu Vero** Andr
 
 > **Release status: pre-release migration branch.** Workspace builds, strict typechecks/tests, the SDK 58 lockfile check, and packed Android/iOS Expo exports pass. CI, final native APK/device checks and full visual/accessibility acceptance are still release gates. Do not tag or publish as production-ready until the gates in [STATUS.md](STATUS.md) are green.
 
-## UVSE brand palette (default)
+## UVSE Refined palette (default)
 
-NativeKit now starts with **UVSE**, using a local, source-attributed snapshot
-of all 24 original colors from
-[`uvse-design-tokens`](https://github.com/miannilisso/uvse-design-tokens/blob/main/src/palette.json).
-The light scheme uses Emerald Green, White Chalk, White and Macadamia Beige;
-the dark scheme uses Sneezeweeds Gold, Blind Forest, Norfolk Green and Ivory.
-Semantic status tokens remain independent and the existing fonts stay
-IBM Plex Sans / Inter / Fira Code.
+NativeKit starts with **UVSE Refined**, a contrast-first semantic mapping
+inspired by the reference screens: pale mint pages, white cards, dark green
+featured surfaces, and restrained gold highlights. Dark mode uses distinct
+forest-green layers and clear foreground/muted text.
 
-**Classic Blue** preserves the previous blue showroom colors as an alternate
-palette. All eight supplied numbered palettes are unchanged. The legacy
-`palette="default"` value is supported as an alias for `"uvse"`, but is no
-longer shown in the appearance picker. Both `NativeKitProvider` and
-`NativeKitUIProvider` use `"uvse"` when a palette is omitted.
+The exact 24 primitive UVSE colors originally copied from
+[`uvse-design-tokens`](https://github.com/miannilisso/uvse-design-tokens/blob/main/src/palette.json)
+are still available through `uvseBrandColors`. The refined UI shades are
+**derived semantic choices**, not changes to the upstream source palette.
 
-This is a deliberate *copy* of brand primitives, not an installed
-cross-repository dependency. Refresh `src/theme/uvse-brand.ts` when the
-design-token upstream changes and rerun the brand contract tests.
+**Classic Blue** preserves the earlier blue showroom appearance, and all eight
+numbered palettes remain unchanged. `palette="default"` is still an alias
+for `"uvse"`. Runtime switching uses NativeKitUIProvider and NativeWind
+`vars()`; `accent/onAccent` is a separate semantic highlight pair.
+Showcase fonts remain IBM Plex Sans / Inter / Fira Code.
+
+See [UVSE Refined palette specification](docs/UVSE-REFINED-PALETTE.md)
+for exact light/dark colors, contrast requirements and Android visual QA.
 
 ## Package inventory
 
