@@ -2,7 +2,7 @@ import React, { useMemo } from "react";
 import { Pressable, View, useWindowDimensions, type ViewStyle } from "react-native";
 import Svg, { Circle, Defs, LinearGradient, Path, Rect, Stop } from "react-native-svg";
 import { ArrowRight, ArrowUpRight, CalendarClock, CheckCircle2, UsersRound } from "lucide-react-native";
-import { useNativeKitTheme, NKText } from "@uvse/nativekit";
+import { useNativeKitTheme, useNativeKitMode, mixHex, readableTextColor, NKText } from "@uvse/nativekit";
 import { Box } from "@uvse/nativekit/ui/box";
 import { Card as GluestackCard } from "@uvse/nativekit/ui/card";
 import { Button as GluestackButton, ButtonText } from "@uvse/nativekit/ui/button";
@@ -28,34 +28,44 @@ const contours = Array.from({ length: 48 }, (_, i) => {
     18 + n * 16, row * 1.7 + n * .11);
 });
 
-function HeroGraphic() {
+function HeroGraphic({ start, middle, end, contourColor }: {
+  start: string; middle: string; end: string; contourColor: string;
+}) {
   return <Svg width="100%" height="100%" preserveAspectRatio="xMidYMid slice"
     viewBox="0 0 1120 250" style={{ position: "absolute", top: 0, left: 0, right: 0, bottom: 0 }}
     pointerEvents="none">
     <Defs>
-      <LinearGradient id="uvse-overview-hero" x1="0" y1="0" x2="1" y2=".35">
-        <Stop offset="0" stopColor="#17416A" />
-        <Stop offset=".54" stopColor="#256B9F" />
-        <Stop offset="1" stopColor="#2B9D9F" />
+      <LinearGradient id="uvse-overview-hero" x1="0" y1="0" x2="100%" y2="35%">
+        <Stop offset="0" stopColor={start} />
+        <Stop offset="54%" stopColor={middle} />
+        <Stop offset="1" stopColor={end} />
       </LinearGradient>
     </Defs>
     <Rect width="1120" height="250" fill="url(#uvse-overview-hero)" />
     {contours.map((d, i) => <Path key={i} d={d}
-      stroke="#A4D6E0" strokeWidth={i % 3 === 0 ? 1.7 : 1.05}
+      stroke={contourColor} strokeWidth={i % 3 === 0 ? 1.7 : 1.05}
       opacity={i % 4 === 0 ? .26 : .16} fill="none" />)}
-    <Circle cx="1070" cy="36" r="89" opacity=".06" fill="#FFFFFF" />
+    <Circle cx="1070" cy="36" r="89" opacity={0.06} fill="#FFFFFF" />
   </Svg>;
 }
 
 export function ReferenceHero({ onExplore }: { onExplore: () => void }) {
   const { width } = useWindowDimensions();
+  const t = useNativeKitTheme();
+  const dark = useNativeKitMode() === "dark";
+  const heroStart = dark ? mixHex(t.colors.canvas, t.colors.primary, 0.30)
+    : mixHex(t.colors.foreground, t.colors.primary, 0.58);
+  const heroMiddle = mixHex(heroStart, t.colors.focus, 0.18);
+  const heroEnd = mixHex(heroStart, t.colors.focus, 0.22);
   const expanded = width >= 1020;
   return <Box className="relative overflow-hidden rounded-2xl" style={{ minHeight: expanded ? 195 : 208 }}>
-    <HeroGraphic />
+    <HeroGraphic start={heroStart} middle={heroMiddle}
+      end={heroEnd} contourColor={readableTextColor(heroStart)} />
     <View style={{ minHeight: expanded ? 195 : 208, padding: expanded ? 25 : 20,
       flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 18 }}>
       <View style={{ flex: 1, gap: 10, maxWidth: 610 }}>
-        <GluestackText className="text-[10px] tracking-[2px] font-extrabold uppercase text-[#C9E9FA]">
+        <GluestackText className="text-[10px] tracking-[2px] font-extrabold uppercase"
+          style={{ color: "#FFFFFF" }}>
           TODAY'S COMMUNITY WORKSPACE
         </GluestackText>
         <NKText variant="title" style={{ color: "#FFFFFF", fontSize: expanded ? 27 : 22,
@@ -66,8 +76,9 @@ export function ReferenceHero({ onExplore }: { onExplore: () => void }) {
           Groups, people and financial workflows stay connected across your community.
         </NKText>
         <GluestackButton onPress={onExplore} variant="outline" size="sm"
-          className="mt-2 self-start border-0 bg-white rounded-xl min-h-11 px-4">
-          <ButtonText className="text-[#17416A] text-xs font-bold">Explore communities</ButtonText>
+          className="mt-2 self-start border-0 rounded-xl min-h-11 px-4"
+          style={{ backgroundColor: t.colors.foreground }}>
+          <ButtonText className="text-xs font-bold" style={{ color: t.colors.canvas }}>Explore communities</ButtonText>
         </GluestackButton>
       </View>
       {expanded ? <View style={{ alignItems: "flex-end", gap: 7, paddingLeft: 25,
@@ -90,7 +101,7 @@ export function ReferenceMetric({ label, value, detail, icon: Icon, tone, width 
   const t = useNativeKitTheme();
   return <GluestackCard className="bg-card border-border rounded-2xl p-4 gap-3"
     style={{ width, minWidth: 150, flexGrow: 1, minHeight: 143,
-      shadowColor: "#1C3750", shadowOpacity: .055, shadowRadius: 15,
+      shadowColor: t.colors.foreground, shadowOpacity: .055, shadowRadius: 15,
       shadowOffset: { width: 0, height: 5 }, elevation: 2 }}>
     <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
       <NKText variant="caption" tone="muted" style={{ fontSize: 11 }}>{label}</NKText>
