@@ -60,6 +60,21 @@ corepack pnpm --filter @uvse/nativekit-showcase exec expo install --check
 corepack pnpm --filter @uvse/nativekit-showcase exec expo start --clear
 ```
 
+## 2026-11-13 UVSE brand palette as the default
+
+- Copied all 24 primitive colors from `uvse-design-tokens` commit `34bc989`
+  into `src/theme/uvse-brand.ts` (no cross-repository package dependency).
+- Introduced named `uvse` and `classic-blue` palette choices. UVSE is the
+  provider and showcase default; `default` aliases UVSE for compatibility.
+- Preserved the exact former blue showroom colors as Classic Blue and kept all
+  eight numbered palettes unchanged.
+- Default light/dark CSS fallback is UVSE green/cream/gold; NativeWind `vars()`
+  still handles runtime palette changes, and typography stays IBM Plex Sans,
+  Inter and Fira Code.
+- Static source and contrast regression checks are updated. **Fresh local
+  `pnpm verify`, Expo bundling and Samsung visual QA remain to be run against
+  this change**. Earlier passing runs were for prior commits.
+
 ## Known blockers
 
 1. **Frozen installation/CI:** the SDK 58 pnpm lockfile was regenerated and `expo install --check` passed; verify a clean frozen install and scheduled CI jobs.
