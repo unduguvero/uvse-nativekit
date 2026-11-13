@@ -14,6 +14,7 @@ test("primary/onPrimary pair meets normal text contrast in both modes",()=>{
   for(const id of paletteIds)for(const mode of ["light","dark"] as const){
     const t=createTheme(mode);const colors=resolvePaletteOverrides(id,mode,t).colors!;
     assert.ok(contrastRatio(colors.primary!,colors.onPrimary!)>=4.5,id+" "+mode);
+    assert.ok(contrastRatio(colors.accent!,colors.onAccent!)>=4.5,id+" accent "+mode);
     assert.equal(colors.danger,undefined);
   }
 });
@@ -78,37 +79,66 @@ test("UVSE palette copies all 24 design-token swatches with the expected brand a
   assert.equal(uvseBrandColors.ivory, "#FDFDD0");
 });
 
-test("UVSE semantic color roles use the copied brand colors in light/dark", () => {
-  const brand = uvseBrandColors;
+test("UVSE Refined maps soft mint/white and deep forest surfaces in light/dark", () => {
   const expected = {
-    light: { canvas: brand.whiteChalk, surface: brand.white,
-      raised: brand.macadamiaBeige, inset: brand.radiantDawn,
-      foreground: brand.basaltBlack, primary: brand.emeraldGreen,
-      onPrimary: brand.white, secondary: brand.radiantDawn },
-    dark: { canvas: brand.blindForest, surface: brand.norfolkGreen,
-      raised: brand.fenceGreen, inset: brand.pineNight,
-      foreground: brand.ivory, primary: brand.sneezeweeds,
-      onPrimary: brand.basaltBlack, secondary: brand.fenceGreen },
+    light: {
+      canvas: "#EAF3EE", surface: "#FFFFFF", raised: "#F7FAF8",
+      inset: "#EDF2EF", foreground: "#1C1F1D", muted: "#55635C",
+      primary: "#0F6A4F", onPrimary: "#FFFFFF",
+      secondary: "#DDEAE3", onSecondary: "#184536",
+      accent: "#D4A72C", onAccent: "#1C1F1D",
+      border: "#D4E0D8", borderStrong: "#758F80", focus: "#0F6A4F",
+      skeleton: "#DDE8E1",
+    },
+    dark: {
+      canvas: "#0F1A16", surface: "#152722", raised: "#1D332C",
+      inset: "#12211D", foreground: "#F4F7F4", muted: "#C7D4CC",
+      primary: "#3FA37C", onPrimary: "#08110E",
+      secondary: "#234238", onSecondary: "#F4F7F4",
+      accent: "#E1B63A", onAccent: "#1C1F1D",
+      border: "#274238", borderStrong: "#749582", focus: "#5AC497",
+      skeleton: "#2B453A",
+    },
   } as const;
+
   for (const mode of ["light", "dark"] as const) {
     const base = createTheme(mode);
     const overrides = resolvePaletteOverrides("uvse", mode, base);
     const c = createTheme(mode, overrides).colors;
+
     for (const [role, color] of Object.entries(expected[mode])) {
       assert.equal(c[role as keyof typeof c], color, mode + ": " + role);
     }
-    assert.ok(contrastRatio(c.foreground, c.canvas) >= 4.5);
-    assert.ok(contrastRatio(c.foreground, c.surface) >= 4.5);
-    assert.ok(contrastRatio(c.foreground, c.raised) >= 4.5);
-    assert.ok(contrastRatio(c.muted, c.canvas) >= 4.5);
-    assert.ok(contrastRatio(c.muted, c.surface) >= 4.5);
-    assert.ok(contrastRatio(c.primary, c.onPrimary) >= 4.5);
-    assert.ok(contrastRatio(c.secondary, c.onSecondary) >= 4.5);
+
+    // WCAG AA text contrast across every major surface, including inputs.
+    for (const surface of ["canvas", "surface", "raised", "inset"] as const) {
+      assert.ok(contrastRatio(c.foreground, c[surface]) >= 4.5,
+        mode + ": foreground on " + surface);
+      assert.ok(contrastRatio(c.muted, c[surface]) >= 4.5,
+        mode + ": muted on " + surface);
+    }
+    for (const [ink, bg] of [
+      [c.onPrimary, c.primary],
+      [c.onSecondary, c.secondary],
+      [c.onAccent, c.accent],
+    ] as const) {
+      assert.ok(contrastRatio(ink, bg) >= 4.5,
+        mode + ": unreadable action or selected-state text");
+    }
+    // An essential input boundary must be perceptible on white and inset cards.
+    for (const bg of [c.surface, c.inset]) {
+      assert.ok(contrastRatio(c.borderStrong, bg) >= 3,
+        mode + ": insufficient input boundary contrast");
+    }
+    assert.notEqual(c.canvas, c.surface, mode + ": canvas and cards must differ");
+    assert.notEqual(c.surface, c.raised, mode + ": cards and elevated panels must differ");
+    assert.notEqual(c.secondary, c.inset, mode + ": selection must differ from input");
     assert.deepEqual(resolvePaletteOverrides("default", mode, base), overrides,
-      "Legacy default selection should alias the new UVSE brand palette");
+      "Legacy default selection should alias UVSE Refined");
+
     for (const status of ["success", "warning", "danger", "info"] as const) {
       assert.equal(c[status], base.colors[status],
-        mode + ": critical status colors stay semantic");
+        mode + ": safety status colors must stay semantic");
     }
   }
 });
