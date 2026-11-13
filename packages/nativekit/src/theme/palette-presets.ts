@@ -754,44 +754,50 @@ export function readableTextColor(background:string):"#000000"|"#FFFFFF" {
   return contrastRatio(background,"#000000")>=contrastRatio(background,"#FFFFFF")?"#000000":"#FFFFFF";
 }
 export function getPalette(id:PaletteId) { return paletteCatalog[id]; }
-/** Exact UVSE colors from design-tokens. Derive only missing UI semantic roles.
- * Source's alpha border roles are converted to opaque hex for NativeWind vars(). */
+/** UVSE Refined: the 24 source swatches stay intact; these are semantic UI
+ * roles tuned for accessible mint/white surfaces, deep-green feature areas,
+ * and restrained gold accents. No CSS mode selectors or runtime dependencies. */
 function uvseBrandOverrides(mode: ThemeMode): ThemeOverride {
   if (mode === "dark") {
     return { colors: {
-      canvas: brand.blindForest,
-      surface: brand.norfolkGreen,
-      raised: brand.fenceGreen,
-      inset: brand.pineNight,
-      foreground: brand.ivory,
-      muted: brand.radiantDawn,
-      primary: brand.sneezeweeds,
-      onPrimary: brand.basaltBlack,
-      secondary: brand.fenceGreen,
-      onSecondary: brand.ivory,
-      border: mixHex(brand.blindForest, brand.radiantDawn, 0.2),
-      borderStrong: mixHex(brand.blindForest, brand.radiantDawn, 0.35),
-      focus: brand.sneezeweeds,
-      skeleton: mixHex(brand.fenceGreen, brand.norfolkGreen, 0.4),
-      overlay: "rgba(15, 38, 27, 0.76)",
+      canvas: "#0F1A16",
+      surface: "#152722",
+      raised: "#1D332C",
+      inset: "#12211D",
+      foreground: "#F4F7F4",
+      muted: "#C7D4CC",
+      primary: "#3FA37C",
+      onPrimary: "#08110E",
+      secondary: "#234238",
+      onSecondary: "#F4F7F4",
+      accent: "#E1B63A",
+      onAccent: brand.basaltBlack,
+      border: "#274238",
+      borderStrong: "#749582",
+      focus: "#5AC497",
+      skeleton: "#2B453A",
+      overlay: "rgba(0, 10, 6, 0.72)",
     } };
   }
   return { colors: {
-    canvas: brand.whiteChalk,
+    canvas: "#EAF3EE",
     surface: brand.white,
-    raised: brand.macadamiaBeige,
-    inset: brand.radiantDawn,
+    raised: "#F7FAF8",
+    inset: "#EDF2EF",
     foreground: brand.basaltBlack,
-    muted: "#5B625E", // semanticColors.muted from @uvse/design-tokens.
-    primary: brand.emeraldGreen,
+    muted: "#55635C",
+    primary: "#0F6A4F",
     onPrimary: brand.white,
-    secondary: brand.radiantDawn,
-    onSecondary: brand.basaltBlack,
-    border: mixHex(brand.whiteChalk, brand.seaGrey, 0.24),
-    borderStrong: mixHex(brand.whiteChalk, brand.seaGrey, 0.55),
-    focus: brand.emeraldGreen,
-    skeleton: mixHex(brand.radiantDawn, brand.whiteChalk, 0.5),
-    overlay: "rgba(18, 34, 26, 0.78)",
+    secondary: "#DDEAE3",
+    onSecondary: "#184536",
+    accent: "#D4A72C",
+    onAccent: brand.basaltBlack,
+    border: "#D4E0D8",
+    // Essential input and selection boundaries need 3:1 contrast.
+    borderStrong: "#758F80",
+    focus: "#0F6A4F",
+    skeleton: "#DDE8E1",
+    overlay: "rgba(12, 32, 25, 0.58)",
   } };
 }
 
@@ -861,6 +867,8 @@ export function resolvePaletteOverrides(
       canvas, surface, raised, inset, foreground, muted,
       primary, onPrimary: readableTextColor(primary),
       secondary, onSecondary: readableTextColor(secondary),
+      accent: accentSwatch.shades[dark ? "300" : "700"],
+      onAccent: readableTextColor(accentSwatch.shades[dark ? "300" : "700"]),
       border, borderStrong, focus, skeleton, overlay,
     },
   };
