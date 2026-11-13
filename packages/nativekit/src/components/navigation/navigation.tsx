@@ -70,22 +70,23 @@ export function Tabs({ items, value, onChange, variant = "underline", size = "md
     })}
   </ScrollView>;
 }
-/** A dock variant keeps a single center action visually dominant without
- * making navigation state or financial behavior part of NativeKit. */
+/** Equal-sized bottom navigation destinations with a whole-item selected state.
+ * The icon and label sit within the same rounded selection surface, and every
+ * item—including the center item—has identical dimensions and alignment.
+ * Route selection stays controlled by the host application. */
 export function NavigationBar({ items, value, onChange, vertical = false,
-  variant = "standard", prominentKey, prominentColor, bottomInset = 0
+  variant = "standard", bottomInset = 0,
 }: NavigationProps & {
-  vertical?: boolean; variant?: "standard" | "dock"; prominentKey?: string;
-  prominentColor?: string; bottomInset?: number;
+  vertical?: boolean; variant?: "standard" | "dock"; bottomInset?: number;
 }) {
   const t = useNativeKitTheme();
   const dock = variant === "dock" && !vertical;
   return <View accessibilityRole="tablist" style={{
     flexDirection: vertical ? "column" : "row",
-    alignItems: dock ? "flex-end" : undefined,
-    gap: dock ? 2 : t.spacing.xs,
-    paddingHorizontal: dock ? 7 : t.spacing.sm,
-    paddingTop: dock ? 13 : t.spacing.sm,
+    alignItems: dock ? "stretch" : undefined,
+    gap: dock ? 4 : t.spacing.xs,
+    paddingHorizontal: dock ? 8 : t.spacing.sm,
+    paddingTop: dock ? 8 : t.spacing.sm,
     paddingBottom: dock ? Math.max(bottomInset, 8) + 5 : t.spacing.sm,
     backgroundColor: t.colors.surface,
     borderColor: t.colors.border,
@@ -95,40 +96,31 @@ export function NavigationBar({ items, value, onChange, vertical = false,
   }}>
     {items.map(item => {
       const selected = value === item.key;
-      const prominent = dock && item.key === prominentKey;
       const glyph = renderNavigationIcon(item, selected);
       return <Pressable key={item.key} accessibilityRole="tab" disabled={item.disabled}
         accessibilityLabel={item.label}
         accessibilityState={{ selected, disabled: item.disabled }} onPress={() => onChange(item.key)}
-        style={{ flex: vertical ? undefined : 1, alignItems: "center",
-          justifyContent: "center", minHeight: dock ? 58 : 48,
-          paddingVertical: dock ? 3 : t.spacing.sm,
-          borderRadius: dock ? 15 : t.radius.md,
-          gap: prominent ? 4 : 3,
-          opacity: item.disabled ? 0.45 : 1,
-          backgroundColor: dock ? "transparent" :
-            selected ? t.colors.secondary : "transparent" }}>
-        <View style={prominent ? {
-          width: 58, height: 58, borderRadius: 29,
-          transform: [{ translateY: -13 }],
-          marginBottom: -13,
-          backgroundColor: prominentColor ?? t.colors.primary,
-          borderWidth: 4, borderColor: t.colors.surface,
+        style={({ pressed }) => ({
+          flex: vertical ? undefined : 1,
           alignItems: "center", justifyContent: "center",
-          elevation: 6, shadowColor: "#091C29", shadowOpacity: 0.18,
-          shadowRadius: 9, shadowOffset: { width: 0, height: 3 },
-        } : {
-          minWidth: dock ? 46 : 28, minHeight: dock ? 33 : 28,
+          minHeight: dock ? 68 : 48,
+          paddingVertical: dock ? 7 : t.spacing.sm,
+          paddingHorizontal: dock ? 2 : t.spacing.xs,
+          borderRadius: dock ? t.radius.lg : t.radius.md,
+          gap: dock ? 5 : 3,
+          opacity: item.disabled ? 0.45 : pressed ? 0.8 : 1,
+          // Selection is on the entire tab, not just the icon container.
+          backgroundColor: selected ? t.colors.secondary : "transparent",
+        })}>
+        <View style={{
+          minWidth: dock ? 34 : 28, minHeight: dock ? 30 : 28,
           alignItems: "center", justifyContent: "center",
-          borderRadius: 12,
-          backgroundColor: dock && selected ? t.colors.secondary : "transparent",
         }}>
           {glyph}
         </View>
         <NKText variant="caption" numberOfLines={1} style={{
           fontSize: dock ? 10 : 12,
-          color: prominent ? t.colors.foreground :
-            selected ? t.colors.primary : t.colors.muted,
+          color: selected ? t.colors.primary : t.colors.muted,
           textAlign: "center",
         }}>{item.label}</NKText>
       </Pressable>;
