@@ -14,10 +14,10 @@
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-foreground.png",
         "monochromeImage": "./assets/adaptive-monochrome.png",
-        "backgroundColor": "#24649A"
+        "backgroundColor": "#004F2E"
       }
     },
     "icon": "./assets/icon.png",
-    "backgroundColor": "#F6F8FC"
+    "backgroundColor": "#EAF3EE"
   }
 }

@@ -3,7 +3,8 @@ import { existsSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
-import { uvseBrandColors } from "../src/theme/uvse-brand";
+import { resolvePaletteOverrides } from "../src/theme/palette-presets";
+import { createTheme } from "../src/theme/theme";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const text = (relative: string) => readFileSync(join(root, relative), "utf8");
@@ -33,22 +34,31 @@ test("NativeWind 5 and React Native CSS are an exact RC pair", () => {
   assert.ok(manifest.sideEffects.includes("./styles.css"));
   assert.ok(!manifest.exports["./nativewind"]);
 });
-test("Tailwind v4 scans compiled output and reflects UVSE brand fallbacks", () => {
+test("Tailwind scans compiled output and matches UVSE Refined light/dark variables", () => {
   const css = text("styles.css");
   assert.match(css, /@source "\.\/lib\/\*\*/);
   assert.match(css, /@source "\.\/src\/\*\*/);
-  // Verify both light and dark fallbacks against the canonical copied tokens,
-  // rather than hard-coding the former Classic Blue RGB value.
-  const rgbChannels = (hex: string) =>
-    [1, 3, 5].map(index => parseInt(hex.slice(index, index + 2), 16)).join(" ");
-  for (const [name, cssVar, hex] of [
-    ["UVSE light primary", "--primary", uvseBrandColors.emeraldGreen],
-    ["UVSE light background", "--background", uvseBrandColors.whiteChalk],
-    ["UVSE dark primary", "--primary", uvseBrandColors.sneezeweeds],
-    ["UVSE dark background", "--background", uvseBrandColors.blindForest],
-  ] as const) {
-    assert.ok(css.includes(`${cssVar}: ${rgbChannels(hex)};`),
-      `Missing ${name} fallback in NativeWind stylesheet`);
+  const lightRule = css.match(/:root\s*\{([^}]+)\}/)?.[1];
+  const darkRule = css.match(/@media\s*\(prefers-color-scheme:\s*dark\)[\s\S]*?:root\s*\{([^}]+)\}/)?.[1];
+  assert.ok(lightRule && darkRule, "Missing native-safe light/dark CSS fallbacks");
+  const rgb = (hex: string) =>
+    [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16)).join(" ");
+  for (const mode of ["light", "dark"] as const) {
+    const c = createTheme(mode, resolvePaletteOverrides("uvse", mode, createTheme(mode))).colors;
+    const rule = mode === "dark" ? darkRule : lightRule;
+    for (const [cssRole, semantic] of [
+      ["primary", "primary"], ["primary-foreground", "onPrimary"],
+      ["background", "canvas"], ["foreground", "foreground"],
+      ["card", "surface"], ["popover", "raised"],
+      ["secondary", "secondary"], ["secondary-foreground", "onSecondary"],
+      ["muted", "inset"], ["muted-foreground", "muted"],
+      ["accent", "accent"], ["accent-foreground", "onAccent"],
+      ["border", "border"], ["input", "borderStrong"],
+      ["ring", "focus"],
+    ] as const) {
+      assert.ok(rule.includes(`--${cssRole}: ${rgb(c[semantic])};`),
+        `${mode} CSS role ${cssRole} diverged from UVSE Refined`);
+    }
   }
   assert.match(css, /--color-primary:/);
 });

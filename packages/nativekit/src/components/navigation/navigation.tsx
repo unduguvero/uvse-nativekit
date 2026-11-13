@@ -62,8 +62,9 @@ export function Tabs({ items, value, onChange, variant = "underline", size = "md
             ? <View>{renderNavigationIcon(item, selected)}</View> : null}
           <NKText variant="label" style={{
             color:variant==="capsule"&&selected?t.colors.onPrimary:
-              selected&&variant!=="underline"?t.colors.primary
-              :selected?t.colors.foreground:t.colors.muted,
+              selected&&variant==="pill"?t.colors.onSecondary:
+              selected&&variant==="segmented"?t.colors.foreground
+              :selected?t.colors.primary:t.colors.muted,
           }}>{item.label}</NKText>
         </View>
       </Pressable>;
@@ -120,7 +121,7 @@ export function NavigationBar({ items, value, onChange, vertical = false,
         </View>
         <NKText variant="caption" numberOfLines={1} style={{
           fontSize: dock ? 10 : 12,
-          color: selected ? t.colors.primary : t.colors.muted,
+          color: selected ? t.colors.onSecondary : t.colors.muted,
           textAlign: "center",
         }}>{item.label}</NKText>
       </Pressable>;

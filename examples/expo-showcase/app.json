@@ -6,7 +6,7 @@
     "version": "0.1.0",
     "orientation": "default",
     "userInterfaceStyle": "automatic",
-    "backgroundColor": "#F6F8F6",
+    "backgroundColor": "#EAF3EE",
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.unduguvero.nativekit.showcase"
@@ -17,7 +17,7 @@
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-foreground.png",
         "monochromeImage": "./assets/adaptive-monochrome.png",
-        "backgroundColor": "#24649A"
+        "backgroundColor": "#004F2E"
       }
     },
     "icon": "./assets/icon.png"

@@ -9,21 +9,29 @@ The original UVSE-specific vector identity is available only in optional @uvse/n
 
 The 30 mobile.zip JPEGs were studied for visual direction: minimal login/register, welcome/onboarding, people and avatar stacks, finance-style KPI widgets, category cards, verification code inputs and confirmation sheets. Do not ship those source reference images as library artwork.
 
-## Default UVSE palette and former blue theme (2026-11-13)
+## UVSE Refined default and Classic Blue (2026-11-13)
 
-- **UVSE (default)** copies all 24 primitive colors from
-  [`@uvse/design-tokens`](https://github.com/miannilisso/uvse-design-tokens/blob/main/src/palette.json)
-  at upstream commit `34bc989`. Brand semantics use White Chalk and Emerald Green
-  in light mode, Blind Forest and Sneezeweeds Gold in dark mode. Missing UI-only
-  roles (focus borders, skeleton, secondary) are derived from these colors.
-- **Classic Blue** is the earlier blue showcase theme renamed and retained as
-  a selectable palette. The eight previously supplied palettes remain unchanged.
-- The old `palette="default"` API is supported as a compatibility alias for UVSE.
-  Providers default to `palette="uvse"`; appearance picker shows names.
-- Typography stays IBM Plex Sans / Inter / Fira Code in the showcase; the older
-  design-token typography definitions have not been substituted.
-- Generic NativeKit theme primitives and status semantics remain available.
-  The static CSS fallback uses UVSE colors and runtime NativeWind `vars()`
-  continues to handle palette/mode switching without importing web-only CSS.
-- Token colors are **copied intentionally**, not linked to a package runtime
-  dependency. Changes upstream require manual snapshot refresh and tests.
+The default `uvse` palette now uses **UVSE Refined** semantic assignments:
+pale mint (`#EAF3EE`) canvas, white card surfaces, forest-green hero/actions,
+distinct raised/inset layers, and a restrained gold `accent/onAccent` pair.
+Dark mode uses deep forest canvas (`#0F1A16`) with progressively lighter
+card/raised surfaces, mint actions and light text.
+
+All 24 immutable source brand swatches remain copied exactly from
+[`uvse-design-tokens`](https://github.com/miannilisso/uvse-design-tokens/blob/main/src/palette.json),
+upstream commit `34bc989`; the semantic values are independent,
+accessibility-driven adaptations, not an upstream palette rewrite.
+
+`classic-blue` retains the previous blue showroom mapping. The eight
+previously supplied numbered palettes and legacy `palette="default"` alias
+remain available. The default theme name remains `uvse`.
+
+Selected navigation now uses its `onSecondary` foreground, gold charts and
+wallet actions use `accent/onAccent`, and logo strokes pick contrast-aware
+ink. Runtime NativeWind `vars()` stays authoritative for palette switching;
+the CSS light/dark fallback reflects the same UVSE Refined values.
+
+IBM Plex Sans / Inter / Fira Code remain the showcase font stack.
+
+See [UVSE-REFINED-PALETTE.md](UVSE-REFINED-PALETTE.md) for all semantic
+values, intent, contrast thresholds and Android QA instructions.

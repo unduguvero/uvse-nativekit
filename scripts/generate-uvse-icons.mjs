@@ -49,9 +49,10 @@ function icon(kind) {
       const p = row + 1 + 4 * x;
       if (kind === "icon") {
         const hue = clamp((px + py) / 128);
-        raw[p] = Math.round(29 + 20 * hue);
-        raw[p+1] = Math.round(75 + 73 * hue);
-        raw[p+2] = Math.round(122 + 42 * hue);
+        // Green gradient from UVSE design-tokens Emerald to Refined primary.
+        raw[p] = Math.round(0 + 15 * hue);
+        raw[p+1] = Math.round(79 + 27 * hue);
+        raw[p+2] = Math.round(46 + 33 * hue);
         raw[p+3] = 255;
       } else {
         raw[p] = 255; raw[p+1] = 255; raw[p+2] = 255; raw[p+3] = 0;

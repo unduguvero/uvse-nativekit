@@ -6,7 +6,7 @@ import { GluestackUIProvider } from "../ui/gluestack-ui-provider";
 import { ToastProvider, type ToastPlacement } from "../components/feedback/feedback";
 
 /** Convert a semantic hex color to Tailwind-compatible `R G B` channel values. */
-function channels(color: string, fallback = "36 100 154"): string {
+function channels(color: string, fallback = "15 106 79"): string {
   const hex = color.trim().replace(/^#/, "");
   if (/^[a-f\d]{3}$/i.test(hex)) {
     return [...hex].map(ch => parseInt(ch + ch, 16)).join(" ");
@@ -36,8 +36,8 @@ function TokenScope({ children }: { children: React.ReactNode }) {
       "--secondary-foreground": channels(c.onSecondary),
       "--muted": channels(c.inset),
       "--muted-foreground": channels(c.muted),
-      "--accent": channels(c.secondary),
-      "--accent-foreground": channels(c.onSecondary),
+      "--accent": channels(c.accent),
+      "--accent-foreground": channels(c.onAccent),
       "--border": channels(c.border),
       "--input": channels(c.borderStrong),
       "--ring": channels(c.focus),

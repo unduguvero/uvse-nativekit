@@ -109,11 +109,13 @@ function ParticipationRing({ panel, colors }: { panel: AnalyticsPanel; colors: r
 /** Editorial data-visualisation study. All figures are intentionally synthetic. */
 export function AnalyticsDesignCard() {
   const t = useNativeKitTheme();
+  // Distinct green, gold, blue and teal. Legends also show explicit values.
+  // Semantic colors keep all selectable palettes theme-aware.
   const colors = [
     t.colors.primary,
-    t.colors.focus,
-    mixHex(t.colors.primary, t.colors.foreground, 0.38),
-    mixHex(t.colors.primary, t.colors.canvas, 0.58),
+    t.colors.accent,
+    t.colors.info,
+    mixHex(t.colors.info, t.colors.success, 0.55),
   ];
   const [filter, setFilter] = useState<PanelKey>("members");
   const panel = panels[filter];
