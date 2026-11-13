@@ -75,6 +75,21 @@ corepack pnpm --filter @uvse/nativekit-showcase exec expo start --clear
   `pnpm verify`, Expo bundling and Samsung visual QA remain to be run against
   this change**. Earlier passing runs were for prior commits.
 
+## UVSE Refined contrast refresh — 2026-11-13
+
+- Responding to the Samsung contrast screenshots and green/white/gold UI references,
+  revised the default UVSE light/dark semantic mappings to mint canvas, white
+  cards, deep forest/green elevated layers, and a dedicated gold accent pair.
+- Preserved all 24 UVSE source brand swatches, Classic Blue and Palette 1–8.
+- NativeWind CSS fallbacks, selected nav contrast, wallet action highlight,
+  analytics chart colors, generated launcher icons and logo stroke contrast
+  now follow the refreshed roles.
+- Contrast regression contracts cover body/muted text and action ink at >=4.5:1
+  and strong input boundaries at >=3:1 against their intended surfaces.
+- **Not yet device-validated:** full `pnpm verify`, Expo builds, and fresh
+  Samsung screenshots are release acceptance gates. See
+  [UVSE Refined spec](docs/UVSE-REFINED-PALETTE.md).
+
 ## Known blockers
 
 1. **Frozen installation/CI:** the SDK 58 pnpm lockfile was regenerated and `expo install --check` passed; verify a clean frozen install and scheduled CI jobs.
