@@ -54,7 +54,9 @@ responsible for a top-level SafeAreaProvider if using safe-area-aware components
 
 ## Expo host stylesheet
 
-The consumer owns one `global.css`. Do **not** copy Tailwind tokens into every
+On web, the consumer owns `global.css`; Android/iOS should load a separate
+`global.native.css` without Tailwind's browser-only Preflight reset.
+Do **not** copy Tailwind tokens into every
 app or use a Tailwind v3 configuration.
 
 ```css
@@ -71,6 +73,22 @@ so classes inside compiled component packages are discoverable.
 
 The core package declares `styles.css` as a side-effectful asset. Do not
 remove this from `files` or set `sideEffects: false` globally.
+
+### Platform-specific Expo style entrypoints
+
+Both Expo examples now use `App.tsx` for Android/iOS and `App.web.tsx` for web.
+The native entrypoint imports `global.native.css` and intentionally omits
+`tailwindcss/preflight.css`; the web entry retains that reset in `global.css`.
+Both retain Tailwind theme/utilities, `nativewind/theme` and
+`@uvse/nativekit/styles.css`, so live palette variables remain active.
+
+React Native cannot implement web-only Preflight declarations such as
+`cursor`, `appearance`, `grid-template-columns` or `border-collapse`.
+Do not silence `react-native-css` warnings wholesale; investigate remaining
+unsupported utilities instead. The hero SVG gradient also uses valid
+percentage offsets and coordinates.
+
+
 
 ## Required host setup
 

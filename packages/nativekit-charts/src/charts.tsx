@@ -46,7 +46,7 @@ export function GradientPanel({
 }: { children: React.ReactNode; colors?: readonly [string, string]; radius?: number; padding?: number }) {
   const t = useNativeKitTheme();
   const start = colors?.[0] ?? t.colors.primary;
-  const end = colors?.[1] ?? t.colors.info;
+  const end = colors?.[1] ?? t.colors.focus;
   return <View className="relative overflow-hidden" style={{ borderRadius: radius, padding }}>
     <Svg pointerEvents="none" style={{ position: "absolute", width: "100%", height: "100%" }}>
       <Defs><LinearGradient id="nk-fill" x1="0%" y1="0%" x2="100%" y2="100%">

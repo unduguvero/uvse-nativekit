@@ -11,7 +11,7 @@ export function GradientBackground({ children, colors, angle = "diagonal",
 }) {
   const t = useNativeKitTheme();
   const start = colors?.[0] ?? t.colors.primary;
-  const end = colors?.[1] ?? t.colors.info;
+  const end = colors?.[1] ?? t.colors.focus;
   // An independent SVG id prevents gradients in adjacent cards from colliding.
   const id = "nk-gradient-" + useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const [size, setSize] = useState({ width: 0, height: 0 });

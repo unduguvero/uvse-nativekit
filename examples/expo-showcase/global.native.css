@@ -1,0 +1,13 @@
+/* Native only: browser preflight is intentionally absent. Web uses global.css. */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css";
+@import "nativewind/theme";
+@import "@uvse/nativekit/styles.css";
+
+/* Expo Fonts are loaded in UVSEWorkspace before these named families render. */
+@theme inline {
+  --font-sans: "Inter_400Regular";
+  --font-body: "Inter_400Regular";
+  --font-heading: "IBMPlexSans_700Bold";
+  --font-mono: "FiraCode_400Regular";
+}

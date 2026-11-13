@@ -7,7 +7,7 @@ const core = join(root, "packages", "nativekit");
 const css = readFileSync(join(core, "styles.css"), "utf8");
 const folders = [
   "nativekit-workflows", "nativekit-files", "nativekit-tree",
-  "nativekit-patterns", "nativekit-brand-uvse", "nativekit-charts",
+  "nativekit-patterns", "nativekit-brand-mianni", "nativekit-charts",
   "nativekit-icons", "nativekit-motion", "nativekit-a11y",
 ];
 function filesUnder(folder) {
@@ -57,9 +57,18 @@ for (const app of ["expo-showcase", "native-integrations"]) {
   const pkg = JSON.parse(readFileSync(join(dir, "package.json"), "utf8"));
   assert.equal(pkg.dependencies.nativewind, "5.0.0-rc.1");
   assert.equal(pkg.dependencies["react-native-css"], "3.1.0-rc.1");
-  assert.match(readFileSync(join(dir, "global.css"), "utf8"), /@uvse\/nativekit\/styles.css/);
+  const webCss = readFileSync(join(dir, "global.css"), "utf8");
+  const nativeCss = readFileSync(join(dir, "global.native.css"), "utf8");
+  for (const content of [webCss, nativeCss]) {
+    assert.match(content, /@uvse\/nativekit\/styles.css/);
+    assert.match(content, /@import "nativewind\/theme"/);
+    assert.match(content, /@import "tailwindcss\/utilities.css"/);
+  }
+  assert.match(webCss, /@import "tailwindcss\/preflight.css"/);
+  assert.doesNotMatch(nativeCss, /@import "tailwindcss\/preflight.css"/);
   assert.match(readFileSync(join(dir, "metro.config.js"), "utf8"), /withNativewind/);
-  assert.match(readFileSync(join(dir, "App.tsx"), "utf8"), /global.css/);
+  assert.match(readFileSync(join(dir, "App.tsx"), "utf8"), /global\.native\.css/);
+  assert.match(readFileSync(join(dir, "App.web.tsx"), "utf8"), /global\.css/);
 }
 console.log("Extension styling: " + folders.length + " packages, " + scanned +
   " TSX files, " + styledFiles + " styled files, " + declared.size +

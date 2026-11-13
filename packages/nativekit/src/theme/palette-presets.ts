@@ -752,20 +752,55 @@ export function readableTextColor(background:string):"#000000"|"#FFFFFF" {
   return contrastRatio(background,"#000000")>=contrastRatio(background,"#FFFFFF")?"#000000":"#FFFFFF";
 }
 export function getPalette(id:PaletteId) { return paletteCatalog[id]; }
-export function resolvePaletteOverrides(id: PaletteSelection,mode:ThemeMode,base:NativeKitTheme):ThemeOverride {
-  if(id==="default")return {};
-  const {swatches}=paletteCatalog[id];
-  const primary=swatches[0]!.shades[mode==="dark"?"300":"700"];
-  const accent=swatches[1]!.shades[mode==="dark"?"300":"700"];
-  const inset=swatches[2]!.shades[mode==="dark"?"800":"100"];
-  const secondary=swatches[1]!.shades[mode==="dark"?"800":"100"];
-  // Accent is decorative. Error/warning/success retain semantic status colors.
-  return {colors:{
-    primary, onPrimary:readableTextColor(primary),
-    focus:accent, secondary:mixHex(base.colors.secondary,secondary,mode==="dark"?0.28:0.55),
-    onSecondary:base.colors.foreground,
-    inset:mixHex(base.colors.inset,inset,mode==="dark"?0.24:0.30),
-    border:mixHex(base.colors.border,secondary,0.18),
-    skeleton:mixHex(base.colors.skeleton,secondary,0.12),
-  }};
+/**
+ * Derive a complete semantic theme from the five source swatches.
+ *
+ * Before this change, choosing a palette only recolored primary/secondary
+ * accents. Canvas, cards, text and elevated surfaces kept the blue defaults,
+ * making the picker look ineffective. All decorative surface roles now follow
+ * the selected palette for both appearances; status colors remain independent.
+ */
+export function resolvePaletteOverrides(
+  id: PaletteSelection, mode: ThemeMode, _base: NativeKitTheme,
+): ThemeOverride {
+  if (id === "default") return {};
+  const [primarySwatch, accentSwatch, softSwatch, depthSwatch] = paletteCatalog[id].swatches;
+  const dark = mode === "dark";
+  const canvas = dark
+    ? mixHex(depthSwatch.shades["950"], primarySwatch.shades["950"], 0.5)
+    : mixHex(softSwatch.shades["100"], primarySwatch.shades["50"], 0.35);
+  const surface = dark
+    ? mixHex(depthSwatch.shades["900"], primarySwatch.shades["900"], 0.42)
+    : mixHex("#FFFFFF", softSwatch.shades["50"], 0.84);
+  const raised = dark
+    ? mixHex(depthSwatch.shades["800"], accentSwatch.shades["900"], 0.4)
+    : mixHex("#FFFFFF", accentSwatch.shades["50"], 0.78);
+  const inset = dark
+    ? mixHex(depthSwatch.shades["950"], softSwatch.shades["900"], 0.48)
+    : mixHex(softSwatch.shades["100"], accentSwatch.shades["100"], 0.48);
+  const foreground = dark
+    ? mixHex("#FFFFFF", softSwatch.shades["50"], 0.7)
+    : mixHex("#111827", depthSwatch.shades["950"], 0.62);
+  const primary = primarySwatch.shades[dark ? "300" : "700"];
+  const secondary = dark
+    ? mixHex(depthSwatch.shades["800"], accentSwatch.shades["800"], 0.4)
+    : mixHex(accentSwatch.shades["100"], softSwatch.shades["100"], 0.36);
+  const border = dark
+    ? mixHex(depthSwatch.shades["700"], accentSwatch.shades["700"], 0.4)
+    : mixHex(depthSwatch.shades["200"], softSwatch.shades["100"], 0.6);
+  const borderStrong = mixHex(border, foreground, dark ? 0.2 : 0.24);
+  const focus = accentSwatch.shades[dark ? "300" : "700"];
+  const muted = mixHex(foreground, dark ? surface : canvas, 0.38);
+  const skeleton = mixHex(inset, raised, 0.5);
+  const overlayChannels = channels(dark ? canvas : foreground);
+  const overlay = `rgba(${overlayChannels.join(", ")}, ${dark ? 0.72 : 0.5})`;
+
+  return {
+    colors: {
+      canvas, surface, raised, inset, foreground, muted,
+      primary, onPrimary: readableTextColor(primary),
+      secondary, onSecondary: readableTextColor(secondary),
+      border, borderStrong, focus, skeleton, overlay,
+    },
+  };
 }

@@ -22,6 +22,44 @@ Updated 2026-11-12. **Not production certified. CI, iOS/tablet, accessibility an
 | Security and accessibility | Guidelines supplied; implementation partially inherited | Manual WCAG review, no secret logging, dependency audit |
 | Visual QA | Not run on physical tablet/iPhone | Snapshot gallery and real devices, light/dark, 200% font |
 
+## 2026-11-13 cross-kit parity synchronization
+
+Ported the post-migration styling and navigation fixes from
+`miannilisso/mianni-nativekit` main (`f997de2`) onto the
+`sync/mianni-parity-20261113` branch.
+
+- Palette 1–8 now set all semantic canvas/surface/raised/inset, text,
+  primary/secondary, border/focus, skeleton and overlay roles in light/dark,
+  with unchanged status semantics. The palette picker no longer affects only
+  accents, including in analytics, hero, group composer and onboarding.
+- The final user-approved phone dock has equal-sized icons and touch targets,
+  a rounded background covering **icon and label**, no raised center action,
+  and reactive active colors. The navigation icon test uses the visible
+  `NKText` label, not the earlier accessibility prop.
+- Both Expo examples separate native `global.native.css` (no browser
+  Preflight reset) from web `global.css`, while preserving Tailwind theme,
+  NativeWind, Gluestack and palette variables.
+- Repaired hero SVG gradient percentage values, followed dynamic token
+  colors in chart defaults, and added status-bar mode contrast.
+- Preserved UVSE's CBO/group sample data, original Undugu Vero identity and
+  visual assets. No Mianni brand data is transferred to the UVSE kit.
+- Updated source assertions, generated component registry API and visual QA.
+
+**Verification status:** Changes are committed on a synchronization branch
+but no fresh `pnpm verify`, Expo typecheck, packed consumer test or Android
+device recheck has yet been performed on this new UVSE head. Earlier UVSE and
+Mianni acceptance results describe their earlier commits; they are not proof
+for this synchronization branch. CI, iOS, tablet and accessibility are still
+release gates.
+
+```bash
+corepack pnpm install --frozen-lockfile
+corepack pnpm verify
+corepack pnpm --filter @uvse/nativekit-showcase typecheck
+corepack pnpm --filter @uvse/nativekit-showcase exec expo install --check
+corepack pnpm --filter @uvse/nativekit-showcase exec expo start --clear
+```
+
 ## Known blockers
 
 1. **Frozen installation/CI:** the SDK 58 pnpm lockfile was regenerated and `expo install --check` passed; verify a clean frozen install and scheduled CI jobs.
