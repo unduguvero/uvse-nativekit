@@ -14,7 +14,7 @@ export interface NativeKitProviderProps {
   children: React.ReactNode;
   /** "system" tracks the operating system setting, light/dark are explicit. */
   mode?: ThemePreference;
-  /** Palette changes semantic accent tokens; semantic success/error/warning remain independent. */
+  /** A palette themes all canvas/surface/text/accent tokens; safety status colors remain independent. */
   palette?: PaletteSelection;
   overrides?: ThemeOverride;
 }
