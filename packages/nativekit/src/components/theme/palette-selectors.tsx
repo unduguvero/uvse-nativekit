@@ -3,6 +3,7 @@ import { Pressable, ScrollView, View } from "react-native";
 import { NKText } from "../layouts/surface";
 import { useNativeKitTheme, type ThemePreference } from "../../providers/provider";
 import { paletteCatalog, paletteIds, type PaletteSelection } from "../../theme/palette-presets";
+import { uvseBrandColors } from "../../theme/uvse-brand";
 export function ThemeModeSelector({value,onChange}:{
   value:ThemePreference;onChange:(next:ThemePreference)=>void;
 }) {
@@ -22,24 +23,31 @@ export function PaletteSelector({value,onChange,includeDefault=true}:{
   value:PaletteSelection;onChange:(palette:PaletteSelection)=>void;includeDefault?:boolean;
 }) {
   const t=useNativeKitTheme();
-  const ids:PaletteSelection[]=includeDefault?["default",...paletteIds]:[...paletteIds];
+  const ids:PaletteSelection[]=includeDefault?["uvse","classic-blue",...paletteIds]:[...paletteIds];
   return <ScrollView horizontal keyboardShouldPersistTaps="handled"
     contentContainerStyle={{gap:t.spacing.sm,paddingVertical:4}}>
     {ids.map(id=>{
-      const swatches=id==="default"?["#244C75","#3A77AD","#E7EEF7","#137A55","#916314"]
+      const swatches=id==="uvse"||id==="default" ? [
+        uvseBrandColors.emeraldGreen,uvseBrandColors.sneezeweeds,
+        uvseBrandColors.norfolkGreen,uvseBrandColors.macadamiaBeige,
+        uvseBrandColors.whiteChalk,
+      ] : id==="classic-blue" ? ["#24649A","#64B9F7","#E8F2FC","#203A52","#8FC5F2"]
         :paletteCatalog[id].swatches.map(s=>s.hex);
-      return <Pressable key={id} accessibilityRole="radio" accessibilityLabel={id==="default"?"Default palette":paletteCatalog[id].label}
-        accessibilityState={{selected:id===value}} onPress={()=>onChange(id)}
+      const label=id==="uvse"||id==="default"?"UVSE"
+        :id==="classic-blue"?"Classic Blue":paletteCatalog[id].label;
+      const selected=id===value || (value==="default" && id==="uvse");
+      return <Pressable key={id} accessibilityRole="radio" accessibilityLabel={label+" palette"}
+        accessibilityState={{selected}} onPress={()=>onChange(id)}
         style={{minWidth:110,padding:t.spacing.sm,gap:t.spacing.sm,
-          borderRadius:t.radius.md,borderWidth:id===value?2:1,
-          borderColor:id===value?t.colors.primary:t.colors.border,
+          borderRadius:t.radius.md,borderWidth:selected?2:1,
+          borderColor:selected?t.colors.primary:t.colors.border,
           backgroundColor:t.colors.surface}}>
         <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants"
           style={{flexDirection:"row",gap:3}}>
           {swatches.map((hex,i)=><View key={i} style={{backgroundColor:hex,width:17,height:21,
             borderRadius:4,borderWidth:0.5,borderColor:t.colors.border}}/>)}
         </View>
-        <NKText variant="caption">{id==="default"?"Default":id.replace("palette-","Palette ")}</NKText>
+        <NKText variant="caption">{label}</NKText>
       </Pressable>;
     })}
   </ScrollView>;

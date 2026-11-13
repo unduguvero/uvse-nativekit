@@ -8,7 +8,7 @@ interface ThemeContextValue {
   mode: ThemeMode; preference: ThemePreference; palette: PaletteSelection; theme: NativeKitTheme;
 }
 const Context = createContext<ThemeContextValue>({
-  mode:"light", preference:"light", palette:"default", theme:createTheme(),
+  mode:"light", preference:"light", palette:"uvse", theme:createTheme("light",resolvePaletteOverrides("uvse","light",createTheme("light"))),
 });
 export interface NativeKitProviderProps {
   children: React.ReactNode;
@@ -19,7 +19,7 @@ export interface NativeKitProviderProps {
   overrides?: ThemeOverride;
 }
 export function NativeKitProvider({
-  children, mode = "light", palette = "default", overrides,
+  children, mode = "light", palette = "uvse", overrides,
 }: NativeKitProviderProps) {
   const system = useColorScheme();
   const effective: ThemeMode = mode === "system" ? (system === "dark" ? "dark" : "light") : mode;

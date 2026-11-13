@@ -4,6 +4,26 @@ A Gluestack UI v5 source-first TypeScript design system for **Undugu Vero** Andr
 
 > **Release status: pre-release migration branch.** Workspace builds, strict typechecks/tests, the SDK 58 lockfile check, and packed Android/iOS Expo exports pass. CI, final native APK/device checks and full visual/accessibility acceptance are still release gates. Do not tag or publish as production-ready until the gates in [STATUS.md](STATUS.md) are green.
 
+## UVSE brand palette (default)
+
+NativeKit now starts with **UVSE**, using a local, source-attributed snapshot
+of all 24 original colors from
+[`uvse-design-tokens`](https://github.com/miannilisso/uvse-design-tokens/blob/main/src/palette.json).
+The light scheme uses Emerald Green, White Chalk, White and Macadamia Beige;
+the dark scheme uses Sneezeweeds Gold, Blind Forest, Norfolk Green and Ivory.
+Semantic status tokens remain independent and the existing fonts stay
+IBM Plex Sans / Inter / Fira Code.
+
+**Classic Blue** preserves the previous blue showroom colors as an alternate
+palette. All eight supplied numbered palettes are unchanged. The legacy
+`palette="default"` value is supported as an alias for `"uvse"`, but is no
+longer shown in the appearance picker. Both `NativeKitProvider` and
+`NativeKitUIProvider` use `"uvse"` when a palette is omitted.
+
+This is a deliberate *copy* of brand primitives, not an installed
+cross-repository dependency. Refresh `src/theme/uvse-brand.ts` when the
+design-token upstream changes and rerun the brand contract tests.
+
 ## Package inventory
 
 | Package | Purpose |
@@ -477,7 +497,7 @@ These module groups are not renderable components. Export names and source-modul
 | --- | --- | --- | --- |
 | Root convenience barrel | `@uvse/nativekit` | Composed and theme exports plus the UI namespace and primitive ButtonGroup alias. | index.ts, theme.ts, ui-provider.tsx |
 | Providers | `@uvse/nativekit/providers` | NativeKitProvider, NativeKitProviderProps, ThemePreference, useNativeKitMode, useNativeKitPalette, useNativeKitTheme, useThemePreference, NativeKitUIProvider, NativeKitUIProviderProps | providers/index.ts, providers/provider.tsx, providers/ui-provider.tsx |
-| Theme and variants | `@uvse/nativekit/theme` | NativeKitTheme, SpaceKey, SurfaceLevel, ThemeMode, ThemeOverride, createTheme, darkTheme, lightTheme, AdaptiveSize, sizeFromWidth, ComponentDensity, ComponentShape, ComponentSize, ComponentTone, ComponentVariant, FieldValidationState, FieldVariant, VariantAppearance, VariantOptions, componentSizes, densityScale, resolveFieldAppearance, resolveVariantAppearance, PaletteId, PaletteSelection, PaletteSwatch, contrastRatio, getPalette, mixHex, paletteCatalog, paletteIds, readableTextColor, resolvePaletteOverrides | theme/breakpoints.ts, theme/index.ts, theme/palette-presets.ts, theme/theme.ts, theme/variant-contract.ts |
+| Theme and variants | `@uvse/nativekit/theme` | NativeKitTheme, SpaceKey, SurfaceLevel, ThemeMode, ThemeOverride, createTheme, darkTheme, lightTheme, AdaptiveSize, sizeFromWidth, ComponentDensity, ComponentShape, ComponentSize, ComponentTone, ComponentVariant, FieldValidationState, FieldVariant, VariantAppearance, VariantOptions, componentSizes, densityScale, resolveFieldAppearance, resolveVariantAppearance, PaletteId, PaletteSelection, PaletteSwatch, contrastRatio, getPalette, mixHex, paletteCatalog, paletteIds, readableTextColor, resolvePaletteOverrides, uvseBrandColors | theme/breakpoints.ts, theme/index.ts, theme/palette-presets.ts, theme/theme.ts, theme/uvse-brand.ts, theme/variant-contract.ts |
 | Utilities | `@uvse/nativekit/utils` | FieldErrors, FormValidators, filterChoices, normalizeDateInput, normalizeDecimalInput, normalizeTimeInput, validateForm, SortDirection, SortSpec, TablePage, filterTableRows, paginateRows, sortTableRows, ToastRecord, ToastSeverity, patchToast, toastLifetime, upsertToast, ScreenState, defaultStateCopy, widgetColumnCount, isAllowedExternalUrl | utils/form-utils.ts, utils/index.ts, utils/link-policy.ts, utils/states.ts, utils/table-model.ts, utils/toast-utils.ts, utils/widget-layout.ts |
 
 | Composition category | Public import | Category exports | Source modules |

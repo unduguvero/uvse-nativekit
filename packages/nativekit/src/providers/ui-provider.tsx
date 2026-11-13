@@ -62,7 +62,7 @@ export interface NativeKitUIProviderProps extends NativeKitProviderProps {
   toastBottomInset?: number;
 }
 export function NativeKitUIProvider({
-  children, mode = "system", palette = "default", overrides,
+  children, mode = "system", palette = "uvse", overrides,
   toastPlacement = "top", toastTopInset = 0, toastBottomInset = 0,
 }: NativeKitUIProviderProps) {
   return <NativeKitProvider mode={mode} palette={palette} overrides={overrides}>

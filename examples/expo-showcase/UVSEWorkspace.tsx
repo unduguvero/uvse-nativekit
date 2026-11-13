@@ -14,7 +14,7 @@ import {
 import {
   BrandProvider, Button, Card, NativeKitUIProvider, NKText, OTPInput, PasswordField,
   ProgressBar, StateView, SwitchField, Tabs, NavigationBar, useNativeKitMode, useNativeKitTheme,
-  useToast, type PaletteSelection, type ThemePreference,
+  useToast, uvseBrandColors, type PaletteSelection, type ThemePreference,
 } from "@uvse/nativekit";
 import { StateIcon } from "@uvse/nativekit-icons";
 import { LineChart } from "@uvse/nativekit-charts";
@@ -535,7 +535,7 @@ function Workspace({ mode, onModeChange, palette, onPaletteChange }: Props) {
 }
 export default function UVSEWorkspace() {
   const [mode, setMode] = useState<ThemePreference>("system");
-  const [palette, setPalette] = useState<PaletteSelection>("default");
+  const [palette, setPalette] = useState<PaletteSelection>("uvse");
   const [fontsLoaded, fontError] = useFonts({
     IBMPlexSans_700Bold,
     Inter_400Regular,
@@ -545,22 +545,11 @@ export default function UVSEWorkspace() {
   const brand = useMemo(() => makeUVSEIdentity({ name: "Undugu Vero", tagline: "Together we grow" }), []);
   const systemMode = useColorScheme();
   const dark = mode === "dark" || (mode === "system" && systemMode === "dark");
-  const overrides = palette === "default" ? { colors: dark ? {
-    primary: "#8FC5F2", onPrimary: "#0C2540", secondary: "#203A52",
-    onSecondary: "#EDF4FC", canvas: "#0D1B2A", surface: "#14263A",
-    raised: "#1B3046", inset: "#1B3046", foreground: "#EDF4FC",
-    muted: "#BAC9DA", border: "#2B4158", borderStrong: "#52708C", focus: "#8FC5F2",
-  } : {
-    primary: "#24649A", onPrimary: "#FFFFFF", secondary: "#E8F2FC",
-    onSecondary: "#24649A", canvas: "#F6F8FC", surface: "#FFFFFF",
-    raised: "#FFFFFF", inset: "#F0F4F9", foreground: "#152639",
-    muted: "#6D7B8D", border: "#E4EAF1", borderStrong: "#BFCFDF", focus: "#64B9F7",
-  } } : undefined;
   if (!fontsLoaded && !fontError) {
-    return <View style={{ flex: 1, backgroundColor: dark ? "#0D1B2A" : "#F6F8FC",
+    return <View style={{ flex: 1, backgroundColor: dark ? uvseBrandColors.blindForest : uvseBrandColors.whiteChalk,
       alignItems: "center", justifyContent: "center", gap: 14 }}>
       <UVSESymbol size={60} />
-      <Text style={{ fontSize: 14, color: dark ? "#EDF4FC" : "#152639" }}>
+      <Text style={{ fontSize: 14, color: dark ? uvseBrandColors.ivory : uvseBrandColors.basaltBlack }}>
         Preparing your community workspace...
       </Text>
     </View>;
@@ -574,7 +563,7 @@ export default function UVSEWorkspace() {
     numeric: "FiraCode_400Regular",
   } : undefined;
   return <SafeAreaProvider>
-    <NativeKitUIProvider mode={mode} palette={palette} overrides={{...overrides, typography}}>
+    <NativeKitUIProvider mode={mode} palette={palette} overrides={{ typography }}>
       <BrandProvider identity={brand}>
         <Workspace mode={mode} onModeChange={setMode} palette={palette} onPaletteChange={setPalette} />
       </BrandProvider>
