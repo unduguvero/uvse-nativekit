@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
+import { uvseBrandColors } from "../src/theme/uvse-brand";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const text = (relative: string) => readFileSync(join(root, relative), "utf8");
@@ -32,13 +33,26 @@ test("NativeWind 5 and React Native CSS are an exact RC pair", () => {
   assert.ok(manifest.sideEffects.includes("./styles.css"));
   assert.ok(!manifest.exports["./nativewind"]);
 });
-test("Tailwind v4 scans compiled library output", () => {
+test("Tailwind v4 scans compiled output and reflects UVSE brand fallbacks", () => {
   const css = text("styles.css");
   assert.match(css, /@source "\.\/lib\/\*\*/);
   assert.match(css, /@source "\.\/src\/\*\*/);
-  assert.match(css, /--primary:\s*36 100 154/);
+  // Verify both light and dark fallbacks against the canonical copied tokens,
+  // rather than hard-coding the former Classic Blue RGB value.
+  const rgbChannels = (hex: string) =>
+    [1, 3, 5].map(index => parseInt(hex.slice(index, index + 2), 16)).join(" ");
+  for (const [name, cssVar, hex] of [
+    ["UVSE light primary", "--primary", uvseBrandColors.emeraldGreen],
+    ["UVSE light background", "--background", uvseBrandColors.whiteChalk],
+    ["UVSE dark primary", "--primary", uvseBrandColors.sneezeweeds],
+    ["UVSE dark background", "--background", uvseBrandColors.blindForest],
+  ] as const) {
+    assert.ok(css.includes(`${cssVar}: ${rgbChannels(hex)};`),
+      `Missing ${name} fallback in NativeWind stylesheet`);
+  }
   assert.match(css, /--color-primary:/);
 });
+
 test("Unified provider synchronizes colors and feedback", () => {
   const code = text("src/providers/ui-provider.tsx");
   assert.match(code, /vars\(/);
