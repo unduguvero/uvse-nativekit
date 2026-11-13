@@ -2,27 +2,26 @@ import React, { useState } from "react";
 import { View, type LayoutChangeEvent } from "react-native";
 import Svg, { Circle } from "react-native-svg";
 import { ArrowUpRight } from "lucide-react-native";
-import { Card, NKText, Tabs } from "@uvse/nativekit";
+import { Card, NKText, Tabs, useNativeKitTheme, mixHex } from "@uvse/nativekit";
 import { BarChart } from "@uvse/nativekit-charts";
 type PanelKey = "members" | "groups" | "activity" | "trends";
-type Segment = { label: string; value: number; color: string };
+type Segment = { label: string; value: number };
 type Point = { label: string; value: number };
 interface AnalyticsPanel {
   title: string; total: string; unit: string; detail: string;
   insight: string; trendTitle: string;
   segments: readonly Segment[]; trend: readonly Point[];
 }
-const colors = ["#113F32", "#479679", "#A8C9B5", "#DCE9DD"] as const;
 const panels: Record<PanelKey, AnalyticsPanel> = {
   members: {
     title: "Member participation", total: "325", unit: "Members",
     detail: "Current sample period", insight: "Active membership is up 12%",
     trendTitle: "Monthly membership",
     segments: [
-      { label: "Active", value: 46, color: colors[0] },
-      { label: "Participating", value: 28, color: colors[1] },
-      { label: "Invited", value: 17, color: colors[2] },
-      { label: "Other", value: 9, color: colors[3] },
+      { label: "Active", value: 46 },
+      { label: "Participating", value: 28 },
+      { label: "Invited", value: 17 },
+      { label: "Other", value: 9 },
     ],
     trend: [
       { label: "May", value: 59 }, { label: "Jun", value: 68 },
@@ -36,9 +35,9 @@ const panels: Record<PanelKey, AnalyticsPanel> = {
     insight: "Three groups have scheduled activities this period",
     trendTitle: "Active group sessions",
     segments: [
-      { label: "Active", value: 50, color: colors[0] },
-      { label: "Growing", value: 25, color: colors[1] },
-      { label: "Forming", value: 25, color: colors[2] },
+      { label: "Active", value: 50 },
+      { label: "Growing", value: 25 },
+      { label: "Forming", value: 25 },
     ],
     trend: [
       { label: "May", value: 3 }, { label: "Jun", value: 4 },
@@ -52,10 +51,10 @@ const panels: Record<PanelKey, AnalyticsPanel> = {
     insight: "Most activity relates to member gatherings",
     trendTitle: "Recorded sample events",
     segments: [
-      { label: "Meetings", value: 52, color: colors[0] },
-      { label: "Projects", value: 27, color: colors[1] },
-      { label: "Training", value: 14, color: colors[2] },
-      { label: "Other", value: 7, color: colors[3] },
+      { label: "Meetings", value: 52 },
+      { label: "Projects", value: 27 },
+      { label: "Training", value: 14 },
+      { label: "Other", value: 7 },
     ],
     trend: [
       { label: "May", value: 9 }, { label: "Jun", value: 14 },
@@ -69,10 +68,10 @@ const panels: Record<PanelKey, AnalyticsPanel> = {
     insight: "Sample growth is positive across the period",
     trendTitle: "Monthly growth index",
     segments: [
-      { label: "Membership", value: 38, color: colors[0] },
-      { label: "Participation", value: 32, color: colors[1] },
-      { label: "Programs", value: 20, color: colors[2] },
-      { label: "Other", value: 10, color: colors[3] },
+      { label: "Membership", value: 38 },
+      { label: "Participation", value: 32 },
+      { label: "Programs", value: 20 },
+      { label: "Other", value: 10 },
     ],
     trend: [
       { label: "May", value: 70 }, { label: "Jun", value: 74 },
@@ -81,7 +80,8 @@ const panels: Record<PanelKey, AnalyticsPanel> = {
     ],
   },
 };
-function ParticipationRing({ panel }: { panel: AnalyticsPanel }) {
+function ParticipationRing({ panel, colors }: { panel: AnalyticsPanel; colors: readonly string[] }) {
+  const t = useNativeKitTheme();
   const size = 184, r = 75, circumference = 2 * Math.PI * r;
   let offset = 0;
   return <View style={{ width: size, height: size, justifyContent: "center",
@@ -89,25 +89,32 @@ function ParticipationRing({ panel }: { panel: AnalyticsPanel }) {
     <Svg width={size} height={size} viewBox="0 0 184 184"
       accessible accessibilityRole="image"
       accessibilityLabel={panel.title + ", illustrative " + panel.total + " " + panel.unit}>
-      <Circle cx={92} cy={92} r={r} stroke="#EDF3ED" strokeWidth={20} fill="none" />
-      {panel.segments.map(segment => {
+      <Circle cx={92} cy={92} r={r} stroke={t.colors.border} strokeWidth={20} fill="none" />
+      {panel.segments.map((segment, index) => {
         const length = circumference * segment.value / 100;
         const start = offset; offset += length;
         const visibleLength = Math.max(0, length - 4);
-        return <Circle key={segment.label} cx={92} cy={92} r={r} stroke={segment.color}
+        return <Circle key={segment.label} cx={92} cy={92} r={r} stroke={colors[index] ?? t.colors.borderStrong}
           strokeWidth={20} fill="none" rotation={-90} origin="92,92"
           strokeDasharray={[visibleLength, circumference - visibleLength]}
           strokeDashoffset={-start} />;
       })}
     </Svg>
     <View pointerEvents="none" style={{ position: "absolute", alignItems: "center" }}>
-      <NKText variant="numeric" style={{ color: "#143E34", fontSize: 30 }}>{panel.total}</NKText>
-      <NKText variant="caption" style={{ color: "#4D655D" }}>{panel.unit}</NKText>
+      <NKText variant="numeric" style={{ color: t.colors.foreground, fontSize: 30 }}>{panel.total}</NKText>
+      <NKText variant="caption" style={{ color: t.colors.muted }}>{panel.unit}</NKText>
     </View>
   </View>;
 }
 /** Editorial data-visualisation study. All figures are intentionally synthetic. */
 export function AnalyticsDesignCard() {
+  const t = useNativeKitTheme();
+  const colors = [
+    t.colors.primary,
+    t.colors.focus,
+    mixHex(t.colors.primary, t.colors.foreground, 0.38),
+    mixHex(t.colors.primary, t.colors.canvas, 0.58),
+  ];
   const [filter, setFilter] = useState<PanelKey>("members");
   const panel = panels[filter];
   const [chartWidth, setChartWidth] = useState(280);
@@ -128,35 +135,35 @@ export function AnalyticsDesignCard() {
       { key: "activity", label: "Activity" },
       { key: "trends", label: "Trends" },
     ]} />
-    <View style={{ backgroundColor: "#F6FAF7", borderRadius: 18, padding: 17, gap: 17 }}>
+    <View style={{ backgroundColor: t.colors.inset, borderRadius: 18, padding: 17, gap: 17 }}>
       <View style={{ gap: 2 }}>
-        <NKText variant="label" style={{ color: "#183F35" }}>
+        <NKText variant="label" style={{ color: t.colors.foreground }}>
           {panel.title}
         </NKText>
-        <NKText variant="caption" style={{ color: "#587366" }}>{panel.detail}</NKText>
+        <NKText variant="caption" style={{ color: t.colors.muted }}>{panel.detail}</NKText>
       </View>
       <View style={{ alignItems: "center", gap: 13 }}>
-        <ParticipationRing panel={panel} />
+        <ParticipationRing panel={panel} colors={colors} />
         <View style={{ width: "100%", flexDirection: "row", flexWrap: "wrap", gap: 10 }}>
-          {panel.segments.map(part => <View key={part.label} style={{
+          {panel.segments.map((part, index) => <View key={part.label} style={{
             width: "46%", flexGrow: 1, flexDirection: "row", alignItems: "center", gap: 7 }}>
-            <View style={{ width: 9, height: 9, borderRadius: 5, backgroundColor: part.color }} />
-            <NKText variant="caption" style={{ flex: 1, color: "#284B3F" }}>
+            <View style={{ width: 9, height: 9, borderRadius: 5, backgroundColor: colors[index] ?? t.colors.borderStrong }} />
+            <NKText variant="caption" style={{ flex: 1, color: t.colors.foreground }}>
               {part.label}
             </NKText>
-            <NKText variant="numeric" style={{ color: "#284B3F", fontSize: 11 }}>
+            <NKText variant="numeric" style={{ color: t.colors.foreground, fontSize: 11 }}>
               {part.value}%
             </NKText>
           </View>)}
         </View>
       </View>
     </View>
-    <View style={{ borderRadius: 14, backgroundColor: "#EDF5E9",
+    <View style={{ borderRadius: 14, backgroundColor: t.colors.secondary,
       padding: 12, flexDirection: "row", alignItems: "center", gap: 10 }}>
-      <ArrowUpRight size={22} color="#28694B" />
+      <ArrowUpRight size={22} color={t.colors.primary} />
       <View style={{ flex: 1, gap: 2 }}>
-        <NKText variant="label" style={{ color: "#28583E" }}>{panel.insight}</NKText>
-        <NKText variant="caption" style={{ color: "#52725D" }}>
+        <NKText variant="label" style={{ color: t.colors.onSecondary }}>{panel.insight}</NKText>
+        <NKText variant="caption" style={{ color: t.colors.onSecondary }}>
           Illustrative comparison with the previous period
         </NKText>
       </View>
@@ -165,7 +172,7 @@ export function AnalyticsDesignCard() {
       <NKText variant="heading" style={{ fontSize: 18 }}>{panel.trendTitle}</NKText>
       <View onLayout={onLayout} style={{ alignItems: "center", width: "100%" }}>
         <BarChart title={panel.trendTitle} data={panel.trend}
-          width={Math.max(160, Math.min(chartWidth, 530))} height={155} color="#277253" />
+          width={Math.max(160, Math.min(chartWidth, 530))} height={155} color={t.colors.primary} />
       </View>
       <NKText variant="caption" tone="muted">May–October · synthetic values</NKText>
     </View>
