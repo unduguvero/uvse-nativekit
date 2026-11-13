@@ -19,8 +19,8 @@ assert.match(pkg.devDependencies.tailwindcss, /^\^?4\./);
 assert.match(css, /@import "nativewind\/theme"/);
 assert.match(css, /@uvse\/nativekit\/styles.css/);
 const libraryCss = file("packages/nativekit/styles.css");
-assert.match(libraryCss, /--primary:\s*36 100 154/);
-assert.match(libraryCss, /--background:\s*246 248 252/);
+assert.match(libraryCss, /--primary:\s*0 79 46/);
+assert.match(libraryCss, /--background:\s*246 244 241/);
 assert.match(libraryCss, /@source "\.\/lib/);
 assert.match(metro, /withNativewind/);
 assert.match(file("examples/expo-showcase/App.tsx"), /import "\.\/global.native.css"/);
@@ -34,6 +34,16 @@ for (const entry of [nativeCss, css]) {
   assert.match(entry, /@import "nativewind\/theme"/);
   assert.match(entry, /@uvse\/nativekit\/styles.css/);
 }
+// The brand-specific default is UVSE, while the old blue palette remains selectable.
+assert.match(shell, /useState<PaletteSelection>\("uvse"\)/);
+assert.doesNotMatch(shell, /const overrides = palette === "default"/);
+const paletteSelector = file("packages/nativekit/src/components/theme/palette-selectors.tsx");
+assert.match(paletteSelector, /"uvse","classic-blue",\.\.\.paletteIds/);
+assert.match(paletteSelector, /Classic Blue/);
+const brandColors = file("packages/nativekit/src/theme/uvse-brand.ts");
+assert.match(brandColors, /"emeraldGreen": "#004F2E"/);
+assert.match(brandColors, /"sneezeweeds": "#F2B635"/);
+assert.match(file("packages/nativekit/src/providers/ui-provider.tsx"), /palette = "uvse"/);
 assert.match(shell, /const tablet = width >= 820/);
 assert.match(shell, /NativeKitUIProvider/);
 assert.match(file("packages/nativekit/src/providers/ui-provider.tsx"), /vars\(/);
