@@ -34,8 +34,8 @@ export function PeopleBrandGallery({palette,onPaletteChange,mode,onModeChange}:{
     <Card level="raised">
       <View style={{gap:t.spacing.md}}>
         <NKText variant="heading">Appearance and color schemes</NKText>
-        <NKText tone="muted">Eight palettes from the supplied file, plus the original
-          NativeKit colors. Every mode follows semantic foreground/background contrast.</NKText>
+        <NKText tone="muted">UVSE is the default brand palette from the 24 design-token colors.
+          Classic Blue preserves the previous appearance, alongside eight additional palettes.</NKText>
         <ThemeModeSelector value={mode} onChange={onModeChange}/>
         <PaletteSelector value={palette} onChange={onPaletteChange}/>
         <UVSELogoLockup size={68} tagline="Dynamic vector identity" />
