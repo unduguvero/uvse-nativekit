@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from "react";
-import { Pressable, ScrollView, Text, TextInput, View, useColorScheme, useWindowDimensions } from "react-native";
+import { Pressable, ScrollView, StatusBar, Text, TextInput, View, useColorScheme, useWindowDimensions } from "react-native";
 import { SafeAreaProvider, useSafeAreaInsets } from "react-native-safe-area-context";
 import { useFonts } from "expo-font";
 import { IBMPlexSans_700Bold } from "@expo-google-fonts/ibm-plex-sans";
@@ -13,7 +13,7 @@ import {
 } from "lucide-react-native";
 import {
   BrandProvider, Button, Card, NativeKitUIProvider, NKText, OTPInput, PasswordField,
-  ProgressBar, StateView, SwitchField, Tabs, NavigationBar, useNativeKitTheme,
+  ProgressBar, StateView, SwitchField, Tabs, NavigationBar, useNativeKitMode, useNativeKitTheme,
   useToast, type PaletteSelection, type ThemePreference,
 } from "@uvse/nativekit";
 import { StateIcon } from "@uvse/nativekit-icons";
@@ -67,12 +67,13 @@ const notifications = [
   { id: "report", title: "Monthly community report", detail: "Your October report is ready to review", when: "Yesterday", category: "Insights" },
 ] as const;
 
-function Initials({ text, background = "#E8F1EE", color = "#1B5C4F", size = 44 }: {
+function Initials({ text, background, color, size = 44 }: {
   text: string; background?: string; color?: string; size?: number;
 }) {
+  const theme = useNativeKitTheme();
   return <View style={{ width: size, height: size, borderRadius: Math.round(size * .32),
-    alignItems: "center", justifyContent: "center", backgroundColor: background }}>
-    <NKText variant="label" style={{ color, fontSize: size < 40 ? 11 : 14 }}>{text}</NKText>
+    alignItems: "center", justifyContent: "center", backgroundColor: background ?? theme.colors.secondary }}>
+    <NKText variant="label" style={{ color: color ?? theme.colors.onSecondary, fontSize: size < 40 ? 11 : 14 }}>{text}</NKText>
   </View>;
 }
 function Chip({ label, color, background }: { label: string; color?: string; background?: string }) {
@@ -103,7 +104,7 @@ function GroupRow({ group, onPress }: { group: (typeof groups)[number]; onPress:
   return <Pressable onPress={onPress} accessibilityRole="button"
     style={{ minHeight: 70, flexDirection: "row", gap: 13, alignItems: "center",
       paddingVertical: 12, borderBottomWidth: 1, borderColor: t.colors.border }}>
-    <Initials text={group.initials} background={group.accent} color={group.ink} size={44} />
+    <Initials text={group.initials} size={44} />
     <View style={{ flex: 1, gap: 4 }}>
       <NKText variant="label" numberOfLines={1}>{group.name}</NKText>
       <NKText variant="caption" tone="muted">{group.type} · {group.people} members</NKText>
@@ -124,13 +125,13 @@ function Overview({ go, preview, wide }: {
       <Heading title="At a glance" subtitle="Illustrative organization data · preview only" />
       <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 12 }}>
         <Metric width={wide ? "22%" : "46%"} label="Active groups" value="04"
-          detail="Community networks" icon={Building2} tone="#108568" />
+          detail="Community networks" icon={Building2} tone={t.colors.primary} />
         <Metric width={wide ? "22%" : "46%"} label="Active members" value="325"
-          detail="Across all groups" icon={UsersRound} tone="#108568" />
+          detail="Across all groups" icon={UsersRound} tone={t.colors.primary} />
         <Metric width={wide ? "22%" : "46%"} label="Wallet balance" value="KES 1.24m"
-          detail="Illustrative data" icon={Wallet} tone="#108568" />
+          detail="Illustrative data" icon={Wallet} tone={t.colors.focus} />
         <Metric width={wide ? "22%" : "46%"} label="Pending approvals" value="03"
-          detail="Review required" icon={Clock3} tone="#BA4C52" />
+          detail="Review required" icon={Clock3} tone={t.colors.warning} />
       </View>
     </View>
     <View style={{ flexDirection: wide ? "row" : "column", gap: 14, alignItems: "stretch" }}>
@@ -144,7 +145,7 @@ function Overview({ go, preview, wide }: {
       <View style={{ flex: 1, minWidth: 0, gap: 12 }}>
         <Heading title="Today’s focus" action="Open wallet" onAction={() => go("wallets")} />
         <Card variant="outlined" style={{ gap: 14, borderRadius: 20 }}>
-          <Chip label="APPROVAL REQUIRED" color="#8F5F1A" background="#FFF0D8" />
+          <Chip label="APPROVAL REQUIRED" color={t.colors.warning} background={t.colors.inset} />
           <NKText variant="heading">Withdrawal request</NKText>
           <NKText tone="muted">Kasarani Savings Circle has requested KES 8,500.</NKText>
           <View style={{ flexDirection: "row", alignItems: "center", gap: 7 }}>
@@ -187,7 +188,7 @@ function Communities({ go, preview }: { go: (screen: Screen) => void; preview: (
       <View style={{ gap: 4 }}><NKText variant="heading">Umoja Community CBO</NKText>
         <NKText tone="muted">Community-based organization · Nairobi County</NKText></View>
       <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
-        <Chip label="Active" color="#176246" background="#DEF1E8" />
+        <Chip label="Active" color={t.colors.success} background={t.colors.inset} />
         <Chip label="4 groups" /><Chip label="325 members" />
       </View>
       <Button onPress={() => preview("Edit CBO details")}>Manage organization</Button>
@@ -271,7 +272,7 @@ function Wallets({ preview }: { preview: (s: string) => void }) {
     <Card variant="outlined" style={{ gap: 13, borderRadius: 20 }}>
       <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
         <NKText variant="heading">Approval queue</NKText>
-        <Chip label={reviewed ? "Reviewed locally" : "1 pending"} color="#8B5B1B" background="#FFF1DC" />
+        <Chip label={reviewed ? "Reviewed locally" : "1 pending"} color={t.colors.warning} background={t.colors.inset} />
       </View>
       <NKText variant="label">KES 8,500 · Withdrawal</NKText>
       <NKText variant="caption" tone="muted">Kasarani Savings Circle · Requested by group treasurer</NKText>
@@ -319,7 +320,7 @@ function Inbox({ preview }: { preview: (s: string) => void }) {
           <View style={{ flex: 1, gap: 6 }}>
             <View style={{ flexDirection: "row", gap: 8, alignItems: "center" }}>
               <NKText variant="label" style={{ flex: 1 }}>{note.title}</NKText>
-              {!seen && <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: "#1E9974" }} />}
+              {!seen && <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: t.colors.success }} />}
             </View>
             <NKText tone="muted">{note.detail}</NKText>
             <NKText variant="caption" tone="muted">{note.when} · {note.category}</NKText>
@@ -394,6 +395,7 @@ function Appearance({ mode, onModeChange, palette, onPaletteChange }: Props) {
 }
 function Workspace({ mode, onModeChange, palette, onPaletteChange }: Props) {
   const t = useNativeKitTheme(), { notify } = useToast();
+  const effectiveMode = useNativeKitMode();
   const inset = useSafeAreaInsets(), { width } = useWindowDimensions();
   const tablet = width >= 820, wide = width >= 1140;
   const [screen, setScreen] = useState<Screen>("overview");
@@ -405,6 +407,7 @@ function Workspace({ mode, onModeChange, palette, onPaletteChange }: Props) {
   const changeScreen = (next: Screen) => { setScreen(next); setSearch(false); };
   const mobileNav = NAV.filter(item => ["overview", "communities", "wallets", "inbox", "showcase"].includes(item.id));
   return <View style={{ flex: 1, backgroundColor: t.colors.canvas, paddingTop: inset.top }}>
+    <StatusBar barStyle={effectiveMode === "dark" ? "light-content" : "dark-content"} />
     <View style={{ flex: 1, flexDirection: "row" }}>
       {tablet ? <View style={{ width: 228, backgroundColor: t.colors.surface,
         borderRightWidth: 1, borderColor: t.colors.border, padding: 14, gap: 15 }}>
@@ -452,7 +455,7 @@ function Workspace({ mode, onModeChange, palette, onPaletteChange }: Props) {
             <NKText variant="label" style={{ fontSize: 12 }}>Umoja Community CBO</NKText>
             <NKText variant="caption" tone="muted">Preview workspace</NKText>
           </View>
-          <View style={{ width: 7, height: 7, borderRadius: 7, backgroundColor: "#2BB981" }} />
+          <View style={{ width: 7, height: 7, borderRadius: 7, backgroundColor: t.colors.success }} />
         </View>
       </View> : null}
       <View style={{ flex: 1, minWidth: 0 }}>
@@ -502,7 +505,7 @@ function Workspace({ mode, onModeChange, palette, onPaletteChange }: Props) {
           contentContainerStyle={{ width: "100%", maxWidth: 1380, alignSelf: "center",
             padding: tablet ? 26 : 16, paddingBottom: 40, gap: 18 }}>
           <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-            <Chip label="INTERACTIVE PREVIEW" color="#165C46" background="#DFF2E7" />
+            <Chip label="INTERACTIVE PREVIEW" color={t.colors.onSecondary} background={t.colors.secondary} />
             <NKText variant="caption" tone="muted">Mock data · no live API</NKText>
           </View>
           {screen === "overview" ? <Overview wide={wide} go={changeScreen} preview={preview} />
@@ -521,15 +524,12 @@ function Workspace({ mode, onModeChange, palette, onPaletteChange }: Props) {
       </View>
     </View>
     {!tablet ? <NavigationBar variant="dock" value={screen}
-      prominentKey="wallets" prominentColor={mode === "dark" ? "#267A62" : "#124B3C"}
       bottomInset={inset.bottom}
       onChange={key => changeScreen(key as Screen)}
       items={mobileNav.map(item => ({
         key: item.id, label: item.id === "showcase" ? "Library" : item.label,
         icon: (active: boolean) => <StateIcon icon={item.icon}
-          activeIcon={item.activeIcon} active={active} size={item.id === "wallets" ? 26 : 21}
-          color={item.id === "wallets" ? "#FFFFFF" : undefined}
-          activeColor={item.id === "wallets" ? "#FFFFFF" : undefined} />,
+          activeIcon={item.activeIcon} active={active} size={21} />,
       }))} /> : null}
   </View>;
 }
