@@ -60,8 +60,11 @@ export function WalletBalanceCard({ balance, inflow, outflow,
         onPress={() => onAction(id)}
         style={{ flex: 1, minHeight: 92, alignItems: "center", gap: 8 }}>
         <View style={{ width: 54, height: 54, borderRadius: 27,
-          backgroundColor: t.colors.inset, alignItems: "center", justifyContent: "center" }}>
-          <Icon size={23} color={t.colors.primary} strokeWidth={2.1} />
+          backgroundColor: id === "deposit" ? t.colors.accent : t.colors.inset,
+          borderWidth: 1, borderColor: id === "deposit" ? t.colors.accent : t.colors.border,
+          alignItems: "center", justifyContent: "center" }}>
+          <Icon size={23} color={id === "deposit" ? t.colors.onAccent : t.colors.primary}
+            strokeWidth={2.1} />
         </View>
         <NKText variant="label" style={{ fontSize: 12 }}>{label}</NKText>
       </Pressable>)}
