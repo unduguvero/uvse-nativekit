@@ -10,6 +10,7 @@ import { Text as GText } from "../../ui/text";
 import { Divider as GDivider } from "../../ui/divider";
 import type { SpaceKey, SurfaceLevel } from "../../theme/theme";
 import type { ComponentDensity, ComponentShape, ComponentTone } from "../../theme/variant-contract";
+import { fontWeightForVariant } from "../../theme/typography";
 import { densityScale } from "../../theme/variant-contract";
 
 export type TextTone = "default" | "muted" | "success" | "warning" | "danger" | "info";
@@ -30,12 +31,7 @@ export function NKText({
       variant === "heading" || variant === "title" ? t.typography.heading :
       variant === "label" || variant === "button" || variant === "subtitle"
         ? (t.typography.label ?? t.typography.body) : t.typography.body,
-    // Explicitly loaded font files should not request a different synthetic
-    // fontWeight: Android can fall back to the device's customized system font.
-    fontWeight: variant === "heading" || variant === "title" || variant === "display"
-      ? (t.typography.heading ? undefined : "700") :
-      variant === "label" || variant === "button" || variant === "subtitle"
-        ? (t.typography.label ? undefined : "600") : (t.typography.body ? undefined : "400"),
+    fontWeight: fontWeightForVariant(variant),
   };
   return <GText {...props} style={[typography, style]}>{children}</GText>;
 }

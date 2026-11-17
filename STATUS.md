@@ -1,13 +1,23 @@
 # UVSE NativeKit — verification and release status
 
-Updated 2026-11-12. **Not production certified. CI, iOS/tablet, accessibility and release acceptance remain unverified.**
+Updated 2026-11-17. **Not production certified. CI, iOS/tablet, accessibility and release acceptance remain unverified.**
+
+## 2026-11-17 UVSE mobile consumer verification
+
+- Core package `@uvse/nativekit@0.2.0-alpha.2` was built, verified and packed locally. SHA-256: `b5c7bdc25ef960c2cbdb4643020280bf7855c3ba8ddeb80ccd1367f68627b12c`.
+- `corepack pnpm verify`, `corepack pnpm pack:local`, `(cd artifacts && sha256sum -c SHA256SUMS)` and `corepack pnpm smoke:packed:android` passed. The smoke verifies the packed export in an Android Expo consumer; it is not a physical-device pass.
+- The UVSE Client and Admin apps consume the same immutable archive through their app/runtime manifests and lockfile. Client Welcome and Login rendered on Samsung SM-A165F in light mode from a fresh arm64 debug APK. Admin was built and installed, but ADB disconnected before launch; its font and icon runtime acceptance remains open.
+- IBM Plex Sans, Inter and Fira Code defaults now map semantic text variants to matching static weights. The public `WelcomeScreen` title is exposed as an accessibility header.
+- Client Metro still reports dropped native CSS declarations and className-variable remount warnings. Source attribution and correction are open; no warning was suppressed. See the mobile consumer's `docs/nativekit-migration/ROOT_CAUSE.md`.
+
+This verifies package and one Client consumer surface only. It does not certify all NativeKit components, Admin runtime, iOS/tablet, accessibility or production use of the NativeWind v5 prerelease.
 
 | Area | Current status | Release gate |
 | --- | --- | --- |
 | Source repository port | Completed on feature branch (219 text files) | Review all generic exports and sample content |
 | Package namespace and brand | `@uvse/*`; dedicated UVSE vector mark | Verify every packaged entrypoint and original icon assets |
 | Expo SDK baseline | Manifests and lockfile target SDK 58 / RN 0.88 / React 19.3; `expo install --check` passes | Confirm clean frozen install in CI |
-| Gluestack UI v5 | 38 source-first families now owned by @uvse/nativekit, reused by showcase; core v0.2.0-alpha.1 | Verify dependencies, build, version compatibility and a11y |
+| Gluestack UI v5 | 38 source-first families now owned by @uvse/nativekit, reused by showcase; core v0.2.0-alpha.2 | Verify dependencies, build, version compatibility and a11y |
 | NativeWind v5 RC1 + Tailwind v4 | Exact RC1/react-native-css RC1 pair, shared stylesheet, runtime token bridge, Metro and PostCSS manifests committed | Complete iOS/tablet validation; NativeWind v5 remains prerelease |
 | Reference design | Blue-gray canvas, topographic hero, subtle cards, grouped sidebar, phone bottom bar | Screenshot parity on phone and tablet |
 | Reference typography | Expo Google Fonts for IBM Plex Sans, Inter, Fira Code | Render and verify native glyphs and accessibility |
@@ -16,7 +26,7 @@ Updated 2026-11-12. **Not production certified. CI, iOS/tablet, accessibility an
 | Existing components | Core Button/Card/TextField/Switch/Avatar/Progress/StatusBadge, layouts and widgets now use Gluestack; remaining custom workflows extend these | Compile, interact and test on real devices |
 | Native optional adapters | Preserved by source port | Dev-client Android and iOS acceptance |
 | Generated launcher assets | Node zlib script added; no signing material copied | Run `pnpm icons:generate`; inspect 3 PNGs on device |
-| Package distribution | Fresh local tarballs and SHA256 checks pass; isolated packed Android and iOS Expo exports pass | Native development builds, device interaction and release review |
+| Package distribution | Fresh local tarball and SHA256 checks pass; packed Android consumer smoke passes; core SHA is recorded above | Native development builds, device interaction and release review |
 | Financial operations | Mock presentation only | UVSE API integration belongs to separate application, not this kit |
 | CI | Workflow updated, not yet verified | Jobs actually start and all required checks pass |
 | Security and accessibility | Guidelines supplied; implementation partially inherited | Manual WCAG review, no secret logging, dependency audit |

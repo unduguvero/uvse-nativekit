@@ -25,7 +25,7 @@ test("Gluestack source-first family entrypoints are packaged", () => {
   assert.ok(manifest.exports["./components/*"]);
   assert.ok(manifest.exports["./providers"]);
   assert.ok(manifest.exports["./utils"]);
-  assert.equal(manifest.version, "0.2.0-alpha.1");
+  assert.equal(manifest.version, "0.2.0-alpha.2");
 });
 test("NativeWind 5 and React Native CSS are an exact RC pair", () => {
   assert.equal(manifest.peerDependencies.nativewind, "5.0.0-rc.1");
@@ -78,6 +78,10 @@ test("Foundational composites use source-first primitives", () => {
     ["src/components/data-display/data.tsx", "../../ui/badge"],
     ["src/components/people/polish.tsx", "../../ui/avatar"],
   ]) assert.ok(text(file).includes(expected), file + " must import " + expected);
+});
+test("WelcomeScreen marks its title as the screen heading", () => {
+  const welcome = text("src/components/layouts/welcome.tsx");
+  assert.match(welcome, /<NKText accessibilityRole="header" variant="display">\{title\}<\/NKText>/);
 });
 test("Button selection groups, commands and primitive grouping have distinct names", () => {
   const groups = text("src/components/buttons/groups.tsx");

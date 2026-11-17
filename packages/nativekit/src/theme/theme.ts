@@ -30,7 +30,14 @@ export type ThemeOverride = {
 const foundation = {
   spacing: { xs: 4, sm: 8, md: 16, lg: 24, xl: 32 },
   radius: { sm: 8, md: 12, lg: 18, xl: 24, full: 9999 },
-  typography: {},
+  typography: {
+    heading: "IBM Plex Sans",
+    body: "Inter",
+    label: "Inter",
+    mono: "Fira Code",
+    display: "IBM Plex Sans",
+    numeric: "Fira Code",
+  },
   motion: { quick: 140, standard: 220, deliberate: 320 },
 } satisfies Omit<NativeKitTheme, "colors">;
 

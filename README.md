@@ -40,7 +40,7 @@ for exact light/dark colors, contrast requirements and Android visual QA.
 | `@uvse/nativekit-patterns` | Token-driven vector patterns |
 | `@uvse/nativekit-brand-uvse` | Original optional UVSE vector identity |
 
-The core package is now versioned **0.2.0-alpha.1**. There are no
+The core package is now versioned **0.2.0-alpha.2**. There are no
 production application consumers yet, so we can make clean breaking changes.
 
 NativeWind 5.0.0-rc.1 and react-native-css 3.1.0-rc.1 are **exact, paired
@@ -498,7 +498,7 @@ These module groups are not renderable components. Export names and source-modul
 | --- | --- | --- | --- |
 | Root convenience barrel | `@uvse/nativekit` | Composed and theme exports plus the UI namespace and primitive ButtonGroup alias. | index.ts, theme.ts, ui-provider.tsx |
 | Providers | `@uvse/nativekit/providers` | NativeKitProvider, NativeKitProviderProps, ThemePreference, useNativeKitMode, useNativeKitPalette, useNativeKitTheme, useThemePreference, NativeKitUIProvider, NativeKitUIProviderProps | providers/index.ts, providers/provider.tsx, providers/ui-provider.tsx |
-| Theme and variants | `@uvse/nativekit/theme` | NativeKitTheme, SpaceKey, SurfaceLevel, ThemeMode, ThemeOverride, createTheme, darkTheme, lightTheme, AdaptiveSize, sizeFromWidth, ComponentDensity, ComponentShape, ComponentSize, ComponentTone, ComponentVariant, FieldValidationState, FieldVariant, VariantAppearance, VariantOptions, componentSizes, densityScale, resolveFieldAppearance, resolveVariantAppearance, PaletteId, PaletteSelection, PaletteSwatch, contrastRatio, getPalette, mixHex, paletteCatalog, paletteIds, readableTextColor, resolvePaletteOverrides, uvseBrandColors | theme/breakpoints.ts, theme/index.ts, theme/palette-presets.ts, theme/theme.ts, theme/uvse-brand.ts, theme/variant-contract.ts |
+| Theme and variants | `@uvse/nativekit/theme` | NativeKitTheme, SpaceKey, SurfaceLevel, ThemeMode, ThemeOverride, createTheme, darkTheme, lightTheme, AdaptiveSize, sizeFromWidth, ComponentDensity, ComponentShape, ComponentSize, ComponentTone, ComponentVariant, FieldValidationState, FieldVariant, VariantAppearance, VariantOptions, componentSizes, densityScale, resolveFieldAppearance, resolveVariantAppearance, BundledFontWeight, SemanticTextVariant, fontWeightForVariant, PaletteId, PaletteSelection, PaletteSwatch, contrastRatio, getPalette, mixHex, paletteCatalog, paletteIds, readableTextColor, resolvePaletteOverrides, uvseBrandColors | theme/breakpoints.ts, theme/index.ts, theme/palette-presets.ts, theme/theme.ts, theme/typography.ts, theme/uvse-brand.ts, theme/variant-contract.ts |
 | Utilities | `@uvse/nativekit/utils` | FieldErrors, FormValidators, filterChoices, normalizeDateInput, normalizeDecimalInput, normalizeTimeInput, validateForm, SortDirection, SortSpec, TablePage, filterTableRows, paginateRows, sortTableRows, ToastRecord, ToastSeverity, patchToast, toastLifetime, upsertToast, ScreenState, defaultStateCopy, widgetColumnCount, isAllowedExternalUrl | utils/form-utils.ts, utils/index.ts, utils/link-policy.ts, utils/states.ts, utils/table-model.ts, utils/toast-utils.ts, utils/widget-layout.ts |
 
 | Composition category | Public import | Category exports | Source modules |

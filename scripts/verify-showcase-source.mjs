@@ -71,7 +71,7 @@ assert.ok(corePkg.exports["./providers"]);
 assert.ok(corePkg.exports["./utils"]);
 assert.ok(corePkg.exports["./styles.css"]);
 assert.ok(corePkg.sideEffects.includes("./styles.css"));
-assert.equal(corePkg.version, "0.2.0-alpha.1");
+assert.equal(corePkg.version, "0.2.0-alpha.2");
 assert.equal(corePkg.peerDependencies.nativewind, "5.0.0-rc.1");
 assert.equal(corePkg.peerDependencies["react-native-css"], "3.1.0-rc.1");
 assert.ok(file("packages/nativekit/src/ui/index.ts").includes("export * from"));

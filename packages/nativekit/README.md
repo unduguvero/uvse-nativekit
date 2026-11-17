@@ -1,6 +1,6 @@
 # @uvse/nativekit — Enterprise React Native UI foundation
 
-**Version 0.2.0-alpha.1 (source migration, not yet verified).**
+**Version 0.2.0-alpha.2 (local consumer integration in progress).**
 
 The core package is now **Gluestack UI v5 source-first + NativeWind v5 RC1 +
 Tailwind CSS v4**. This is a deliberate breaking migration: there are no

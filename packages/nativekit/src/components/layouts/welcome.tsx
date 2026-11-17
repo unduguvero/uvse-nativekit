@@ -37,7 +37,7 @@ export function WelcomeScreen({title,description,eyebrow,brand,illustration,back
           maxWidth:560,gap:t.spacing.md}}>
           {eyebrow?<NKText variant="label"
             style={{color:t.colors.primary}}>{eyebrow}</NKText>:null}
-          <NKText variant="display">{title}</NKText>
+          <NKText accessibilityRole="header" variant="display">{title}</NKText>
           <NKText tone="muted">{description}</NKText>
           <View style={{gap:t.spacing.sm,paddingTop:t.spacing.sm}}>
             <Button fullWidth onPress={onPrimaryAction}>{primaryActionLabel}</Button>
