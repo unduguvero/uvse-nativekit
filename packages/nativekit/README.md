@@ -1,6 +1,6 @@
 # @uvse/nativekit — Enterprise React Native UI foundation
 
-**Version 0.2.0-alpha.2 (local consumer integration in progress).**
+**Version 0.2.0-alpha.6 (local consumer integration in progress).**
 
 The core package is now **Gluestack UI v5 source-first + NativeWind v5 RC1 +
 Tailwind CSS v4**. This is a deliberate breaking migration: there are no
@@ -16,6 +16,9 @@ React Native component implementations.
   semantic theme and palette-to-CSS token synchronization.
 - `@uvse/nativekit/styles.css`: Tailwind v4 CSS-first tokens, class scanning
   for compiled tarball source, light/dark color roles.
+- `@uvse/nativekit/styles.native.css`: excludes browser-only utility candidates
+  from the React Native CSS compilation while retaining the shared tokens and
+  native-safe utilities from `styles.css`.
 - Existing composed controls rebuilt on Gluestack: Button, Card, NKText,
   Surface, TextField, PasswordField, OTPInput, SwitchField, Avatar,
   StatusBadge, ProgressBar, responsive layout, people/navigation widgets,
@@ -72,6 +75,21 @@ export default function App() {
 @import "tailwindcss/utilities.css";
 @import "nativewind/theme";
 @import "@uvse/nativekit/styles.css";
+```
+
+For Android/iOS, keep the shared stylesheet and add the native candidate
+filter after the imports. Exclude the remaining `cursor-pointer` candidate in
+the host stylesheet because Tailwind can generate it from a web-variant
+source:
+
+```css
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css";
+@import "nativewind/theme";
+@import "@uvse/nativekit/styles.css";
+@import "@uvse/nativekit/styles.native.css";
+
+@source not inline("cursor-pointer");
 ```
 
 The host must install the exact NativeWind and React Native CSS RC pair,

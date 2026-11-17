@@ -16,7 +16,7 @@ const coreRoot = join(root, "packages", "nativekit");
 const core = JSON.parse(readFileSync(join(coreRoot, "package.json"), "utf8"));
 const compiled = (path) => existsSync(join(coreRoot, path.replace(/^\.\//, "")));
 for (const key of [".", "./theme", "./ui", "./components", "./providers",
-  "./utils", "./ui-provider", "./styles.css"]) {
+  "./utils", "./ui-provider", "./styles.css", "./styles.native.css"]) {
   const entry = core.exports[key];
   if (typeof entry === "string") {
     if (!compiled(entry)) throw new Error("nativekit: missing export target " + key + " -> " + entry);

@@ -1,6 +1,32 @@
 # UVSE NativeKit — verification and release status
 
-Updated 2026-11-17. **Not production certified. CI, iOS/tablet, accessibility and release acceptance remain unverified.**
+Updated 2026-11-17. **Not production certified. CI, iOS/tablet, accessibility, production signing and release acceptance remain open.**
+
+## Current UVSE consumer checkpoint — 2026-11-17, alpha.6
+
+- Client, Admin and `@undugu/mobile-runtime` consume the immutable `@uvse/nativekit@0.2.0-alpha.6` archive. SHA-256: `54f6ddd718d731bbdffc83e8a36d5e3452dc14170beacc4848e03e1d463c44a2`; the artifact and mobile vendor checksum manifests verify it.
+- `corepack pnpm verify` and the packed Android Expo consumer smoke pass for alpha.6. App CSS warnings were traced and corrected: the onboarding variable `ordinal` was being scanned as a `font-variant-numeric` utility, and NativeKit `TokenScope` needed the `will-change-variable` guard to prevent React Native CSS className-variable remounts. Expo LogBox still emits third-party CSS warnings during Metro compilation; app `global.native.css` no longer emits the dropped-declaration or remount warning on the tested device run.
+- Earlier alpha.6 Client and Admin arm64 debug APKs were installed on Samsung SM-A165F. Client SHA-256: `1ba815282b4f1d474a362d18ab8c448b0bb3187d69982331675a2175922e35e2`; Admin SHA-256: `84d9007570dd64e517dbb4f0e2b00a977869d5f378fe39bf516a6ed302fbb26c`. Client signed in with the seeded member fixture; Admin completed seeded password/TOTP/workspace selection. Client Home and Finance plus Admin workspace, Finance, Community, Settings and the Foundation Grow scope state rendered from Metro. No provider or finance mutation was submitted.
+- The latest Expo-patch arm64 debug APKs were installed and reached Client/Admin Welcome after a cold launch. Client SHA-256: `801d007623051e1a01a01a890e22d3e4bbb64885954089c97e5fee3ee19a72bd`; Admin SHA-256: `79b59329f7fdb0cfbbc9daff1956d2ae0eee165aff37bf56b4dc6924ab7fe10a`. These binaries have not repeated the earlier auth or product-route checks. Expo `58.0.26`, dev client `58.0.21`, Router `58.0.32`; both app version checks pass.
+- Sequential local Android release-variant builds passed for all four ABIs. Client SHA-256: `cbb8466f28ca8373fea77b3369fdbd6d32d4f86f74278de75eb2d0c785b7ebbf`; Admin SHA-256: `0d929034ebc9ae15acffa32aea30bd1ca7afb9a0d854b16cbd72d986da1a0131`. These artifacts were not installed or reviewed for production signing/distribution.
+- The generated UVSE source inventory covers 58 Expo routes, 2 app modules and 16 shared-runtime modules with zero legacy UI-kit/design-token imports or dependencies. Product routes use public NativeKit exports; mobile runtime and FastAPI retain business and authorization ownership.
+- Earlier product-route evidence verifies one Samsung phone in system dark mode. Latest SDK-patch Welcome captures are light visual renders, but app appearance preference was not inspected while system night mode was on. Latest-binary auth/product routes, TalkBack/dynamic type, tablet, iOS, release signing/distribution and CI remain open. NativeWind v5 / `react-native-css` are prerelease dependencies. UVSE production readiness remains **NO-GO**.
+
+### Expo SDK 58 patch follow-up
+
+Warm Metro first resolved Expo Router `58.0.31` for the updated Admin debug
+binary and displayed a `RangeError` with repeated `get NativeModules` frames.
+Restarting Metro with `--clear` resolved `58.0.32`; Admin Welcome rendered and
+the error did not recur in final logs. Client also reached Welcome after a
+cold relaunch. A stale Metro cache/version mismatch is the likely cause, not
+a confirmed root cause. Earlier route screenshots and authentication checks
+belong to the prior alpha.6 APK set. The updated screenshots, logcat and
+hashes are recorded in the shared evidence manifest.
+
+The current screenshot hashes and evidence boundary are recorded in
+`../_local/evidence/screenshots/mobile/2026-11-17-nativekit-full-ui/manifest.json`.
+
+## Historical UVSE consumer verification — alpha.2 checkpoint
 
 ## 2026-11-17 UVSE mobile consumer verification
 
@@ -10,9 +36,9 @@ Updated 2026-11-17. **Not production certified. CI, iOS/tablet, accessibility an
 - IBM Plex Sans, Inter and Fira Code defaults now map semantic text variants to matching static weights. The public `WelcomeScreen` title is exposed as an accessibility header.
 - Client Metro still reports dropped native CSS declarations and className-variable remount warnings. Source attribution and correction are open; no warning was suppressed. See the mobile consumer's `docs/nativekit-migration/ROOT_CAUSE.md`.
 
-This verifies package and one Client consumer surface only. It does not certify all NativeKit components, Admin runtime, iOS/tablet, accessibility or production use of the NativeWind v5 prerelease.
+This historical checkpoint verified package and one Client consumer surface only. It did not certify all NativeKit components, Admin runtime, iOS/tablet, accessibility or production use of the NativeWind v5 prerelease.
 
-| Area | Current status | Release gate |
+| Area | Historical checkpoint status | Release gate |
 | --- | --- | --- |
 | Source repository port | Completed on feature branch (219 text files) | Review all generic exports and sample content |
 | Package namespace and brand | `@uvse/*`; dedicated UVSE vector mark | Verify every packaged entrypoint and original icon assets |

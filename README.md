@@ -40,8 +40,9 @@ for exact light/dark colors, contrast requirements and Android visual QA.
 | `@uvse/nativekit-patterns` | Token-driven vector patterns |
 | `@uvse/nativekit-brand-uvse` | Original optional UVSE vector identity |
 
-The core package is now versioned **0.2.0-alpha.2**. There are no
-production application consumers yet, so we can make clean breaking changes.
+The core package is now versioned **0.2.0-alpha.6**. The UVSE mobile workspace
+consumes it as an immutable local archive for ongoing migration and verification;
+production use is not approved, so breaking changes remain possible.
 
 NativeWind 5.0.0-rc.1 and react-native-css 3.1.0-rc.1 are **exact, paired
 prerelease dependencies**; the production readiness of this combination with
@@ -60,7 +61,7 @@ The **generic packages must not embed** financial policies, organization access 
 - Node.js 24, Corepack, pnpm 12.9.1 and TypeScript.
 - Expo SDK 58, React Native 0.88.1, React 19.3.0.
 - Expo-managed: SVG 15.16.0, Safe Area ~5.11.1, Reanimated 4.7.1, Worklets ~0.13, System UI ~58.0.7.
-- NativeWind v5 RC1 and Tailwind CSS v4 are required by the Gluestack-powered core component layer; host Expo apps import the distributed `styles.css` once.
+- NativeWind v5 RC1 and Tailwind CSS v4 are required by the Gluestack-powered core component layer; web hosts import `styles.css`, and native hosts add `styles.native.css` to remove browser-only utility candidates.
 - Six hundred or more components are **not** claimed. Review `docs/component-catalog.md` and `STATUS.md` for the source inventory and verification gaps.
 
 ## Quick start
@@ -147,9 +148,10 @@ React Native / NativeWind
 ```
 
 `NativeKitUIProvider` initializes the NativeKit theme, Gluestack overlay
-contexts and feedback provider. The host imports `@uvse/nativekit/styles.css`
-from its Tailwind v4 stylesheet; the provider does not replace the host's
-stylesheet or safe-area setup. Optional packages extend core for specialized
+contexts and feedback provider. Web hosts import `@uvse/nativekit/styles.css`;
+native hosts also import `@uvse/nativekit/styles.native.css` and exclude the
+remaining `cursor-pointer` candidate in the root stylesheet. The provider does
+not replace the host's stylesheet or safe-area setup. Optional packages extend core for specialized
 charts, files, icons, motion, trees, patterns, native accessibility, workflows
 or UVSE branding, without moving those dependencies into core.
 
@@ -370,6 +372,8 @@ Compositions live above the primitive layer and are grouped by responsibility. E
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | **ActionGroup** | Buttons | Presents related independent action buttons with separate callbacks. | `@uvse/nativekit/components/buttons` | Box | actions, alignment, size, wrap | Offer related commands without implying a selected option. | No backend action or authorization is implied. |
 | **Button** | Buttons | Theme-aware action button with standardized variants, density, shape and loading state. | `@uvse/nativekit/components/buttons` | Button, ButtonSpinner, ButtonText | children, variant, size, tone, density, shape, loading, leading, trailing, fullWidth, style | Submit a form or request a host-owned action. | No backend action or authorization is implied. |
+| **FloatingActionMenu** | Buttons | Floating Action Menu component. | `@uvse/nativekit/components/buttons` | No direct Gluestack family import. | accessibilityLabel, actions, disabled, icon, title | Use for floating action menu component. | No backend action or authorization is implied. |
+| **FloatingActionMenuAction** | Buttons | Floating Action Menu Action component. | `@uvse/nativekit/components/buttons` | No direct Gluestack family import. | See the exported TypeScript props. | Use for floating action menu action component. | No backend action or authorization is implied. |
 | **IconButton** | Buttons | Compact action button that requires an accessible label for its icon. | `@uvse/nativekit/components/buttons` | No direct Gluestack family import. | icon, accessibilityLabel | Expose a single icon-only command accessibly. | No backend action or authorization is implied. |
 | **ToggleGroup** | Buttons | Controlled accessible selector for mutually exclusive or multiple related values. | `@uvse/nativekit/components/buttons` | Box | label, items, size, density, orientation, variant, fullWidth, disabled, style, multiple, value, onChange, values, onValuesChange | Let users select one or several related options. | No backend action or authorization is implied. |
 | **DescriptionList** | Data display | Description List component. | `@uvse/nativekit/components/data-display` | No direct Gluestack family import. | items | Use for description list component. | No backend action or authorization is implied. |
@@ -457,7 +461,7 @@ Compositions live above the primitive layer and are grouped by responsibility. E
 | **BottomNavigation** | Navigation | Bottom Navigation component. | `@uvse/nativekit/components/navigation` | No direct Gluestack family import. | See the exported TypeScript props. | Use for bottom navigation component. | No backend action or authorization is implied. |
 | **Breadcrumbs** | Navigation | Breadcrumbs component. | `@uvse/nativekit/components/navigation` | No direct Gluestack family import. | items | Use for breadcrumbs component. | No backend action or authorization is implied. |
 | **DataTable** | Navigation | Data Table component. | `@uvse/nativekit/components/navigation` | Box | rows, columns, keyExtractor, emptyMessage | Use for data table component. | No backend action or authorization is implied. |
-| **NavigationBar** | Navigation | Controlled horizontal or vertical navigation items with selected state. | `@uvse/nativekit/components/navigation` | Box | items, value, onChange, vertical, variant, bottomInset | Render compact route or section navigation driven by the host. | No backend action or authorization is implied. |
+| **NavigationBar** | Navigation | Controlled horizontal or vertical navigation items with selected state. | `@uvse/nativekit/components/navigation` | Box | items, value, onChange, vertical, variant, bottomInset, featuredKey | Render compact route or section navigation driven by the host. | No backend action or authorization is implied. |
 | **NavigationRail** | Navigation | Navigation Rail component. | `@uvse/nativekit/components/navigation` | No direct Gluestack family import. | See the exported TypeScript props. | Use for navigation rail component. | No backend action or authorization is implied. |
 | **Sidebar** | Navigation | Sidebar component. | `@uvse/nativekit/components/navigation` | No direct Gluestack family import. | title | Use for sidebar component. | No backend action or authorization is implied. |
 | **Tabs** | Navigation | Tabs component. | `@uvse/nativekit/components/navigation` | Box | items, value, onChange, variant, size, density | Use for tabs component. | No backend action or authorization is implied. |
@@ -503,7 +507,7 @@ These module groups are not renderable components. Export names and source-modul
 
 | Composition category | Public import | Category exports | Source modules |
 | --- | --- | --- | --- |
-| buttons | `@uvse/nativekit/components/buttons` | ActionGroup, Button, ButtonProps, ButtonSize, ButtonVariant, GroupAction, IconButton, ToggleGroup, ToggleGroupProps, ToggleItem | components/buttons/button.tsx, components/buttons/groups.tsx, components/buttons/index.ts |
+| buttons | `@uvse/nativekit/components/buttons` | ActionGroup, Button, ButtonProps, ButtonSize, ButtonVariant, FloatingActionMenu, FloatingActionMenuAction, GroupAction, IconButton, ToggleGroup, ToggleGroupProps, ToggleItem, activateFloatingAction | components/buttons/button.tsx, components/buttons/floating-action-menu-model.ts, components/buttons/floating-action-menu.tsx, components/buttons/groups.tsx, components/buttons/index.ts |
 | data-display | `@uvse/nativekit/components/data-display` | BadgeTone, BadgeVariant, DescriptionList, ListItem, MasterDetail, MetricCard, ProgressBar, ProgressBarSize, StatusBadge, TableColumn, Timeline, VirtualizedDataTable, VirtualizedTableProps | components/data-display/advanced-data.tsx, components/data-display/data.tsx, components/data-display/display.tsx, components/data-display/index.ts |
 | feedback | `@uvse/nativekit/components/feedback` | Banner, ChartSkeleton, EmptyCard, EmptyScreen, ErrorBoundary, ErrorBoundaryProps, ErrorCard, ErrorScreen, FeedbackTone, FormSkeleton, InlineAlert, ListSkeleton, LoadingCard, LoadingIndicator, LoadingScreen, MaintenanceScreen, NotificationCenter, NotificationItem, OfflineScreen, PartialSuccessScreen, SessionExpiredScreen, Snackbar, StateCard, StateView, SuccessCard, SuccessScreen, TableSkeleton, ToastInput, ToastPlacement, ToastProvider, UnauthorizedScreen, useToast | components/feedback/error-boundary.tsx, components/feedback/extra-skeletons.tsx, components/feedback/feedback.tsx, components/feedback/index.ts, components/feedback/notifications.tsx, components/feedback/screens.tsx, components/feedback/templates.tsx |
 | identity | `@uvse/nativekit/components/identity` | CodeVerificationCard, ConsentCheckbox, ConsentChoice, ConsentGroup, ConsentReviewCard, ConsentSelection, CopyableLink, DeepLink, ExternalLink, Link, LinkPreview, LinkProps, PrivacyPolicyAcceptance, RecoveryCodeBackup, RecoveryCodeGrid, RecoveryCodeInput, SecureCodeDisplay, TermsAcceptance, consentSummary, missingRequiredConsents | components/identity/consent-model.ts, components/identity/consent.tsx, components/identity/index.ts, components/identity/links.tsx, components/identity/recovery.tsx |

@@ -3,7 +3,7 @@
  * Deliberately keeps the temp project outside the NativeKit checkout.
  * This catches missing exports and registry fallback dependencies.
  */
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, join, resolve } from "node:path";
@@ -75,8 +75,20 @@ try {
       throw new Error("Unexpected package resolved for " + name);
     }
   }
-  run("corepack", ["pnpm", "exec", "expo", "export",
-    "--platform", platform, "--output-dir", join(scratch, "export-" + platform)]);
+  const exportResult = spawnSync("corepack", ["pnpm", "exec", "expo", "export",
+    "--platform", platform, "--output-dir", join(scratch, "export-" + platform)], {
+    cwd: scratch, env, encoding: "utf8", timeout: 600000, maxBuffer: 64 * 1024 * 1024,
+  });
+  const exportLog = `${exportResult.stdout ?? ""}\n${exportResult.stderr ?? ""}`;
+  if (exportResult.error || exportResult.status !== 0) {
+    throw new Error(`Packed ${platform} consumer export failed:\n${exportLog}`);
+  }
+  const cssDrops = exportLog.match(/react-native-css: .* - \d+ declarations? dropped, no React Native equivalent/g);
+  if (cssDrops) {
+    throw new Error(`Packed ${platform} consumer has unsupported native CSS:\n${[...new Set(cssDrops)].join("\n")}`);
+  }
+  process.stdout.write(exportResult.stdout ?? "");
+  process.stderr.write(exportResult.stderr ?? "");
   console.log("Packed " + platform + " consumer export passed:", basename(scratch));
 } finally {
   if (!process.env.NATIVEKIT_KEEP_SMOKE_DIR) rmSync(scratch, { recursive: true, force: true });

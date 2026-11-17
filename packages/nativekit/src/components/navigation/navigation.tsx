@@ -71,14 +71,14 @@ export function Tabs({ items, value, onChange, variant = "underline", size = "md
     })}
   </ScrollView>;
 }
-/** Equal-sized bottom navigation destinations with a whole-item selected state.
- * The icon and label sit within the same rounded selection surface, and every
- * item—including the center item—has identical dimensions and alignment.
+/** Bottom navigation destinations with a whole-item selected state.
+ * A host may feature one destination without changing its route or selection.
  * Route selection stays controlled by the host application. */
 export function NavigationBar({ items, value, onChange, vertical = false,
-  variant = "standard", bottomInset = 0,
+  variant = "standard", bottomInset = 0, featuredKey,
 }: NavigationProps & {
   vertical?: boolean; variant?: "standard" | "dock"; bottomInset?: number;
+  featuredKey?: string;
 }) {
   const t = useNativeKitTheme();
   const dock = variant === "dock" && !vertical;
@@ -97,14 +97,16 @@ export function NavigationBar({ items, value, onChange, vertical = false,
   }}>
     {items.map(item => {
       const selected = value === item.key;
+      const featured = item.key === featuredKey;
       const glyph = renderNavigationIcon(item, selected);
       return <Pressable key={item.key} accessibilityRole="tab" disabled={item.disabled}
         accessibilityLabel={item.label}
+        accessibilityHint={featured ? "Primary destination" : undefined}
         accessibilityState={{ selected, disabled: item.disabled }} onPress={() => onChange(item.key)}
         style={({ pressed }) => ({
           flex: vertical ? undefined : 1,
           alignItems: "center", justifyContent: "center",
-          minHeight: dock ? 68 : 48,
+          minHeight: dock ? (featured ? 80 : 68) : 48,
           paddingVertical: dock ? 7 : t.spacing.sm,
           paddingHorizontal: dock ? 2 : t.spacing.xs,
           borderRadius: dock ? t.radius.lg : t.radius.md,
@@ -114,13 +116,16 @@ export function NavigationBar({ items, value, onChange, vertical = false,
           backgroundColor: selected ? t.colors.secondary : "transparent",
         })}>
         <View style={{
-          minWidth: dock ? 34 : 28, minHeight: dock ? 30 : 28,
+          minWidth: featured ? 42 : dock ? 34 : 28,
+          minHeight: featured ? 42 : dock ? 30 : 28,
           alignItems: "center", justifyContent: "center",
+          backgroundColor: featured ? t.colors.primary : "transparent",
+          borderRadius: featured ? t.radius.md : 0,
         }}>
           {glyph}
         </View>
         <NKText variant="caption" numberOfLines={1} style={{
-          fontSize: dock ? 10 : 12,
+          fontSize: dock && !featured ? 10 : 12,
           color: selected ? t.colors.onSecondary : t.colors.muted,
           textAlign: "center",
         }}>{item.label}</NKText>

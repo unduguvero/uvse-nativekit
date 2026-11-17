@@ -69,7 +69,8 @@ export function PasswordField(props: Omit<FieldProps, "secureTextEntry" | "trail
     textContentType="password"
     trailing={<Pressable accessibilityRole="button"
       accessibilityLabel={visible ? "Hide password" : "Show password"}
-      accessibilityState={{ expanded: visible }}
+      accessibilityState={{ expanded: visible, disabled: props.editable === false }}
+      disabled={props.editable === false}
       hitSlop={12} onPress={() => setVisible(!visible)}
       style={{minHeight:44,minWidth:44,alignItems:"center",justifyContent:"center"}}>
       <NKText variant="label" style={{ color: t.colors.primary }}>{visible ? "Hide" : "Show"}</NKText>

@@ -1,0 +1,15 @@
+/*
+ * Exclude browser-only utility candidates from the React Native stylesheet.
+ * Keep importing styles.css as well; it provides shared tokens and native-safe
+ * utilities. These classes stay available to web consumers through styles.css.
+ */
+@source not inline("{fixed,block,grid,inline,table,col-span-1,grid-cols-12}");
+@source not inline("{list-none,text-start,whitespace-pre-wrap,underline-offset-4}");
+@source not inline("{outline,outline-0,outline-hidden,focus:outline-none,data-[focus-visible=true]:outline-hidden,data-[focus=true]:outline-0,data-[focus=true]:outline-none}");
+@source not inline("{disabled:cursor-not-allowed,data-[disabled=true]:cursor-not-allowed}");
+@source not inline("{web:inline,web:cursor-default,web:cursor-pointer,web:cursor-text,web:list-none,web:truncate,web:text-start,web:whitespace-pre-wrap,web:underline-offset-4}");
+@source not inline("{web:outline,web:outline-0,web:outline-2,web:outline-ring,web:outline-none}");
+@source not inline("{web:disabled:cursor-not-allowed,data-[disabled=true]:web:cursor-not-allowed,web:data-[disabled=true]:cursor-not-allowed}");
+@source not inline("{data-[focus-visible=true]:web:cursor-pointer,data-[focus-visible=true]:web:outline,data-[focus-visible=true]:web:outline-0,data-[focus-visible=true]:web:outline-2,data-[focus-visible=true]:web:outline-ring,data-[focus-visible=true]:web:outline-none}");
+@source not inline("{data-[focus=true]:web:outline-0,data-[focus=true]:web:outline-none}");
+@source not inline("tabular-nums");

@@ -30,6 +30,8 @@ assert.match(file("examples/expo-showcase/App.tsx"), /import "\.\/global.native.
 assert.match(file("examples/expo-showcase/App.web.tsx"), /import "\.\/global.css"/);
 const nativeCss = file("examples/expo-showcase/global.native.css");
 assert.doesNotMatch(nativeCss, /@import "tailwindcss\/preflight.css"/);
+assert.match(nativeCss, /@uvse\/nativekit\/styles\.native\.css/);
+assert.match(nativeCss, /@source not inline\("cursor-pointer"\)/);
 assert.match(css, /@import "tailwindcss\/preflight.css"/);
 for (const entry of [nativeCss, css]) {
   assert.match(entry, /@import "tailwindcss\/theme.css" layer\(theme\)/);
@@ -37,6 +39,12 @@ for (const entry of [nativeCss, css]) {
   assert.match(entry, /@import "nativewind\/theme"/);
   assert.match(entry, /@uvse\/nativekit\/styles.css/);
 }
+const corePackage = JSON.parse(file("packages/nativekit/package.json"));
+assert.equal(corePackage.exports["./styles.native.css"], "./styles.native.css");
+const nativeStylesPath = resolve(root, "packages/nativekit/styles.native.css");
+assert.ok(existsSync(nativeStylesPath), "Missing NativeKit native CSS candidate filter");
+const nativeStyles = readFileSync(nativeStylesPath, "utf8");
+assert.match(nativeStyles, /@source not inline/);
 // The brand-specific default is UVSE, while the old blue palette remains selectable.
 assert.match(shell, /useState<PaletteSelection>\("uvse"\)/);
 assert.doesNotMatch(shell, /const overrides = palette === "default"/);
@@ -71,7 +79,7 @@ assert.ok(corePkg.exports["./providers"]);
 assert.ok(corePkg.exports["./utils"]);
 assert.ok(corePkg.exports["./styles.css"]);
 assert.ok(corePkg.sideEffects.includes("./styles.css"));
-assert.equal(corePkg.version, "0.2.0-alpha.2");
+assert.equal(corePkg.version, "0.2.0-alpha.6");
 assert.equal(corePkg.peerDependencies.nativewind, "5.0.0-rc.1");
 assert.equal(corePkg.peerDependencies["react-native-css"], "3.1.0-rc.1");
 assert.ok(file("packages/nativekit/src/ui/index.ts").includes("export * from"));

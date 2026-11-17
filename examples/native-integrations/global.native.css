@@ -3,3 +3,6 @@
 @import "tailwindcss/utilities.css";
 @import "nativewind/theme";
 @import "@uvse/nativekit/styles.css";
+@import "@uvse/nativekit/styles.native.css";
+
+@source not inline("cursor-pointer");

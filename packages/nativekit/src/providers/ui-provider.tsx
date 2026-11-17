@@ -47,7 +47,7 @@ function TokenScope({ children }: { children: React.ReactNode }) {
       "--info": channels(c.info),
     });
   }, [t]);
-  return <View style={[{ flex: 1 }, tokens]}>{children}</View>;
+  return <View className="will-change-variable" style={[{ flex: 1 }, tokens]}>{children}</View>;
 }
 
 /** Standard host for all UVSE NativeKit components.

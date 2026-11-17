@@ -16,13 +16,16 @@ test("Core Button does not overwrite caller accessibility state", () => {
   assert.match(controls, /accessibilityState=\{\{ \.\.\.accessibilityState, disabled: busy/);
 });
 
-test("Dock navigation uses equal tab sizing and a rounded full-item selected background", () => {
-  const dock = source.slice(source.indexOf("/** Equal-sized bottom navigation"));
-  assert.ok(dock.startsWith("/** Equal-sized bottom navigation"), "Dock contract must exist");
-  assert.doesNotMatch(dock, /prominentKey|prominentColor|translateY|width: 58|height: 58/,
-    "Center item must not be oversized or translated above the navbar");
-  assert.match(dock, /minHeight: dock \? 68 : 48/,
-    "Every dock destination must share the same touch height");
+test("Dock navigation can feature a primary destination without changing its route state", () => {
+  const dock = source.slice(source.indexOf("/** Bottom navigation destinations"));
+  assert.ok(dock.startsWith("/** Bottom navigation destinations"), "Dock contract must exist");
+  assert.match(dock, /featuredKey\?: string/);
+  assert.match(dock, /const featured = item\.key === featuredKey/);
+  assert.match(dock, /accessibilityHint=\{featured \? "Primary destination" : undefined\}/);
+  assert.match(dock, /minHeight: dock \? \(featured \? 80 : 68\) : 48/,
+    "Featured dock destination needs a larger accessible touch area");
+  assert.match(dock, /minWidth: featured \? 42 : dock \? 34 : 28/,
+    "Featured destination needs a visible primary icon surface");
   assert.match(dock, /borderRadius: dock \? t\.radius\.lg : t\.radius\.md/,
     "Selected destination needs a rounded container");
   assert.match(dock, /backgroundColor: selected \? t\.colors\.secondary : "transparent"/,

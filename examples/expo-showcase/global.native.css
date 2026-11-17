@@ -3,6 +3,7 @@
 @import "tailwindcss/utilities.css";
 @import "nativewind/theme";
 @import "@uvse/nativekit/styles.css";
+@import "@uvse/nativekit/styles.native.css";
 
 /* Expo Fonts are loaded in UVSEWorkspace before these named families render. */
 @theme inline {
@@ -11,3 +12,6 @@
   --font-heading: "IBMPlexSans_700Bold";
   --font-mono: "FiraCode_400Regular";
 }
+
+/* Tailwind emits a web cursor fallback candidate that Native CSS cannot use. */
+@source not inline("cursor-pointer");

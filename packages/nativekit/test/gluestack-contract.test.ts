@@ -25,14 +25,24 @@ test("Gluestack source-first family entrypoints are packaged", () => {
   assert.ok(manifest.exports["./components/*"]);
   assert.ok(manifest.exports["./providers"]);
   assert.ok(manifest.exports["./utils"]);
-  assert.equal(manifest.version, "0.2.0-alpha.2");
+  assert.equal(manifest.version, "0.2.0-alpha.6");
 });
 test("NativeWind 5 and React Native CSS are an exact RC pair", () => {
   assert.equal(manifest.peerDependencies.nativewind, "5.0.0-rc.1");
   assert.equal(manifest.peerDependencies["react-native-css"], "3.1.0-rc.1");
   assert.ok(manifest.files.includes("styles.css"));
+  assert.ok(manifest.files.includes("styles.native.css"));
   assert.ok(manifest.sideEffects.includes("./styles.css"));
+  assert.ok(manifest.sideEffects.includes("./styles.native.css"));
+  assert.equal(manifest.exports["./styles.native.css"], "./styles.native.css");
   assert.ok(!manifest.exports["./nativewind"]);
+});
+test("native stylesheet excludes browser-only CSS candidates", () => {
+  const css = text("styles.native.css");
+  assert.match(css, /@source not inline\("\{fixed,block,grid,inline,table,/);
+  assert.match(css, /@source not inline\("tabular-nums"\)/);
+  assert.match(css, /web:cursor-pointer/);
+  assert.match(css, /web:outline/);
 });
 test("Tailwind scans compiled output and matches UVSE Refined light/dark variables", () => {
   const css = text("styles.css");
@@ -69,6 +79,7 @@ test("Unified provider synchronizes colors and feedback", () => {
   assert.match(code, /GluestackUIProvider/);
   assert.match(code, /ToastProvider/);
   assert.match(code, /--primary/);
+  assert.match(code, /<View className="will-change-variable" style=\{\[\{ flex: 1 \}, tokens\]\}>/);
 });
 test("Foundational composites use source-first primitives", () => {
   for (const [file, expected] of [
