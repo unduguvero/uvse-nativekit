@@ -6,7 +6,7 @@ All ten packages are **unpublished**. NativeKit creates `.tgz` archives (npm's t
 
 | Package | Archive | Intended consumers |
 | --- | --- | --- |
-| @uvse/nativekit | uvse-nativekit-0.2.0-alpha.6.tgz | All |
+| @uvse/nativekit | uvse-nativekit-0.2.0-alpha.8.tgz | All |
 | @uvse/nativekit-workflows | uvse-nativekit-workflows-0.2.0-alpha.1.tgz | Apps using wizards and state machines |
 | @uvse/nativekit-charts | uvse-nativekit-charts-0.2.0-alpha.1.tgz | Apps rendering SVG charts |
 | @uvse/nativekit-icons | uvse-nativekit-icons-0.2.0-alpha.1.tgz | Apps choosing Lucide or modular icon subpaths |
@@ -39,7 +39,7 @@ After acceptance, copy the exact approved archives and SHA256SUMS into `uvse-mob
 ```json
 {
   "dependencies": {
-    "@uvse/nativekit": "file:../../vendor/uvse-nativekit-0.2.0-alpha.6.tgz",
+    "@uvse/nativekit": "file:../../vendor/uvse-nativekit-0.2.0-alpha.8.tgz",
     "@uvse/nativekit-workflows": "file:../../vendor/uvse-nativekit-workflows-0.2.0-alpha.1.tgz",
     "@uvse/nativekit-charts": "file:../../vendor/uvse-nativekit-charts-0.2.0-alpha.1.tgz",
     "@uvse/nativekit-icons": "file:../../vendor/uvse-nativekit-icons-0.2.0-alpha.1.tgz",
@@ -88,7 +88,7 @@ The packer now creates ten tarballs. The baseline isolated Expo consumer install
 
 ## Gluestack source and CSS verification
 
-The core package is a pre-release `0.2.0-alpha.6` with 38 Gluestack component families, semantic typography defaults, a floating action menu, featured navigation support, MIT attribution, `styles.css` and a native-only `styles.native.css` candidate filter. Its SHA-256 is `54f6ddd718d731bbdffc83e8a36d5e3452dc14170beacc4848e03e1d463c44a2`. The isolated consumer test derives exact archive filenames from each package manifest. It verifies both stylesheets, NativeWind v5/react-native-css and Gluestack dependencies, and rejects exports that log dropped native CSS declarations. The current UVSE device evidence is debug/dev-client evidence; production signing/distribution is still unverified.
+The core package is a pre-release `0.2.0-alpha.8` with 38 Gluestack component families, semantic typography defaults, a floating action menu, semantic featured navigation tones, MIT attribution, `styles.css` and a native-only `styles.native.css` candidate filter. The alpha.8 archive SHA-256 is `b0cbde0304efe43a5fb389548cda077755b41eb485d575a9844a51852a61e5b8`. The isolated consumer test derives exact archive filenames from each package manifest. It verifies both stylesheets, NativeWind v5/react-native-css and Gluestack dependencies, and rejects exports that log dropped native CSS declarations. The current UVSE device evidence is debug/dev-client evidence; production signing/distribution is still unverified.
 
 ## Shared CSS in isolated extension archives
 

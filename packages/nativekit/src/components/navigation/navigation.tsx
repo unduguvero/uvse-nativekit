@@ -75,13 +75,15 @@ export function Tabs({ items, value, onChange, variant = "underline", size = "md
  * A host may feature one destination without changing its route or selection.
  * Route selection stays controlled by the host application. */
 export function NavigationBar({ items, value, onChange, vertical = false,
-  variant = "standard", bottomInset = 0, featuredKey,
+  variant = "standard", bottomInset = 0, featuredKey, featuredTone = "primary",
 }: NavigationProps & {
   vertical?: boolean; variant?: "standard" | "dock"; bottomInset?: number;
   featuredKey?: string;
+  featuredTone?: "primary" | "accent";
 }) {
   const t = useNativeKitTheme();
   const dock = variant === "dock" && !vertical;
+  const featuredColor = featuredTone === "accent" ? t.colors.accent : t.colors.primary;
   return <View accessibilityRole="tablist" style={{
     flexDirection: vertical ? "column" : "row",
     alignItems: dock ? "stretch" : undefined,
@@ -112,21 +114,31 @@ export function NavigationBar({ items, value, onChange, vertical = false,
           borderRadius: dock ? t.radius.lg : t.radius.md,
           gap: dock ? 5 : 3,
           opacity: item.disabled ? 0.45 : pressed ? 0.8 : 1,
-          // Selection is on the entire tab, not just the icon container.
-          backgroundColor: selected ? t.colors.secondary : "transparent",
+          // Preserve the raised feature circle; other selected tabs get a full surface.
+          backgroundColor: selected && !featured ? t.colors.secondary : "transparent",
         })}>
         <View style={{
-          minWidth: featured ? 42 : dock ? 34 : 28,
-          minHeight: featured ? 42 : dock ? 30 : 28,
+          minWidth: featured ? (dock ? 48 : 42) : dock ? 34 : 28,
+          minHeight: featured ? (dock ? 48 : 42) : dock ? 30 : 28,
           alignItems: "center", justifyContent: "center",
-          backgroundColor: featured ? t.colors.primary : "transparent",
-          borderRadius: featured ? t.radius.md : 0,
+          backgroundColor: featured ? featuredColor : "transparent",
+          borderRadius: featured ? (dock ? t.radius.full : t.radius.md) : 0,
+          borderWidth: dock && featured ? 3 : 0,
+          borderColor: dock && featured ? t.colors.surface : "transparent",
+          elevation: dock && featured ? 3 : 0,
+          shadowColor: t.colors.foreground,
+          shadowOpacity: dock && featured ? 0.16 : 0,
+          shadowRadius: dock && featured ? 8 : 0,
+          shadowOffset: { width: 0, height: dock && featured ? 3 : 0 },
         }}>
           {glyph}
         </View>
         <NKText variant="caption" numberOfLines={1} style={{
           fontSize: dock && !featured ? 10 : 12,
-          color: selected ? t.colors.onSecondary : t.colors.muted,
+          color: featured && featuredTone === "accent"
+            ? t.colors.foreground
+            : selected ? t.colors.onSecondary : t.colors.muted,
+          fontWeight: featured && featuredTone === "accent" ? "700" : undefined,
           textAlign: "center",
         }}>{item.label}</NKText>
       </Pressable>;

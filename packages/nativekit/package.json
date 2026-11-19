@@ -1,6 +1,6 @@
 {
   "name": "@uvse/nativekit",
-  "version": "0.2.0-alpha.6",
+  "version": "0.2.0-alpha.8",
   "description": "Source-first Gluestack v5 and NativeWind v5 enterprise React Native UI kit",
   "license": "UNLICENSED",
   "sideEffects": [

@@ -1,12 +1,33 @@
 # UVSE Client/Admin consumer integration
 
-**Updated:** 17 November 2026. Both app source trees have completed the NativeKit presentation cutover. Current dark-mode Android route checks pass on one Samsung phone; broader device/accessibility acceptance and UVSE production readiness remain open.
+**Updated:** 19 November 2026. Both app source trees have completed the NativeKit presentation cutover. Alpha.8 Light/Dark route smoke is recorded on one Samsung phone; broader device/accessibility acceptance and UVSE production readiness remain open.
 
 ## Immutable package
 
-Client, Admin and `@undugu/mobile-runtime` consume the same local `@uvse/nativekit@0.2.0-alpha.6` archive from `uvse-mobile/vendor/uvse-nativekit-0.2.0-alpha.6.tgz`. SHA-256: `54f6ddd718d731bbdffc83e8a36d5e3452dc14170beacc4848e03e1d463c44a2`. The NativeKit artifact checksum and mobile vendor checksum both verify. The app/runtime manifests and mobile lockfile pin this immutable archive; do not replace its bytes in place.
+Client, Admin and `@undugu/mobile-runtime` consume the same local `@uvse/nativekit@0.2.0-alpha.8` archive from `uvse-mobile/vendor/uvse-nativekit-0.2.0-alpha.8.tgz`. SHA-256: `b0cbde0304efe43a5fb389548cda077755b41eb485d575a9844a51852a61e5b8`. The NativeKit artifact checksum and mobile vendor checksum both verify. The app/runtime manifests and mobile lockfile pin this immutable archive; do not replace its bytes in place.
 
 NativeKit verification and packed Android consumer smoke pass. The packed smoke is an Expo bundle/export check, not an installed native app check. On-device Client and Admin checks found no app-native CSS dropped-declaration or className-variable remount warnings. Expo LogBox styles still report unsupported third-party declarations during Metro compilation; those dependency messages are not evidence about the app CSS.
+
+## Featured navigation follow-up — 19 November 2026
+
+NativeKit `NavigationBar` accepts `featuredTone="primary" | "accent"`. Client
+Grow uses the accent circle and readable foreground label in both themes;
+Admin Action remains primary. Route selection and accessible selected state
+remain host-controlled. On Samsung SM-A165F, alpha.8 JavaScript served by
+Metro was checked across Client Home, Finance, Grow, Community and Settings,
+and Admin Home, Finance, Community, Settings, Action menu and Grow
+Programs/Participation/Escrow, in Light and Dark. The shared workspace,
+notification and profile header appears on each product route.
+
+The evidence manifest at
+`../../_local/device-qa/2026-11-19-featured-navigation/manifest.json` records
+29 screenshot hashes, the HTML reference integrity result, device details,
+NativeKit archive hash and development-client APK hashes. The APKs are shells;
+Metro served the JavaScript and they are not production bundles. Client
+Deposit/Send/Withdraw initial sheets were opened and canceled; no financial,
+provider, approval or release write was submitted. On-device onboarding,
+recovery, TalkBack, dynamic type, tablet/iOS and production signing remain
+open. Production remains **NO-GO**.
 
 ## Ownership and provider
 
@@ -37,7 +58,7 @@ The source migration covers both app route families and shared mobile-runtime sc
 
 Existing API login, TOTP challenge, audience validation, consent, workspace selection, private document upload, session persistence, financial commands, organization authorization and audit behavior remain in mobile runtime/FastAPI. Client Home/Finance and Admin workspace/Finance/Community/Settings were read from the local synthetic E2E fixture; no finance or provider mutation was submitted. Foundation Admin Grow now shows an explicit unsupported-scope state without calling Branch/CBO/Group-only contribution endpoints. Refer to `uvse-mobile/docs/nativekit-migration/MIGRATION_STATUS.md` for route evidence and limits.
 
-## Consumer verification evidence
+## Earlier consumer verification evidence — 18 November 2026
 
 Mobile source checks pass on the current working tree: frozen install, contracts, lint, typecheck, tests and both Expo web exports. The latest Expo-patch Client/Admin arm64 debug APKs were installed on Samsung SM-A165F and reached Welcome. Client SHA-256: `801d007623051e1a01a01a890e22d3e4bbb64885954089c97e5fee3ee19a72bd`; Admin SHA-256: `79b59329f7fdb0cfbbc9daff1956d2ae0eee165aff37bf56b4dc6924ab7fe10a`. The earlier alpha.6 APKs completed the seeded member and staff authentication and selected route checks. The SDK-patch APKs have not repeated those journeys. Local release-variant APK builds also passed for `armeabi-v7a`, `arm64-v8a`, `x86` and `x86_64`: Client SHA-256 `cbb8466f28ca8373fea77b3369fdbd6d32d4f86f74278de75eb2d0c785b7ebbf`; Admin SHA-256 `0d929034ebc9ae15acffa32aea30bd1ca7afb9a0d854b16cbd72d986da1a0131`. Those release APKs were not installed or production-signing reviewed. Screenshot hashes and device/API evidence boundaries are in `../../_local/evidence/screenshots/mobile/2026-11-17-nativekit-full-ui/manifest.json`. Light product routes, TalkBack, dynamic type, tablet, iOS and production signing/distribution remain unverified.
 

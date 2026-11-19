@@ -40,7 +40,7 @@ for exact light/dark colors, contrast requirements and Android visual QA.
 | `@uvse/nativekit-patterns` | Token-driven vector patterns |
 | `@uvse/nativekit-brand-uvse` | Original optional UVSE vector identity |
 
-The core package is now versioned **0.2.0-alpha.6**. The UVSE mobile workspace
+The core package is now versioned **0.2.0-alpha.8**. The UVSE mobile workspace
 consumes it as an immutable local archive for ongoing migration and verification;
 production use is not approved, so breaking changes remain possible.
 
@@ -461,7 +461,7 @@ Compositions live above the primitive layer and are grouped by responsibility. E
 | **BottomNavigation** | Navigation | Bottom Navigation component. | `@uvse/nativekit/components/navigation` | No direct Gluestack family import. | See the exported TypeScript props. | Use for bottom navigation component. | No backend action or authorization is implied. |
 | **Breadcrumbs** | Navigation | Breadcrumbs component. | `@uvse/nativekit/components/navigation` | No direct Gluestack family import. | items | Use for breadcrumbs component. | No backend action or authorization is implied. |
 | **DataTable** | Navigation | Data Table component. | `@uvse/nativekit/components/navigation` | Box | rows, columns, keyExtractor, emptyMessage | Use for data table component. | No backend action or authorization is implied. |
-| **NavigationBar** | Navigation | Controlled horizontal or vertical navigation items with selected state. | `@uvse/nativekit/components/navigation` | Box | items, value, onChange, vertical, variant, bottomInset, featuredKey | Render compact route or section navigation driven by the host. | No backend action or authorization is implied. |
+| **NavigationBar** | Navigation | Controlled horizontal or vertical navigation items with selected state. | `@uvse/nativekit/components/navigation` | Box | items, value, onChange, vertical, variant, bottomInset, featuredKey, featuredTone | Render compact route or section navigation driven by the host. | No backend action or authorization is implied. |
 | **NavigationRail** | Navigation | Navigation Rail component. | `@uvse/nativekit/components/navigation` | No direct Gluestack family import. | See the exported TypeScript props. | Use for navigation rail component. | No backend action or authorization is implied. |
 | **Sidebar** | Navigation | Sidebar component. | `@uvse/nativekit/components/navigation` | No direct Gluestack family import. | title | Use for sidebar component. | No backend action or authorization is implied. |
 | **Tabs** | Navigation | Tabs component. | `@uvse/nativekit/components/navigation` | Box | items, value, onChange, variant, size, density | Use for tabs component. | No backend action or authorization is implied. |
