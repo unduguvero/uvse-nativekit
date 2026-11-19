@@ -90,6 +90,15 @@ The packer now creates ten tarballs. The baseline isolated Expo consumer install
 
 The core package is a pre-release `0.2.0-alpha.8` with 38 Gluestack component families, semantic typography defaults, a floating action menu, semantic featured navigation tones, MIT attribution, `styles.css` and a native-only `styles.native.css` candidate filter. The alpha.8 archive SHA-256 is `b0cbde0304efe43a5fb389548cda077755b41eb485d575a9844a51852a61e5b8`. The isolated consumer test derives exact archive filenames from each package manifest. It verifies both stylesheets, NativeWind v5/react-native-css and Gluestack dependencies, and rejects exports that log dropped native CSS declarations. The current UVSE device evidence is debug/dev-client evidence; production signing/distribution is still unverified.
 
+The canonical alpha.8 archive pinned by Mobile passed the packed Android
+consumer smoke. A fresh `pack:local` in the merged NativeKit checkout emitted
+SHA-256 `50f256dafc8d12c014c0e445b2cc5afb5cd593746c12856878460f16cbd6caac`;
+comparison found one payload difference in the generated
+`package/lib/components/feedback/error-boundary.d.ts`. The Mobile-pinned
+`b0cbde...` bytes remain canonical for alpha.8. Do not replace them in place;
+investigate declaration-build reproducibility before producing the next
+versioned archive.
+
 ## Shared CSS in isolated extension archives
 
 Supporting packages use Gluestack via public core exports, not ten Tailwind configurations. The core tarball ships `styles.css`, its `@source inline()` safelist for literal extension classes, and `styles.native.css` for browser-only candidate exclusions. A separate `pnpm verify:extension-style` guard checks consistency before packaging. Both Expo hosts import the shared stylesheet; native hosts add the native candidate filter. The RC1 dependency pair and Expo SDK 58 still require a clean frozen install and real native-device acceptance.
