@@ -77,12 +77,12 @@ export function PasswordField(props: Omit<FieldProps, "secureTextEntry" | "trail
     </Pressable>} />;
 }
 
-export interface OTPInputProps {
+export interface TOTPInputProps {
   value: string; onChange: (value: string) => void;
   length?: number; disabled?: boolean; error?: string;
   label?: string;
 }
-export function OTPInput({ value, onChange, length = 6, disabled, error, label = "Verification code" }: OTPInputProps) {
+export function TOTPInput({ value, onChange, length = 6, disabled, error, label = "Verification code" }: TOTPInputProps) {
   const t = useNativeKitTheme();
   const [focused, setFocused] = useState(false);
   const safeLength = Math.min(Math.max(1, length), 12);
@@ -111,6 +111,9 @@ export function OTPInput({ value, onChange, length = 6, disabled, error, label =
     {error ? <NKText variant="caption" tone="danger" accessibilityRole="alert">{error}</NKText> : null}
   </View>;
 }
+
+export type OTPInputProps = TOTPInputProps;
+export const OTPInput = TOTPInput;
 
 export function SwitchField({
   label, description, value, onValueChange, disabled,

@@ -1,5 +1,19 @@
 import React from "react";
-import { Modal, Pressable, View, type DimensionValue } from "react-native";
+import {
+  Keyboard,
+  KeyboardAvoidingView,
+  Modal,
+  Platform,
+  Pressable,
+  ScrollView,
+  View,
+  type DimensionValue,
+} from "react-native";
+import {
+  SafeAreaProvider,
+  initialWindowMetrics,
+  useSafeAreaInsets,
+} from "react-native-safe-area-context";
 import { Button } from "../buttons/button";
 import { useNativeKitTheme } from "../../providers/provider";
 import { NKText, Surface } from "../layouts/surface";
@@ -57,17 +71,74 @@ export function BottomSheet({
   visible:boolean;title?:string;onClose:()=>void;children:React.ReactNode;
   size?:BottomSheetSize;dismissible?:boolean;footer?:React.ReactNode;
 }) {
+  const keyboardVisible = React.useRef(false);
+  const keyboardHiddenAt = React.useRef(0);
+
+  React.useEffect(() => {
+    const showSubscription = Keyboard.addListener("keyboardDidShow", () => {
+      keyboardVisible.current = true;
+    });
+    const hideSubscription = Keyboard.addListener("keyboardDidHide", () => {
+      keyboardVisible.current = false;
+      keyboardHiddenAt.current = Date.now();
+    });
+
+    return () => {
+      showSubscription.remove();
+      hideSubscription.remove();
+    };
+  }, []);
+
+  return <Modal visible={visible} transparent animationType="slide"
+    onShow={() => Keyboard.dismiss()}
+    onRequestClose={() => {
+      if (keyboardVisible.current || Date.now() - keyboardHiddenAt.current < 500) {
+        Keyboard.dismiss();
+        return;
+      }
+      if (dismissible) onClose();
+    }}>
+    <KeyboardAvoidingView
+      style={{ flex: 1 }}
+      behavior={Platform.OS === "ios" ? "padding" : "height"}
+      keyboardVerticalOffset={0}
+    >
+      <SafeAreaProvider style={{ flex: 1 }} initialMetrics={initialWindowMetrics}>
+        <BottomSheetContent
+          title={title}
+          onClose={onClose}
+          children={children}
+          size={size}
+          dismissible={dismissible}
+          footer={footer}
+        />
+      </SafeAreaProvider>
+    </KeyboardAvoidingView>
+  </Modal>;
+}
+
+function BottomSheetContent({
+  title,onClose,children,size,dismissible,footer,
+}: {
+  title?:string;onClose:()=>void;children:React.ReactNode;
+  size:BottomSheetSize;dismissible:boolean;footer?:React.ReactNode;
+}) {
   const t=useNativeKitTheme();
+  const insets = useSafeAreaInsets();
+  const bottomInset = Math.max(
+    insets.bottom,
+    initialWindowMetrics?.insets.bottom ?? 0,
+  );
+  const footerBottomGap = 16;
   const maxHeight:DimensionValue=size==="half"?"50%":size==="large"?"75%"
     :size==="full"?"100%":"85%";
-  return <Modal visible={visible} transparent animationType="slide"
-    onRequestClose={()=>{if(dismissible)onClose();}}>
+  return (
     <View style={{flex:1,justifyContent:"flex-end",backgroundColor:t.colors.overlay}}>
       <Pressable style={{flex:1}} accessibilityLabel="Dismiss sheet background"
         onPress={()=>{if(dismissible)onClose();}} />
       <Surface level="floating" radius="xl" style={{
         borderBottomLeftRadius:0,borderBottomRightRadius:0,
-        gap:t.spacing.md,paddingBottom:t.spacing.xl,maxHeight,
+        gap:t.spacing.md,paddingBottom:bottomInset+footerBottomGap,maxHeight,flexShrink:1,
       }}>
         <View style={{flexDirection:"row",justifyContent:"space-between",alignItems:"center"}}>
           {title?<NKText variant="heading">{title}</NKText>:<View/>}
@@ -76,9 +147,16 @@ export function BottomSheet({
             <NKText variant="heading" tone="muted">×</NKText>
           </Pressable>:null}
         </View>
-        {children}
+        <ScrollView
+          style={{flexShrink:1}}
+          contentContainerStyle={{gap:t.spacing.md}}
+          keyboardShouldPersistTaps="handled"
+          nestedScrollEnabled
+        >
+          {children}
+        </ScrollView>
         {footer}
       </Surface>
     </View>
-  </Modal>;
+  );
 }

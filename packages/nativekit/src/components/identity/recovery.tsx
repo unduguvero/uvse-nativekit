@@ -1,7 +1,7 @@
 import React from "react";
 import { Pressable, View } from "react-native";
 import { Button } from "../buttons/button";
-import { TextField, OTPInput } from "../inputs/inputs";
+import { TextField, TOTPInput } from "../inputs/inputs";
 import { useNativeKitTheme } from "../../providers/provider";
 import { Card, NKText } from "../layouts/surface";
 
@@ -101,7 +101,7 @@ export function CodeVerificationCard({ title = "Verify your code", description, 
   return <Card level="raised"><View style={{ gap: t.spacing.md }}>
     <NKText variant="heading">{title}</NKText>
     {description ? <NKText tone="muted">{description}</NKText> : null}
-    <OTPInput value={value} onChange={onChange} length={length} error={error} disabled={busy} />
+    <TOTPInput value={value} onChange={onChange} length={length} error={error} disabled={busy} />
     <Button loading={busy} disabled={value.length !== length}
       onPress={() => { void onVerify(value); }}>Verify code</Button>
   </View></Card>;

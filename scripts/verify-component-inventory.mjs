@@ -93,7 +93,7 @@ const uiDescriptions = {
 const uiComposition = {
   button: 'NativeKit Button and IconButton',
   card: 'NativeKit Card and Surface',
-  input: 'TextField, PasswordField and OTPInput',
+  input: 'TextField, PasswordField and TOTPInput',
   select: 'SelectField and MultiSelectField',
   modal: 'Dialog and BottomSheet',
   'alert-dialog': 'Dialog',
@@ -154,9 +154,14 @@ const componentGuidance = {
     description: 'Controlled horizontal or vertical navigation items with selected state.',
     use: 'Render compact route or section navigation driven by the host.',
   },
+  TOTPInput: {
+    description: 'Controlled six-digit authenticator input with native autofill hints and numeric filtering.',
+    use: 'Collect a TOTP code without persisting or logging it.',
+    restrictions: 'Treat codes as secrets; the host authenticates them and owns secure submission.',
+  },
   OTPInput: {
-    description: 'Controlled one-time-code input with native autofill hints and numeric filtering.',
-    use: 'Collect a short verification code without persisting or logging it.',
+    description: 'Compatibility alias for TOTPInput.',
+    use: 'Use TOTPInput for new code-entry fields.',
     restrictions: 'Treat codes as secrets; the host authenticates them and owns secure submission.',
   },
   PaletteSelector: {

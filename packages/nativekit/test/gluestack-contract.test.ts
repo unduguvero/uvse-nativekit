@@ -25,7 +25,8 @@ test("Gluestack source-first family entrypoints are packaged", () => {
   assert.ok(manifest.exports["./components/*"]);
   assert.ok(manifest.exports["./providers"]);
   assert.ok(manifest.exports["./utils"]);
-  assert.equal(manifest.version, "0.2.0-alpha.8");
+  assert.equal(manifest.version, "0.2.0-alpha.11");
+  assert.equal(manifest.peerDependencies["react-native-safe-area-context"], ">=5.4.0");
 });
 test("NativeWind 5 and React Native CSS are an exact RC pair", () => {
   assert.equal(manifest.peerDependencies.nativewind, "5.0.0-rc.1");

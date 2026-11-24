@@ -1,6 +1,6 @@
 # @uvse/nativekit — Enterprise React Native UI foundation
 
-**Version 0.2.0-alpha.8 (local consumer integration in progress).**
+**Version 0.2.0-alpha.11 (local consumer integration in progress).**
 
 The core package is now **Gluestack UI v5 source-first + NativeWind v5 RC1 +
 Tailwind CSS v4**. This is a deliberate breaking migration: there are no
@@ -20,7 +20,7 @@ React Native component implementations.
   from the React Native CSS compilation while retaining the shared tokens and
   native-safe utilities from `styles.css`.
 - Existing composed controls rebuilt on Gluestack: Button, Card, NKText,
-  Surface, TextField, PasswordField, OTPInput, SwitchField, Avatar,
+  Surface, TextField, PasswordField, TOTPInput, SwitchField, Avatar,
   StatusBadge, ProgressBar, responsive layout, people/navigation widgets,
   `ToggleGroup` and `ActionGroup`.
 - Domain-neutral accessibility and workflow state helpers.
