@@ -93,10 +93,11 @@ percentage offsets and coordinates.
 ## Required host setup
 
 ```bash
-# Use Node 24 / pnpm 12.9.1 from the repo packageManager field.
-corepack pnpm install --no-frozen-lockfile
-corepack pnpm --filter @uvse/nativekit-showcase exec expo install --fix
-corepack pnpm --filter @uvse/nativekit-native-integrations exec expo install --fix
+# Use Node 24.22.3 from .nvmrc and pnpm 12.21.0 from package.json.
+fnm use "$(cat .nvmrc)"
+corepack pnpm install --frozen-lockfile
+corepack pnpm --filter @uvse/nativekit-showcase exec expo install --check
+corepack pnpm --filter @uvse/nativekit-native-integrations exec expo install --check
 corepack pnpm verify:showcase-source
 corepack pnpm verify
 corepack pnpm pack:local

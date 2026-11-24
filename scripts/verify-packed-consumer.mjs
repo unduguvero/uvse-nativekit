@@ -27,7 +27,7 @@ try {
   const pkgPath = join(scratch, "package.json");
   const pkg = JSON.parse(readFileSync(pkgPath, "utf8"));
   pkg.name = "nativekit-isolated-consumer";
-  pkg.packageManager = "pnpm@12.9.1";
+  pkg.packageManager = "pnpm@12.21.0";
   for (const component of requiredVersions) {
     const sourceManifest = JSON.parse(readFileSync(join(root, "packages", component, "package.json"), "utf8"));
     const name = "uvse-" + component + "-" + sourceManifest.version + ".tgz";

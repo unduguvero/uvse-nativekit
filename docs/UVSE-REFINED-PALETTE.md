@@ -60,7 +60,7 @@ contrasting accent pair; no UVSE dependency is added to generic core.
 ## Verification commands
 
 ```bash
-cd ~/Projects/undugu-vero/uvse-nativekit
+cd /home/mianni/Projects/unduguvero/uvse-nativekit
 corepack pnpm verify
 corepack pnpm --filter @uvse/nativekit-showcase typecheck
 corepack pnpm --filter @uvse/nativekit-showcase android

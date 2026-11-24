@@ -1,5 +1,5 @@
 /** Exact primitive colors copied from @uvse/design-tokens (main at 34bc989be190ee19b5ecb4434fa9f0d6a5c767ee).
- * Source: https://github.com/miannilisso/uvse-design-tokens/blob/main/src/palette.json
+ * Source: https://github.com/unduguvero/uvse-design-tokens/blob/main/src/palette.json
  * A local snapshot avoids adding a cross-repository/Metro dependency to generic NativeKit.
  * Refresh deliberately and verify color parity when upstream palette changes.
  */

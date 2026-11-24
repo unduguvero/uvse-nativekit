@@ -12,7 +12,7 @@ featured surfaces, and restrained gold highlights. Dark mode uses distinct
 forest-green layers and clear foreground/muted text.
 
 The exact 24 primitive UVSE colors originally copied from
-[`uvse-design-tokens`](https://github.com/miannilisso/uvse-design-tokens/blob/main/src/palette.json)
+[`uvse-design-tokens`](https://github.com/unduguvero/uvse-design-tokens/blob/main/src/palette.json)
 are still available through `uvseBrandColors`. The refined UI shades are
 **derived semantic choices**, not changes to the upstream source palette.
 
@@ -56,9 +56,9 @@ from the reusable library, not a separate local copy.
 
 The **generic packages must not embed** financial policies, organization access rules, credentials, API endpoints, Mpesa logic, approval decisions, or real notifications. UVSE apps and `uvse-api` own those responsibilities.
 
-## Technology baseline (2026-11-12)
+## Technology baseline (updated 2026-11-25)
 
-- Node.js 24, Corepack, pnpm 12.9.1 and TypeScript.
+- Node.js 24.22.3 from `.nvmrc`, Corepack, pnpm 12.21.0 and TypeScript.
 - Expo SDK 58, React Native 0.88.1, React 19.3.0.
 - Expo-managed: SVG 15.16.0, Safe Area ~5.11.1, Reanimated 4.7.1, Worklets ~0.13, System UI ~58.0.7.
 - NativeWind v5 RC1 and Tailwind CSS v4 are required by the Gluestack-powered core component layer; web hosts import `styles.css`, and native hosts add `styles.native.css` to remove browser-only utility candidates.
@@ -67,13 +67,11 @@ The **generic packages must not embed** financial policies, organization access 
 ## Quick start
 
 ```bash
-git clone git@github.com:miannilisso/uvse-nativekit.git
+git clone git@github-unduguvero:unduguvero/uvse-nativekit.git
 cd uvse-nativekit
-git switch feat/uvse-nativekit-foundation-20261112
+fnm use "$(cat .nvmrc)"
 corepack enable
-corepack pnpm install --no-frozen-lockfile
-corepack pnpm install --lockfile-only
-# The SDK 58 lockfile is checked in; CI and clean consumers use frozen installs.
+corepack pnpm install --frozen-lockfile
 corepack pnpm icons:generate
 corepack pnpm build
 corepack pnpm typecheck
