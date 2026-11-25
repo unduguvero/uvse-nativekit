@@ -18,7 +18,7 @@ Dark mode uses deep forest canvas (`#0F1A16`) with progressively lighter
 card/raised surfaces, mint actions and light text.
 
 All 24 immutable source brand swatches remain copied exactly from
-[`uvse-design-tokens`](https://github.com/miannilisso/uvse-design-tokens/blob/main/src/palette.json),
+[`uvse-design-tokens`](https://github.com/unduguvero/uvse-design-tokens/blob/main/src/palette.json),
 upstream commit `34bc989`; the semantic values are independent,
 accessibility-driven adaptations, not an upstream palette rewrite.
 

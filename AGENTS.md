@@ -4,8 +4,8 @@
 Build a reusable, accessible, secure enterprise-grade React Native design system for the Undugu Vero workspace. Core components must be business-domain-neutral. The showcase may be realistic, but all illustrative organization, wallet and approval data must be plainly marked mock.
 
 ## Rules
-- Node 24 + pnpm 12.9.1. Expo SDK 58 must match React Native 0.88 and React 19.3. Never use latest-by-default for native packages without Expo compatibility checks.
-- Use `expo install --fix` and `expo install --check` for Expo-owned native modules. Lock dependencies and check in a fresh lockfile. CI must use frozen lockfile once migration is repaired.
+- Node.js 24.22.3 + pnpm 12.21.0. Expo SDK 58 must match React Native 0.88 and React 19.3. Never use latest-by-default for native packages without Expo compatibility checks.
+- Use `expo install --check` to inspect Expo-owned native module compatibility. Apply only specific reviewed package changes, lock dependencies and check in a fresh lockfile. CI uses a frozen lockfile.
 - This greenfield overhaul deliberately adopts NativeWind 5.0.0-rc.1 and react-native-css 3.1.0-rc.1 as an exact, paired prerelease stack. Do not treat NativeWind RC as production-stable. Avoid mixing preview/RC dependencies, and validate against Expo SDK 58 on real devices.
 - React, React Native, NativeWind and native animation engines are peer dependencies of the core library. Gluestack runtime modules are direct dependencies. Do not bundle React/RN. Preserve packed tarball consumer tests.
 - Types are strict; avoid `any` and deprecated React Native APIs. Add tests for every new export and feature.
@@ -16,7 +16,7 @@ Build a reusable, accessible, secure enterprise-grade React Native design system
 - Password, OTP, recovery codes, access tokens and personal data must never be logged, copied into demo fixtures or sent to analytics by the kit.
 - Consent evidence and workflow approvals belong to the backend. Documents must be validated by the host and uploaded with proper permissions.
 - Accessibility and responsive navigation require Android/iOS phone and tablet acceptance.
-- Keep the original Mianni repo independent and unchanged; changes in this repository must never be pushed to that source.
+- Keep this transferred Undugu Vero repository independent. Do not publish packages or change repository visibility without explicit authorization.
 - Do not label code enterprise-ready without green CI, device acceptance, dependency/license review, packed consumer validation and a tagged release.
 
 ## Current focus
@@ -85,3 +85,11 @@ Use the public `@uvse/nativekit/ui/*` Gluestack exports for visual components. K
   `pnpm verify:component-inventory:write`, then run
   `pnpm verify:component-inventory`. Do not hand-maintain a competing registry
   in the package README.
+
+## Workspace execution
+
+- This repository is the independent `unduguvero/uvse-nativekit` checkout under `/home/mianni/Projects/unduguvero`. Use `gh-unduguvero` for authenticated GitHub CLI operations and verify the `unduguvero` account; remotes use SSH identity `github-unduguvero`.
+- Pin commands to Node.js 24.22.3 and pnpm 12.21.0 via `fnm exec --using=24.22.3 -- corepack pnpm ...`. Do not change global defaults or make broad dependency upgrades as part of toolchain alignment.
+- Use `expo install --check` to inspect compatibility. Apply only a specific, reviewed package repair; avoid `expo install --fix` as a blanket upgrade. Keep the checked-in Expo/RN compatibility and packed-consumer gates.
+- Never reset or reseed reusable `uvse_e2e`; inspect with read-only queries and use the guarded disposable target for mutating tests. Keep `_local` private and out of Git.
+- Keep this transferred Undugu Vero repository independent. Do not publish packages or change repository visibility without explicit authorization.

@@ -22,7 +22,7 @@ jobs:
       - name: Install Node.js 24
         uses: actions/setup-node@v4
         with:
-          node-version: '24'
+          node-version-file: .nvmrc
       - name: Enable the pinned pnpm
         run: corepack enable
       - name: Install locked workspace dependencies
@@ -60,15 +60,15 @@ jobs:
             exit 1
           fi
           for archive in "${archives[@]}"; do
-            tar tzf "$archive" | grep -q '^package/lib/index.js$'
-            tar tzf "$archive" | grep -q '^package/lib/index.d.ts$'
+            tar tzf "$archive" | grep '^package/lib/index.js$' >/dev/null
+            tar tzf "$archive" | grep '^package/lib/index.d.ts$' >/dev/null
           done
           core_version=$(node -p "require('../packages/nativekit/package.json').version")
           core_archive="uvse-nativekit-${core_version}.tgz"
           test -f "$core_archive"
-          tar tzf "$core_archive" | grep -q '^package/styles.css$'
-          tar tzf "$core_archive" | grep -q '^package/LICENSE.gluestack$'
-          tar tzf "$core_archive" | grep -q '^package/lib/ui/button/index.js$'
+          tar tzf "$core_archive" | grep '^package/styles.css$' >/dev/null
+          tar tzf "$core_archive" | grep '^package/LICENSE.gluestack$' >/dev/null
+          tar tzf "$core_archive" | grep '^package/lib/ui/button/index.js$' >/dev/null
       - name: Verify packed Expo consumers
         run: |
           corepack pnpm smoke:packed:android
@@ -89,7 +89,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '24'
+          node-version-file: .nvmrc
       - run: corepack enable
       - run: corepack pnpm install --frozen-lockfile
       - run: corepack pnpm icons:generate
