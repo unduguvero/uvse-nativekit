@@ -60,15 +60,15 @@ jobs:
             exit 1
           fi
           for archive in "${archives[@]}"; do
-            tar tzf "$archive" | grep -q '^package/lib/index.js$'
-            tar tzf "$archive" | grep -q '^package/lib/index.d.ts$'
+            tar tzf "$archive" | grep '^package/lib/index.js$' >/dev/null
+            tar tzf "$archive" | grep '^package/lib/index.d.ts$' >/dev/null
           done
           core_version=$(node -p "require('../packages/nativekit/package.json').version")
           core_archive="uvse-nativekit-${core_version}.tgz"
           test -f "$core_archive"
-          tar tzf "$core_archive" | grep -q '^package/styles.css$'
-          tar tzf "$core_archive" | grep -q '^package/LICENSE.gluestack$'
-          tar tzf "$core_archive" | grep -q '^package/lib/ui/button/index.js$'
+          tar tzf "$core_archive" | grep '^package/styles.css$' >/dev/null
+          tar tzf "$core_archive" | grep '^package/LICENSE.gluestack$' >/dev/null
+          tar tzf "$core_archive" | grep '^package/lib/ui/button/index.js$' >/dev/null
       - name: Verify packed Expo consumers
         run: |
           corepack pnpm smoke:packed:android
