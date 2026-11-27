@@ -19,3 +19,7 @@ examples/*/assets/adaptive-foreground.png
 examples/*/assets/adaptive-monochrome.png
 prompt.txt
 prompt.md
+
+# Local Git worktrees
+
+/.worktrees/
