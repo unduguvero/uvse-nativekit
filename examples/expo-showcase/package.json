@@ -32,7 +32,7 @@
     "@uvse/nativekit-patterns": "workspace:*",
     "@uvse/nativekit-tree": "workspace:*",
     "@uvse/nativekit-workflows": "workspace:*",
-    "expo": "~58.1.0",
+    "expo": "~58.1.1",
     "expo-font": "~58.0.12",
     "expo-system-ui": "~58.0.7",
     "lucide-react-native": "1.70.0",
